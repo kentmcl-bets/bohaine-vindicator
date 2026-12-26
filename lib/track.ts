@@ -32,7 +32,7 @@ const SCHEMA = {
   bet_complete: { where: ["front", "edition"] },
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },
-  cta_click: { where: ["rss", "source", "builder"] },
+  cta_click: { where: ["rss", "source", "builder", "contact"] },
 } as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
 
 type Rule = readonly string[] | RegExp

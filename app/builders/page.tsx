@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { site } from "@/site.config"
 import { getBuilders } from "@/lib/content"
 import { BuilderCard } from "../_components/BuilderCard"
 import { SiteHeader } from "../_components/Masthead"
@@ -32,9 +33,13 @@ export default function BuildersIndex() {
           </ol>
         )}
         <div className="mt-12">
-          <h2 className="smallcaps text-xs text-[var(--text)]">Submissions open soon</h2>
+          <h2 className="smallcaps text-xs text-[var(--text)]">Put your project forward</h2>
           <p className="mt-2 text-[0.95rem] text-[var(--muted)] leading-relaxed">
-            Built something by directing AI? Soon you&apos;ll be able to put it forward here.
+            Built something by directing AI?{" "}
+            <a href={site.contactForm} target="_blank" rel="noopener" data-track="cta_click" data-where="contact" className="link">
+              Tell the editor about it
+            </a>
+            . Features are chosen on their merits, and nobody pays to be in.
           </p>
         </div>
       </div>

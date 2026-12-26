@@ -25,6 +25,8 @@ export const site = {
     { path: "/corrections", priority: 0.2 },
     { path: "/privacy", priority: 0.2 },
   ],
+  /** "Write to the Editor" Google Form: corrections, tips, Builders of Bohaine submissions */
+  contactForm: "https://docs.google.com/forms/d/e/1FAIpQLSfNgD4S5hXnyLDcD5Tt1YfT3b9P6d1b9jTHUSotaQKvUDao4Q/viewform",
   /** Until true, production stays noindex (placeholder up, not launched yet) */
   launched: true,
 } as const

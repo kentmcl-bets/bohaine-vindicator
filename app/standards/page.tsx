@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { site } from "@/site.config"
 import Link from "next/link"
 import { SiteHeader } from "../_components/Masthead"
 
@@ -61,8 +62,11 @@ export default function Standards() {
 
         <h2 id="contact" className="smallcaps text-xs text-[var(--muted)]">Contact</h2>
         <p>
-          Spotted an error, or want your project considered for Builders of Bohaine? A contact form is on its way. Until
-          then, the corrections page is where every fix lands.
+          Spotted an error, have a tip, or want your project considered for Builders of Bohaine?{" "}
+          <a href={site.contactForm} target="_blank" rel="noopener" data-track="cta_click" data-where="contact" className="link">
+            Write to the editor
+          </a>
+          . Every message is read, and every fix lands on the corrections page.
         </p>
       </article>
     </>
