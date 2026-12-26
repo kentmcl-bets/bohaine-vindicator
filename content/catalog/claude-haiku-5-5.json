@@ -1,0 +1,7 @@
+{
+  "slug": "claude-haiku-5-5",
+  "name": "Claude Haiku 5.5",
+  "kind": "model",
+  "one_liner": "Anthropic's small, cheap Claude for high-volume and speed-sensitive jobs.",
+  "url": "https://www.anthropic.com/claude-haiku-5-5"
+}

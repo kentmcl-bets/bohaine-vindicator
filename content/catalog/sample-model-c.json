@@ -1,7 +1,0 @@
-{
-  "slug": "sample-model-c",
-  "name": "Sample Model C",
-  "kind": "model",
-  "one_liner": "Fixture model for building the Ledger (sample data, not a real model).",
-  "url": "https://example.com/sample-model-c"
-}

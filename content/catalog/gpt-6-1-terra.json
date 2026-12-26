@@ -1,0 +1,7 @@
+{
+  "slug": "gpt-6-1-terra",
+  "name": "GPT-6.1 Terra",
+  "kind": "model",
+  "one_liner": "OpenAI's fast, lower-cost model for high-volume office and computer-use work.",
+  "url": "https://openai.com/index/introducing-gpt-6-1-terra/"
+}

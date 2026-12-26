@@ -1,0 +1,7 @@
+{
+  "slug": "gpt-6-3-astra",
+  "name": "GPT-6.3 Astra",
+  "kind": "model",
+  "one_liner": "OpenAI's flagship for its hardest work, now able to take in audio and video directly.",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+}

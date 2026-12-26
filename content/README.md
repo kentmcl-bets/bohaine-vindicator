@@ -118,7 +118,7 @@ One file drives `/ledger` (radar chart, table and fine print). It is required: t
   "axes": [
     { "key": "coding", "label": "Coding", "benchmark": "bench-slug", "benchmark_name": "Bench Name", "unit": "%", "what": "One plain line: what it measures." },
     { "key": "agents", "label": "Agents", "benchmark": "...", "benchmark_name": "...", "unit": "%", "what": "..." },
-    { "key": "reasoning", "label": "Reasoning", "benchmark": "...", "benchmark_name": "...", "unit": "%", "what": "..." }
+    { "key": "reasoning", "label": "Science", "benchmark": "...", "benchmark_name": "...", "unit": "%", "what": "..." }
   ],
   "models": [
     {

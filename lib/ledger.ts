@@ -84,16 +84,17 @@ export function rawValue(m: LedgerModel, key: RadarKey, axes: LedgerAxis[]): str
 }
 
 /**
- * Default comparison: the newest flagship from each of the first three labs, in the order labs first appear
- * in models.json (a lab with no flagship contributes its newest model).
+ * Default comparison: one model from each of the first three labs, in the order labs first appear in models.json.
+ * Per lab: the most reported scores wins (so the first chart isn't mostly gaps), then flagship, then newest.
  */
 export function defaultSelection(models: LedgerModel[]): string[] {
   const labs: string[] = []
   for (const m of models) if (!labs.includes(m.lab)) labs.push(m.lab)
   return labs.slice(0, MAX_SELECTED).map((lab) => {
     const mine = models.filter((m) => m.lab === lab)
-    const pool = mine.some((m) => m.tier === "flagship") ? mine.filter((m) => m.tier === "flagship") : mine
-    return [...pool].sort((a, b) => (a.released < b.released ? 1 : -1))[0].slug
+    const count = (m: LedgerModel) => Object.keys(m.scores).length
+    const flag = (m: LedgerModel) => (m.tier === "flagship" ? 1 : 0)
+    return [...mine].sort((a, b) => count(b) - count(a) || flag(b) - flag(a) || (a.released < b.released ? 1 : -1))[0].slug
   })
 }
 

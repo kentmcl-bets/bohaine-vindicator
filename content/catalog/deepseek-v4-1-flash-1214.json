@@ -1,0 +1,7 @@
+{
+  "slug": "deepseek-v4-1-flash-1214",
+  "name": "DeepSeek V4.1 Flash (1214)",
+  "kind": "model",
+  "one_liner": "DeepSeek's low-priced open-weights model under an MIT license, updated in December 2026.",
+  "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "gemini-helium",
+  "name": "Gemini Helium",
+  "kind": "model",
+  "one_liner": "Google's fast model for high-volume work, subagents and everyday tasks.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+}

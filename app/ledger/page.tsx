@@ -9,7 +9,7 @@ import { LedgerChart, LedgerFromUrl } from "./LedgerChart"
 import { LedgerTable } from "./LedgerTable"
 
 const title = "The Ledger: AI models compared"
-const description = "The models builders are choosing between, compared on coding, agents, reasoning, value and context. Every score links to its source. Updated weekly."
+const description = "The models builders are choosing between, compared on coding, agents, science, value and context. Every score links to its source. Updated weekly."
 
 export const metadata: Metadata = {
   title,
@@ -77,7 +77,7 @@ export default function LedgerPage() {
           <h2 id="how" className={H2}>How the Ledger works</h2>
           <ul className="mt-4 list-disc space-y-2.5 pl-5">
             <li>
-              <strong className={STRONG}>Labs grade their own homework.</strong> Coding, Agents and Reasoning are the scores each lab reports for its own
+              <strong className={STRONG}>Labs grade their own homework.</strong> Coding, Agents and Science are the scores each lab reports for its own
               model, under its own setup. Treat close calls as ties.
             </li>
             <li>
@@ -98,7 +98,8 @@ export default function LedgerPage() {
             <li>
               Prices and context windows come from{" "}
               <a href="https://openrouter.ai/models" target="_blank" rel="noopener" data-track="cta_click" data-where="source" className="link">OpenRouter</a>, {asOf}. A
-              model that isn&apos;t listed there links to its lab&apos;s own page. What you pay elsewhere can differ.
+              model that isn&apos;t listed there links to its lab&apos;s own page. These are base rates: some models charge more for very long
+              prompts, and open models can cost much less there than from the lab that made them.
             </li>
             <li>
               The AI editor updates the Ledger weekly. Mistakes we fix are logged on the{" "}

@@ -4,119 +4,183 @@
     {
       "key": "coding",
       "label": "Coding",
-      "benchmark": "sample-coding-bench",
-      "benchmark_name": "Sample Coding Bench",
+      "benchmark": "terminal-bench-4-1",
+      "benchmark_name": "Terminal-Bench 4.1",
       "unit": "%",
-      "what": "Sample: fixes real bugs in real code repositories."
+      "what": "Finishing hard, real technical jobs from a command line, checked by automated tests."
     },
     {
       "key": "agents",
       "label": "Agents",
-      "benchmark": "sample-agent-bench",
-      "benchmark_name": "Sample Agent Bench",
+      "benchmark": "osworld-2-1-offline",
+      "benchmark_name": "OSWorld 2.1 (offline set)",
       "unit": "%",
-      "what": "Sample: finishes multi-step jobs in a terminal on its own."
+      "what": "Operating a real desktop computer through long, multi-step tasks by mouse, keyboard and screenshots."
     },
     {
       "key": "reasoning",
-      "label": "Reasoning",
-      "benchmark": "sample-reasoning-bench",
-      "benchmark_name": "Sample Reasoning Bench",
+      "label": "Science",
+      "benchmark": "terminal-bench-science-0-1",
+      "benchmark_name": "Terminal-Bench-Science 0.1",
       "unit": "%",
-      "what": "Sample: answers graduate-level science questions."
+      "what": "Working through real scientific research problems with code, checked by hidden tests."
     }
   ],
   "models": [
     {
-      "slug": "sample-model-a",
-      "name": "Sample Model A",
+      "slug": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
       "lab": "anthropic",
-      "released": "2026-11-24",
+      "released": "2026-12-21",
       "tier": "flagship",
       "open_weights": false,
-      "openrouter_id": "sample/sample-model-a",
+      "openrouter_id": "anthropic/claude-opus-5.6",
       "context_tokens": 1000000,
-      "price_in_per_m": 5.0,
-      "price_out_per_m": 25.0,
+      "price_in_per_m": 4.0,
+      "price_out_per_m": 20.0,
       "input_modalities": [
         "text",
         "image",
         "file"
       ],
       "tools": true,
-      "facts_source_url": "https://openrouter.ai/sample/sample-model-a",
+      "facts_source_url": "https://openrouter.ai/anthropic/claude-opus-5.6",
       "facts_as_of": "2026-12-26",
       "scores": {
         "coding": {
-          "value": 80.9,
-          "source_url": "https://example.com/a-card",
-          "source_name": "Sample Lab",
-          "setting": "with extended thinking, max effort"
+          "value": 73.0,
+          "source_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "source_name": "Anthropic",
+          "setting": "Max effort, Claude Code harness, no internet; flagged requests answered by a fallback model"
         },
         "agents": {
-          "value": 62.3,
-          "source_url": "https://example.com/a-card",
-          "source_name": "Sample Lab",
-          "setting": "default harness, 100 turns"
+          "value": 89.9,
+          "source_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "source_name": "Anthropic",
+          "setting": "Max effort, partial-credit score, 82-task offline set"
         },
         "reasoning": {
-          "value": 87.0,
-          "source_url": "https://example.com/a-card",
-          "source_name": "Sample Lab",
-          "setting": "no tools"
+          "value": 79.3,
+          "source_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "source_name": "Anthropic",
+          "setting": "Max effort, Claude Code harness, no internet; flagged requests answered by a fallback model"
         }
       }
     },
     {
-      "slug": "sample-model-b",
-      "name": "Sample Model B",
+      "slug": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "lab": "anthropic",
+      "released": "2026-10-07",
+      "tier": "fast",
+      "open_weights": false,
+      "openrouter_id": "anthropic/claude-haiku-5.5",
+      "context_tokens": 1000000,
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.5,
+      "input_modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "agents": {
+          "value": 72.4,
+          "source_url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+          "source_name": "Anthropic",
+          "setting": "Max effort, partial-credit score, 82-task offline set"
+        },
+        "reasoning": {
+          "value": 20.6,
+          "source_url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+          "source_name": "Anthropic",
+          "setting": "Max effort, Claude Code harness, no internet, no fallback model"
+        }
+      }
+    },
+    {
+      "slug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
       "lab": "openai",
       "released": "2026-12-11",
       "tier": "flagship",
       "open_weights": false,
-      "openrouter_id": "sample/sample-model-b",
-      "context_tokens": 400000,
-      "price_in_per_m": 1.25,
-      "price_out_per_m": 10.0,
+      "openrouter_id": "openai/gpt-6.3-astra",
+      "context_tokens": 1050000,
+      "price_in_per_m": 8.0,
+      "price_out_per_m": 40.0,
       "input_modalities": [
         "text",
-        "image"
+        "image",
+        "audio",
+        "file"
       ],
       "tools": true,
-      "facts_source_url": "https://openrouter.ai/sample/sample-model-b",
+      "facts_source_url": "https://openrouter.ai/openai/gpt-6.3-astra",
       "facts_as_of": "2026-12-26",
       "scores": {
         "coding": {
-          "value": 76.3,
-          "source_url": "https://example.com/b-post",
-          "source_name": "Sample Lab",
-          "setting": "high reasoning effort"
-        },
-        "agents": {
-          "value": 58.1,
-          "source_url": "https://example.com/b-post",
-          "source_name": "Sample Lab",
-          "setting": "high reasoning effort"
+          "value": 67.3,
+          "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_name": "OpenAI",
+          "setting": "Effort and harness not stated in the launch table"
         },
         "reasoning": {
-          "value": 88.4,
-          "source_url": "https://example.com/b-post",
-          "source_name": "Sample Lab",
-          "setting": "with python"
+          "value": 78.9,
+          "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_name": "OpenAI",
+          "setting": "Effort and harness not stated in the launch table"
         }
       }
     },
     {
-      "slug": "sample-model-c",
-      "name": "Sample Model C",
+      "slug": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "lab": "openai",
+      "released": "2026-10-26",
+      "tier": "fast",
+      "open_weights": false,
+      "openrouter_id": "openai/gpt-6.1-terra",
+      "context_tokens": 1050000,
+      "price_in_per_m": 1.0,
+      "price_out_per_m": 5.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/openai/gpt-6.1-terra",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "agents": {
+          "value": 74.2,
+          "source_url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+          "source_name": "OpenAI",
+          "setting": "Max effort, offline set; read from the launch chart, which does not name the scoring method"
+        },
+        "reasoning": {
+          "value": 58.3,
+          "source_url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+          "source_name": "OpenAI",
+          "setting": "Max effort; read from the launch chart"
+        }
+      }
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
       "lab": "google-deepmind",
-      "released": "2026-11-18",
+      "released": "2026-11-10",
       "tier": "flagship",
       "open_weights": false,
-      "openrouter_id": "sample/sample-model-c",
+      "openrouter_id": "google/gemini-4-carbon",
       "context_tokens": 1048576,
-      "price_in_per_m": 2.0,
-      "price_out_per_m": 12.0,
+      "price_in_per_m": 4.0,
+      "price_out_per_m": 20.0,
       "input_modalities": [
         "text",
         "image",
@@ -125,87 +189,225 @@
         "file"
       ],
       "tools": true,
-      "facts_source_url": "https://openrouter.ai/sample/sample-model-c",
+      "facts_source_url": "https://openrouter.ai/google/gemini-4-carbon",
       "facts_as_of": "2026-12-26",
       "scores": {
-        "coding": {
-          "value": 76.2,
-          "source_url": "https://example.com/c-card",
-          "source_name": "Sample Lab",
-          "setting": "single attempt"
-        },
         "agents": {
-          "value": 54.2,
-          "source_url": "https://example.com/c-card",
-          "source_name": "Sample Lab",
-          "setting": "Terminus 2 harness"
-        },
-        "reasoning": {
-          "value": 91.9,
-          "source_url": "https://example.com/c-card",
-          "source_name": "Sample Lab",
-          "setting": "no tools"
+          "value": 81.5,
+          "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
+          "source_name": "Google DeepMind",
+          "setting": "Highest thinking level, partial-credit score, 82-task offline set, best of 3 runs"
         }
       }
     },
     {
-      "slug": "sample-model-d",
-      "name": "Sample Model D",
-      "lab": "anthropic",
-      "released": "2026-10-15",
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "lab": "google-deepmind",
+      "released": "2026-11-18",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "google/gemini-4-neon",
+      "context_tokens": 1048576,
+      "price_in_per_m": 3.0,
+      "price_out_per_m": 15.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/google/gemini-4-neon",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "reasoning": {
+          "value": 70.5,
+          "source_url": "https://deepmind.google/models/evals-methodology/gemini-4-neon",
+          "source_name": "Google DeepMind",
+          "setting": "Highest thinking level, mini-swe-agent harness, average of 5 attempts per task"
+        }
+      }
+    },
+    {
+      "slug": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "google-deepmind",
+      "released": "2026-12-18",
       "tier": "fast",
       "open_weights": false,
-      "openrouter_id": "sample/sample-model-d",
-      "context_tokens": 200000,
-      "price_in_per_m": 1.0,
-      "price_out_per_m": 5.0,
+      "openrouter_id": "google/gemini-helium",
+      "context_tokens": 1048576,
+      "price_in_per_m": 1.5,
+      "price_out_per_m": 7.5,
+      "input_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/google/gemini-helium",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 60.0,
+          "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "source_name": "Google DeepMind",
+          "setting": "Best thinking level, Antigravity CLI harness, cheating-adjusted, average of 5 attempts per task"
+        },
+        "reasoning": {
+          "value": 61.0,
+          "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "source_name": "Google DeepMind",
+          "setting": "Best thinking level, Antigravity CLI harness, average of 3 attempts per task"
+        }
+      }
+    },
+    {
+      "slug": "grok-4-7",
+      "name": "Grok 4.7",
+      "lab": "xai",
+      "released": "2026-09-21",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "x-ai/grok-4.7",
+      "context_tokens": 500000,
+      "price_in_per_m": 2.0,
+      "price_out_per_m": 6.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/x-ai/grok-4.7",
+      "facts_as_of": "2026-12-26",
+      "scores": {}
+    },
+    {
+      "slug": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "lab": "moonshot-ai",
+      "released": "2026-10-23",
+      "tier": "flagship",
+      "open_weights": true,
+      "openrouter_id": "moonshotai/kimi-k3.1-pro",
+      "context_tokens": 1048576,
+      "price_in_per_m": 0.3,
+      "price_out_per_m": 8.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "reasoning": {
+          "value": 38.1,
+          "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+          "source_name": "Moonshot AI",
+          "setting": "Max effort, Claude Code harness"
+        }
+      }
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "lab": "deepseek",
+      "released": "2026-12-14",
+      "tier": "fast",
+      "open_weights": true,
+      "openrouter_id": "deepseek/deepseek-v4.1-flash-1214",
+      "context_tokens": 1048576,
+      "price_in_per_m": 0.02,
+      "price_out_per_m": 0.1,
       "input_modalities": [
         "text",
         "image"
       ],
       "tools": true,
-      "facts_source_url": "https://openrouter.ai/sample/sample-model-d",
+      "facts_source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
       "facts_as_of": "2026-12-26",
       "scores": {
         "coding": {
-          "value": 73.3,
-          "source_url": "https://example.com/d-post",
-          "source_name": "Sample Lab",
-          "setting": "with extended thinking"
+          "value": 61.1,
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source_name": "DeepSeek",
+          "setting": "Claude Code harness; effort not stated"
+        },
+        "agents": {
+          "value": 83.3,
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source_name": "DeepSeek",
+          "setting": "82-task offline set; scoring method and effort not stated"
         },
         "reasoning": {
-          "value": 75.4,
-          "source_url": "https://example.com/d-post",
-          "source_name": "Sample Lab",
-          "setting": "no tools"
+          "value": 46.5,
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source_name": "DeepSeek",
+          "setting": "Claude Code harness; effort not stated"
         }
       }
     },
     {
-      "slug": "sample-model-e",
-      "name": "Sample Model E",
-      "lab": "openai",
-      "released": "2026-08-05",
-      "tier": "fast",
-      "open_weights": true,
-      "openrouter_id": null,
-      "context_tokens": 131072,
-      "price_in_per_m": 0.05,
-      "price_out_per_m": 0.25,
+      "slug": "minimax-m4",
+      "name": "MiniMax M4",
+      "lab": "minimax",
+      "released": "2026-12-03",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "minimax/minimax-m4",
+      "context_tokens": 1048576,
+      "price_in_per_m": 0.8,
+      "price_out_per_m": 3.1,
       "input_modalities": [
-        "text"
+        "text",
+        "image",
+        "video"
       ],
       "tools": true,
-      "facts_source_url": "https://example.com/sample-model-e-pricing",
+      "facts_source_url": "https://openrouter.ai/minimax/minimax-m4",
       "facts_as_of": "2026-12-26",
       "scores": {
         "coding": {
-          "value": 62.4,
-          "source_url": "https://example.com/e-card",
-          "source_name": "Sample Lab",
-          "setting": "high reasoning effort"
+          "value": 56.6,
+          "source_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf",
+          "source_name": "MiniMax",
+          "setting": "Max effort; harness not stated"
+        },
+        "reasoning": {
+          "value": 42.9,
+          "source_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf",
+          "source_name": "MiniMax",
+          "setting": "Max effort; harness not stated"
         }
       }
+    },
+    {
+      "slug": "glm-5-4",
+      "name": "GLM-5.4",
+      "lab": "z-ai",
+      "released": "2026-11-23",
+      "tier": "flagship",
+      "open_weights": true,
+      "openrouter_id": "z-ai/glm-5.4",
+      "context_tokens": 1048576,
+      "price_in_per_m": 1.4,
+      "price_out_per_m": 4.4,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/z-ai/glm-5.4",
+      "facts_as_of": "2026-12-26",
+      "scores": {}
     }
   ]
 }
