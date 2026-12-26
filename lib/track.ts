@@ -25,6 +25,8 @@ const DAYS = ["1-7", "8-30", "31+"] as const
  *   bet_complete  reached the end-of-edition marker (once per page view)
  *   bet_share     used the Share button (native share sheet or copy link)
  *   cta_click     RSS link, an outbound source / catalog link, or a builder's "Visit" link
+ *   ledger_compare  changed the Ledger's model selection (debounced): how many are picked and which
+ *                 Ledger model slugs (our own catalog slugs, sorted, comma-joined; never free text)
  * Never item text, headlines or URLs.
  */
 const SCHEMA = {
@@ -33,6 +35,7 @@ const SCHEMA = {
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },
   cta_click: { where: ["rss", "source", "builder", "contact"] },
+  ledger_compare: { count: ["0", "1", "2", "3"], models: /^[a-z0-9][a-z0-9-]{0,29}(,[a-z0-9][a-z0-9-]{0,29}){0,2}$/ },
 } as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
 
 type Rule = readonly string[] | RegExp

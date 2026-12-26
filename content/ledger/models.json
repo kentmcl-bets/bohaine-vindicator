@@ -1,0 +1,211 @@
+{
+  "updated": "2026-12-26",
+  "axes": [
+    {
+      "key": "coding",
+      "label": "Coding",
+      "benchmark": "sample-coding-bench",
+      "benchmark_name": "Sample Coding Bench",
+      "unit": "%",
+      "what": "Sample: fixes real bugs in real code repositories."
+    },
+    {
+      "key": "agents",
+      "label": "Agents",
+      "benchmark": "sample-agent-bench",
+      "benchmark_name": "Sample Agent Bench",
+      "unit": "%",
+      "what": "Sample: finishes multi-step jobs in a terminal on its own."
+    },
+    {
+      "key": "reasoning",
+      "label": "Reasoning",
+      "benchmark": "sample-reasoning-bench",
+      "benchmark_name": "Sample Reasoning Bench",
+      "unit": "%",
+      "what": "Sample: answers graduate-level science questions."
+    }
+  ],
+  "models": [
+    {
+      "slug": "sample-model-a",
+      "name": "Sample Model A",
+      "lab": "anthropic",
+      "released": "2026-11-24",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "sample/sample-model-a",
+      "context_tokens": 1000000,
+      "price_in_per_m": 5.0,
+      "price_out_per_m": 25.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/sample/sample-model-a",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 80.9,
+          "source_url": "https://example.com/a-card",
+          "source_name": "Sample Lab",
+          "setting": "with extended thinking, max effort"
+        },
+        "agents": {
+          "value": 62.3,
+          "source_url": "https://example.com/a-card",
+          "source_name": "Sample Lab",
+          "setting": "default harness, 100 turns"
+        },
+        "reasoning": {
+          "value": 87.0,
+          "source_url": "https://example.com/a-card",
+          "source_name": "Sample Lab",
+          "setting": "no tools"
+        }
+      }
+    },
+    {
+      "slug": "sample-model-b",
+      "name": "Sample Model B",
+      "lab": "openai",
+      "released": "2026-12-11",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "sample/sample-model-b",
+      "context_tokens": 400000,
+      "price_in_per_m": 1.25,
+      "price_out_per_m": 10.0,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/sample/sample-model-b",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 76.3,
+          "source_url": "https://example.com/b-post",
+          "source_name": "Sample Lab",
+          "setting": "high reasoning effort"
+        },
+        "agents": {
+          "value": 58.1,
+          "source_url": "https://example.com/b-post",
+          "source_name": "Sample Lab",
+          "setting": "high reasoning effort"
+        },
+        "reasoning": {
+          "value": 88.4,
+          "source_url": "https://example.com/b-post",
+          "source_name": "Sample Lab",
+          "setting": "with python"
+        }
+      }
+    },
+    {
+      "slug": "sample-model-c",
+      "name": "Sample Model C",
+      "lab": "google-deepmind",
+      "released": "2026-11-18",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "sample/sample-model-c",
+      "context_tokens": 1048576,
+      "price_in_per_m": 2.0,
+      "price_out_per_m": 12.0,
+      "input_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "file"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/sample/sample-model-c",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 76.2,
+          "source_url": "https://example.com/c-card",
+          "source_name": "Sample Lab",
+          "setting": "single attempt"
+        },
+        "agents": {
+          "value": 54.2,
+          "source_url": "https://example.com/c-card",
+          "source_name": "Sample Lab",
+          "setting": "Terminus 2 harness"
+        },
+        "reasoning": {
+          "value": 91.9,
+          "source_url": "https://example.com/c-card",
+          "source_name": "Sample Lab",
+          "setting": "no tools"
+        }
+      }
+    },
+    {
+      "slug": "sample-model-d",
+      "name": "Sample Model D",
+      "lab": "anthropic",
+      "released": "2026-10-15",
+      "tier": "fast",
+      "open_weights": false,
+      "openrouter_id": "sample/sample-model-d",
+      "context_tokens": 200000,
+      "price_in_per_m": 1.0,
+      "price_out_per_m": 5.0,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/sample/sample-model-d",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 73.3,
+          "source_url": "https://example.com/d-post",
+          "source_name": "Sample Lab",
+          "setting": "with extended thinking"
+        },
+        "reasoning": {
+          "value": 75.4,
+          "source_url": "https://example.com/d-post",
+          "source_name": "Sample Lab",
+          "setting": "no tools"
+        }
+      }
+    },
+    {
+      "slug": "sample-model-e",
+      "name": "Sample Model E",
+      "lab": "openai",
+      "released": "2026-08-05",
+      "tier": "fast",
+      "open_weights": true,
+      "openrouter_id": null,
+      "context_tokens": 131072,
+      "price_in_per_m": 0.05,
+      "price_out_per_m": 0.25,
+      "input_modalities": [
+        "text"
+      ],
+      "tools": true,
+      "facts_source_url": "https://example.com/sample-model-e-pricing",
+      "facts_as_of": "2026-12-26",
+      "scores": {
+        "coding": {
+          "value": 62.4,
+          "source_url": "https://example.com/e-card",
+          "source_name": "Sample Lab",
+          "setting": "high reasoning effort"
+        }
+      }
+    }
+  ]
+}

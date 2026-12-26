@@ -4,25 +4,25 @@
  */
 import { site } from "@/site.config"
 import { parseAll, DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS } from "./content-core"
-import type { Correction, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus } from "./content-core"
+import type { Correction, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Ledger, LedgerModel } from "./content-core"
 
 export { DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS }
-export type { Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Correction }
+export type { Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Correction, Ledger, LedgerModel }
 
-type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[] }
+type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger }
 let cache: Store | null = null
 
 function load(): Store {
   if (cache) return cache
-  const { editions, catalog, builders, corrections, errors } = parseAll()
-  if (errors.length) throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`)
+  const { editions, catalog, builders, corrections, ledger, errors } = parseAll()
+  if (errors.length || !ledger) throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`)
   // Samples exist so the layout can be checked before launch. Once launched they vanish everywhere.
   const visible = editions.filter((e) => !(e.sample && site.launched))
   visible.sort((a, b) => (a.date < b.date ? 1 : -1))
   catalog.sort((a, b) => a.name.localeCompare(b.name))
   const shown = builders.filter((b) => !(b.sample && site.launched))
   shown.sort((a, b) => (a.featured === b.featured ? a.name.localeCompare(b.name) : a.featured < b.featured ? 1 : -1))
-  cache = { editions: visible, catalog, builders: shown, corrections }
+  cache = { editions: visible, catalog, builders: shown, corrections, ledger }
   return cache
 }
 
@@ -88,12 +88,21 @@ export function getBuildersUsing(slug: string): Builder[] {
   return getBuilders().filter((b) => b.built_with.includes(slug))
 }
 
+/** The Ledger (content/ledger/models.json), validated. Models keep file order. */
+export function getLedger(): Ledger {
+  return load().ledger
+}
+
+export function getLedgerModel(slug: string): LedgerModel | undefined {
+  return getLedger().models.find((m) => m.slug === slug)
+}
+
 /**
- * Catalog entries with at least one visible mention or visible builder (entries with neither get no page
- * yet, to avoid thin pages).
+ * Catalog entries with at least one visible mention, visible builder, or a row in the Ledger (entries with
+ * none get no page yet, to avoid thin pages; Ledger rows link to their model's page).
  */
 export function getCatalog(): CatalogEntry[] {
-  return load().catalog.filter((c) => getMentions(c.slug).length > 0 || getBuildersUsing(c.slug).length > 0)
+  return load().catalog.filter((c) => getMentions(c.slug).length > 0 || getBuildersUsing(c.slug).length > 0 || !!getLedgerModel(c.slug))
 }
 
 export function getCatalogEntry(slug: string): CatalogEntry | undefined {

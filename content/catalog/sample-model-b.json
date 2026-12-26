@@ -1,0 +1,7 @@
+{
+  "slug": "sample-model-b",
+  "name": "Sample Model B",
+  "kind": "model",
+  "one_liner": "Fixture model for building the Ledger (sample data, not a real model).",
+  "url": "https://example.com/sample-model-b"
+}

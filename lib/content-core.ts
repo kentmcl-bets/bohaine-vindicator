@@ -306,12 +306,194 @@ export function parseCorrections(editionDates: Set<string>, errors: string[]): C
   return out.sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
-export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; errors: string[] } {
+/* ---------- The Ledger: content/ledger/models.json (contract: content/README.md) ---------- */
+
+/** The three lab-reported axes, in radar order. The site derives Value and Context itself. */
+export const LEDGER_AXES = ["coding", "agents", "reasoning"] as const
+export type LedgerAxisKey = (typeof LEDGER_AXES)[number]
+export const LEDGER_TIERS = ["flagship", "fast"] as const
+export type LedgerTier = (typeof LEDGER_TIERS)[number]
+export const MODALITIES = ["text", "image", "audio", "video", "file"] as const
+export type Modality = (typeof MODALITIES)[number]
+
+export type LedgerAxis = { key: LedgerAxisKey; label: string; benchmark: string; benchmark_name: string; unit: string; what: string }
+export type LedgerScore = { value: number; source_url: string; source_name: string; setting: string }
+export type LedgerModel = {
+  slug: string
+  name: string
+  lab: string
+  released: string
+  tier: LedgerTier
+  open_weights: boolean
+  openrouter_id: string | null
+  context_tokens: number
+  price_in_per_m: number
+  price_out_per_m: number
+  input_modalities: Modality[]
+  tools: boolean
+  facts_source_url: string
+  facts_as_of: string
+  scores: Partial<Record<LedgerAxisKey, LedgerScore>>
+}
+export type Ledger = { updated: string; axes: LedgerAxis[]; models: LedgerModel[] }
+
+const HTTPS = /^https:\/\/\S+$/
+
+/** Validates parsed models.json against the contract. Pushes every problem to errors; returns null if unusable. */
+export function validateLedger(data: unknown, catalog: CatalogEntry[], errors: string[], where = "content/ledger/models.json"): Ledger | null {
+  if (!isObj(data)) {
+    errors.push(`${where}: must be a JSON object`)
+    return null
+  }
+  const kindOf = new Map(catalog.map((c) => [c.slug, c.kind]))
+  const updated = str(data, "updated", where, errors)
+  if (updated && !validDate(updated)) errors.push(`${where}: updated "${updated}" must be a real YYYY-MM-DD date`)
+
+  const axes: LedgerAxis[] = []
+  if (!Array.isArray(data.axes) || data.axes.length !== LEDGER_AXES.length) {
+    errors.push(`${where}: "axes" must be an array of exactly ${LEDGER_AXES.length} axes (${LEDGER_AXES.join(", ")})`)
+  } else {
+    data.axes.forEach((a: unknown, i: number) => {
+      const w = `${where} axes[${i}]`
+      if (!isObj(a)) {
+        errors.push(`${w}: must be an object`)
+        return
+      }
+      const key = str(a, "key", w, errors) as LedgerAxisKey
+      if (typeof a.unit !== "string") errors.push(`${w}: "unit" must be a string (may be empty)`)
+      if (key && key !== LEDGER_AXES[i]) errors.push(`${w}: key must be "${LEDGER_AXES[i]}" (axes run ${LEDGER_AXES.join(", ")}, in that order)`)
+      axes.push({
+        key,
+        label: str(a, "label", w, errors),
+        benchmark: str(a, "benchmark", w, errors, SLUG),
+        benchmark_name: str(a, "benchmark_name", w, errors),
+        unit: typeof a.unit === "string" ? a.unit : "",
+        what: str(a, "what", w, errors),
+      })
+    })
+  }
+  const unitOf = new Map(axes.map((a) => [a.key, a.unit]))
+
+  const models: LedgerModel[] = []
+  if (!Array.isArray(data.models) || data.models.length === 0) {
+    errors.push(`${where}: "models" must be a non-empty array`)
+  } else {
+    const seen = new Set<string>()
+    data.models.forEach((m: unknown, i: number) => {
+      const w = `${where} models[${i}]`
+      if (!isObj(m)) {
+        errors.push(`${w}: must be an object`)
+        return
+      }
+      const slug = str(m, "slug", w, errors, SLUG)
+      if (slug) {
+        if (seen.has(slug)) errors.push(`${w}: duplicate model slug "${slug}"`)
+        seen.add(slug)
+        if (!kindOf.has(slug)) errors.push(`${w}: slug "${slug}" needs a catalog entry (add content/catalog/${slug}.json with kind "model")`)
+        else if (kindOf.get(slug) !== "model") errors.push(`${w}: catalog entry "${slug}" must have kind "model" (is "${kindOf.get(slug)}")`)
+      }
+      const lab = str(m, "lab", w, errors, SLUG)
+      if (lab) {
+        if (!kindOf.has(lab)) errors.push(`${w}: lab "${lab}" needs a catalog entry (add content/catalog/${lab}.json with kind "lab")`)
+        else if (kindOf.get(lab) !== "lab") errors.push(`${w}: lab "${lab}" must be a catalog entry of kind "lab" (is "${kindOf.get(lab)}")`)
+      }
+      const released = str(m, "released", w, errors)
+      if (released && !validDate(released)) errors.push(`${w}: released "${released}" must be a real YYYY-MM-DD date`)
+      const factsAsOf = str(m, "facts_as_of", w, errors)
+      if (factsAsOf && !validDate(factsAsOf)) errors.push(`${w}: facts_as_of "${factsAsOf}" must be a real YYYY-MM-DD date`)
+      const tier = str(m, "tier", w, errors) as LedgerTier
+      if (tier && !LEDGER_TIERS.includes(tier)) errors.push(`${w}: tier "${tier}" must be one of ${LEDGER_TIERS.join(", ")}`)
+      for (const k of ["open_weights", "tools"]) if (typeof m[k] !== "boolean") errors.push(`${w}: "${k}" must be true or false`)
+      const orId = m.openrouter_id
+      if (orId !== null && (typeof orId !== "string" || !/^[a-z0-9._~:-]+\/[a-z0-9._~:-]+$/i.test(orId))) {
+        errors.push(`${w}: "openrouter_id" must be an OpenRouter id like "lab/model" or null`)
+      }
+      const ctx = m.context_tokens
+      if (typeof ctx !== "number" || !Number.isInteger(ctx) || ctx <= 0) errors.push(`${w}: "context_tokens" must be a positive integer`)
+      for (const k of ["price_in_per_m", "price_out_per_m"]) {
+        const v = m[k]
+        if (typeof v !== "number" || !Number.isFinite(v) || v < 0) errors.push(`${w}: "${k}" must be a number >= 0 (USD per 1M tokens)`)
+      }
+      let mods: Modality[] = []
+      const im = m.input_modalities
+      if (!Array.isArray(im) || im.length === 0 || im.some((x) => typeof x !== "string")) {
+        errors.push(`${w}: "input_modalities" must be a non-empty array of ${MODALITIES.join(", ")}`)
+      } else {
+        mods = im as Modality[]
+        for (const x of mods) if (!MODALITIES.includes(x)) errors.push(`${w}: unknown input modality "${x}" (use ${MODALITIES.join(", ")})`)
+        if (new Set(mods).size !== mods.length) errors.push(`${w}: "input_modalities" lists the same modality twice`)
+      }
+      const scores: Partial<Record<LedgerAxisKey, LedgerScore>> = {}
+      if (!isObj(m.scores)) {
+        errors.push(`${w}: "scores" must be an object (may be empty; omit an axis the lab didn't report)`)
+      } else {
+        for (const [k, s] of Object.entries(m.scores)) {
+          const ws = `${w} scores.${k}`
+          if (!(LEDGER_AXES as readonly string[]).includes(k)) {
+            errors.push(`${ws}: unknown axis (score keys must be among ${LEDGER_AXES.join(", ")})`)
+            continue
+          }
+          if (!isObj(s)) {
+            errors.push(`${ws}: must be an object {value, source_url, source_name, setting}`)
+            continue
+          }
+          const v = s.value
+          if (typeof v !== "number" || !Number.isFinite(v)) errors.push(`${ws}: "value" must be a number`)
+          else if (unitOf.get(k as LedgerAxisKey) === "%" && (v < 0 || v > 100)) errors.push(`${ws}: "value" ${v} must be 0-100 for a % axis`)
+          scores[k as LedgerAxisKey] = {
+            value: typeof v === "number" ? v : 0,
+            source_url: str(s, "source_url", ws, errors, HTTPS),
+            source_name: str(s, "source_name", ws, errors),
+            setting: str(s, "setting", ws, errors),
+          }
+        }
+      }
+      models.push({
+        slug,
+        name: str(m, "name", w, errors),
+        lab,
+        released,
+        tier,
+        open_weights: m.open_weights === true,
+        openrouter_id: typeof orId === "string" ? orId : null,
+        context_tokens: typeof ctx === "number" ? ctx : 0,
+        price_in_per_m: typeof m.price_in_per_m === "number" ? m.price_in_per_m : 0,
+        price_out_per_m: typeof m.price_out_per_m === "number" ? m.price_out_per_m : 0,
+        input_modalities: mods,
+        tools: m.tools === true,
+        facts_source_url: str(m, "facts_source_url", w, errors, HTTPS),
+        facts_as_of: factsAsOf,
+        scores,
+      })
+    })
+  }
+  return { updated, axes, models }
+}
+
+/** Reads and validates content/ledger/models.json (required: /ledger is built from it). */
+export function parseLedger(catalog: CatalogEntry[], errors: string[]): Ledger | null {
+  const file = path.join(ROOT, "ledger", "models.json")
+  if (!fs.existsSync(file)) {
+    errors.push("content/ledger/models.json: missing (the /ledger page is built from it)")
+    return null
+  }
+  let data: unknown
+  try {
+    data = JSON.parse(fs.readFileSync(file, "utf8"))
+  } catch (e) {
+    errors.push(`content/ledger/models.json: invalid JSON (${(e as Error).message})`)
+    return null
+  }
+  return validateLedger(data, catalog, errors)
+}
+
+export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger | null; errors: string[] } {
   const errors: string[] = []
   const catalog = parseCatalog(errors)
   const slugs = new Set(catalog.map((c) => c.slug))
   const editions = parseEditions(slugs, errors)
   const builders = parseBuilders(slugs, errors)
   const corrections = parseCorrections(new Set(editions.map((e) => e.date)), errors)
-  return { editions, catalog, builders, corrections, errors }
+  const ledger = parseLedger(catalog, errors)
+  return { editions, catalog, builders, corrections, ledger, errors }
 }
