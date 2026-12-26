@@ -3,7 +3,7 @@ export function FollowBlock() {
   return (
     <section aria-labelledby="follow" className="mt-16 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
       <h2 id="follow" className="smallcaps text-xs text-[var(--accent)]">Follow the Vindicator</h2>
-      <p className="mt-3 text-lg font-semibold tracking-tight">One edition each weekday. Six stories at most.</p>
+      <p className="mt-3 text-lg font-semibold tracking-tight">Weekdays, when the news earns it. Six stories at most.</p>
       <ul className="mt-5 space-y-3 text-[0.95rem]">
         <li className="flex items-center gap-3">
           <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-[var(--accent)]">

@@ -23,7 +23,7 @@ export default function About() {
 
         <h2 className="smallcaps text-xs text-[var(--muted)]">What this is</h2>
         <p>
-          {site.name} is a daily paper about AI, printed each weekday. Each edition carries six stories at most,
+          {site.name} is a paper about AI, printed on weekdays when the news earns it; a quiet day gets a short edition or none. Each edition carries six stories at most,
           ranked by how much they matter, with a line on why each one is worth your attention. Then it stops.
         </p>
 

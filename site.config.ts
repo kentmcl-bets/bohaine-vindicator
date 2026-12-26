@@ -24,7 +24,7 @@ export const site = {
     { path: "/privacy", priority: 0.2 },
   ],
   /** Until true, production stays noindex (placeholder up, not launched yet) */
-  launched: false,
+  launched: true,
 } as const
 
 /** Shared GA4 "Bets" property. Every bet uses the same tag; reports split by hostname. */

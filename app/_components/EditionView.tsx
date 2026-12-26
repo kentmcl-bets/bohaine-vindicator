@@ -4,6 +4,7 @@ import { EndOfEdition } from "./EndOfEdition"
 import { FollowBlock } from "./FollowBlock"
 import { DeskLabel, LeadItem, StoryItem } from "./ItemArticle"
 import { ShareButton } from "./ShareButton"
+import { StillOnTheWire } from "./StillOnTheWire"
 
 /**
  * One edition: the lead (headline, dek, first item) with an "In this edition" index beside it on
@@ -15,12 +16,15 @@ export function EditionView({
   prev,
   next,
   showDateline,
+  wire,
 }: {
   edition: Edition
   where: "front" | "edition"
   prev?: Edition
   next?: Edition
   showDateline?: boolean
+  /** Front page only: earlier editions for the "Still on the wire" strip */
+  wire?: Edition[]
 }) {
   const [lead, ...rest] = edition.items
   const path = `/editions/${edition.date}`
@@ -87,6 +91,7 @@ export function EditionView({
       )}
 
       <div className="max-w-[44rem] mx-auto">
+        {wire && <StillOnTheWire editions={wire} />}
         <EndOfEdition where={where} number={edition.number} />
         <nav aria-label="Editions" className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
           {prev ? (
