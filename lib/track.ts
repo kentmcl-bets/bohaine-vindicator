@@ -8,6 +8,8 @@
  *   bet_share     they shared or copied a result
  *   bet_return    a return visit 1+ days later (sent once per visit)
  */
+import { site } from "@/site.config"
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
@@ -50,7 +52,8 @@ export function cleanProps(name: BetEvent, props: Record<string, unknown> = {}):
 export function track(name: BetEvent, props?: Record<string, unknown>): void {
   if (typeof window === "undefined" || !window.gtag) return
   try {
-    window.gtag("event", name, cleanProps(name, props))
+    // bet_id rides on every event: GA4 drops custom params set via gtag('set'/'config') on this property
+    window.gtag("event", name, { ...cleanProps(name, props), bet_id: site.betId })
   } catch {
     // analytics must never break the site
   }
