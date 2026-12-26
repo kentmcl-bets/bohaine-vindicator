@@ -31,10 +31,12 @@ export default function BuildersIndex() {
             ))}
           </ol>
         )}
-        <p className="mt-10 text-[0.95rem] text-[var(--muted)]">
-          <span className="smallcaps text-[0.7rem] text-[var(--text)] mr-2">Submissions open soon</span>
-          Built something by directing AI? You&apos;ll be able to put it forward here.
-        </p>
+        <div className="mt-12">
+          <h2 className="smallcaps text-xs text-[var(--text)]">Submissions open soon</h2>
+          <p className="mt-2 text-[0.95rem] text-[var(--muted)] leading-relaxed">
+            Built something by directing AI? Soon you&apos;ll be able to put it forward here.
+          </p>
+        </div>
       </div>
     </>
   )

@@ -43,16 +43,16 @@ export default async function BuilderPage({ params }: Props) {
         <h1 className="mt-3 text-3xl sm:text-5xl headline leading-tight">{b.name}</h1>
         <p className="mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug text-pretty">{b.one_liner}</p>
 
-        <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-[var(--border)] py-4 text-[0.95rem]">
-          <dt className="smallcaps text-[0.7rem] text-[var(--muted)] pt-1">For</dt>
+        <dl className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5 border-y border-[var(--border)] py-4 text-[0.95rem]">
+          <dt className="smallcaps text-[0.7rem] text-[var(--muted)]">For</dt>
           <dd className="text-[var(--body)]">{b.audience}</dd>
-          <dt className="smallcaps text-[0.7rem] text-[var(--muted)] pt-1">Status</dt>
+          <dt className="smallcaps text-[0.7rem] text-[var(--muted)]">Status</dt>
           <dd><StatusPill status={b.status} /></dd>
-          <dt className="smallcaps text-[0.7rem] text-[var(--muted)] pt-1">Featured</dt>
+          <dt className="smallcaps text-[0.7rem] text-[var(--muted)]">Featured</dt>
           <dd className="text-[var(--body)]"><time dateTime={b.featured}>{formatDate(b.featured)}</time></dd>
         </dl>
 
-        <p className="mt-6">
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
           <a
             href={b.url}
             target="_blank"
@@ -66,7 +66,7 @@ export default async function BuilderPage({ params }: Props) {
               <path d="M7 17 17 7" /><path d="M8 7h9v9" />
             </svg>
           </a>
-          <span className="ml-3 text-sm text-[var(--muted)]">{host(b.url)}</span>
+          <span className="text-sm text-[var(--muted)]">{host(b.url)}</span>
         </p>
 
         {b.from_publisher && (
