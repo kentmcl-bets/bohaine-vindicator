@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:live": "sh scripts/launch-check.sh"
+    "check:live": "sh scripts/launch-check.sh",
+    "validate": "node scripts/validate.mts"
   },
   "dependencies": {
     "next": "16.1.6",
