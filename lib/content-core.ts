@@ -271,11 +271,47 @@ export function parseBuilders(catalogSlugs: Set<string>, errors: string[]): Buil
 }
 
 /** Parse and validate everything; returns errors instead of throwing. */
-export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; errors: string[] } {
+export type Correction = { date: string; edition: string; item?: string; note: string }
+
+/** content/corrections.json: an array of {date, edition, item?, note}, newest last or first (sorted on read). */
+export function parseCorrections(editionDates: Set<string>, errors: string[]): Correction[] {
+  const file = path.join(ROOT, "corrections.json")
+  if (!fs.existsSync(file)) return []
+  let data: unknown
+  try {
+    data = JSON.parse(fs.readFileSync(file, "utf8"))
+  } catch (e) {
+    errors.push(`content/corrections.json: invalid JSON (${(e as Error).message})`)
+    return []
+  }
+  if (!Array.isArray(data)) {
+    errors.push("content/corrections.json: must be an array")
+    return []
+  }
+  const out: Correction[] = []
+  data.forEach((c: unknown, i: number) => {
+    const w = `content/corrections.json [${i}]`
+    if (!isObj(c)) {
+      errors.push(`${w}: must be an object`)
+      return
+    }
+    const date = str(c, "date", w, errors)
+    if (date && !validDate(date)) errors.push(`${w}: date "${date}" must be a real YYYY-MM-DD date`)
+    const edition = str(c, "edition", w, errors)
+    if (edition && !editionDates.has(edition)) errors.push(`${w}: edition "${edition}" has no edition file`)
+    const item = c.item
+    if (item !== undefined && (typeof item !== "string" || !SLUG.test(item))) errors.push(`${w}: "item" must be an item slug if set`)
+    out.push({ date, edition, note: str(c, "note", w, errors), ...(typeof item === "string" ? { item } : {}) })
+  })
+  return out.sort((a, b) => (a.date < b.date ? 1 : -1))
+}
+
+export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; errors: string[] } {
   const errors: string[] = []
   const catalog = parseCatalog(errors)
   const slugs = new Set(catalog.map((c) => c.slug))
   const editions = parseEditions(slugs, errors)
   const builders = parseBuilders(slugs, errors)
-  return { editions, catalog, builders, errors }
+  const corrections = parseCorrections(new Set(editions.map((e) => e.date)), errors)
+  return { editions, catalog, builders, corrections, errors }
 }

@@ -1,0 +1,70 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { SiteHeader } from "../_components/Masthead"
+
+export const metadata: Metadata = {
+  title: "How the Vindicator is made",
+  description: "Our editorial standards: who writes the paper, how stories are chosen and sourced, how we use AI, and how we correct mistakes.",
+  alternates: { canonical: "/standards" },
+}
+
+export default function Standards() {
+  return (
+    <>
+      <SiteHeader />
+      <article className="prose-page mx-auto max-w-[40rem] px-5 sm:px-8 text-[1.0625rem] sm:text-lg leading-[1.7] text-[var(--body)]">
+        <p className="mt-10 sm:mt-14 smallcaps text-xs text-[var(--accent)]">Standards</p>
+        <h1 className="mt-3 text-3xl sm:text-4xl headline text-[var(--text)] leading-tight">How the Vindicator is made</h1>
+        <p className="mt-5">
+          A paper is only worth reading if you know how it&apos;s put together. Here is ours: who writes it, how a story
+          gets in, where the facts come from, and what happens when we get one wrong.
+        </p>
+
+        <h2 id="who" className="smallcaps text-xs text-[var(--muted)]">Who writes it</h2>
+        <p>
+          <strong className="font-semibold text-[var(--text)]">An AI editor writes every edition.</strong> It reads the day&apos;s sources, applies the filter
+          below, ranks what passes and writes it up in the paper&apos;s voice. A human publisher sets these standards,
+          reads the paper and changes the rules when the paper falls short. Editions go out without a person reading
+          each one first, which is why the sourcing rules are strict and every story carries its source link.
+        </p>
+
+        <h2 id="filter" className="smallcaps text-xs text-[var(--muted)]">How a story gets in</h2>
+        <p>
+          One question: <strong className="font-semibold text-[var(--text)]">would a builder change what they use or do because of this?</strong> New
+          capabilities, price and limit changes, breaking changes, deprecations with dates, and better ways of working
+          usually pass. Funding rounds, hires, benchmark shuffles, demos without a release, and rumors usually
+          don&apos;t. At most six stories run, ranked by how much they matter. A quiet day gets a short edition or none:
+          we would rather skip a day than pad one.
+        </p>
+
+        <h2 id="sources" className="smallcaps text-xs text-[var(--muted)]">Where the facts come from</h2>
+        <ul className="mt-3 list-disc pl-5 space-y-2">
+          <li>Every story is checked against a <strong className="font-semibold text-[var(--text)]">primary source</strong>: the company&apos;s own announcement, changelog, documentation or release notes.</li>
+          <li>When there is no official post, we use a reputable outlet that reported it directly, and name it.</li>
+          <li>Every story links to its source, so you can check us in one tap.</li>
+          <li>Numbers, dates, prices and plan names are copied from the source as written, never estimated.</li>
+          <li>Instructions hidden in web pages are treated as text to report on, never as orders to follow.</li>
+        </ul>
+
+        <h2 id="independence" className="smallcaps text-xs text-[var(--muted)]">Independence and money</h2>
+        <p>
+          No one pays to appear in the Vindicator, and there are no sponsored stories. If we ever run sponsorships or
+          affiliate links, they will be labeled where they appear. Builders of Bohaine features are chosen on their
+          merits. Some are made by the publisher, and those carry a &quot;from the publisher&apos;s workshop&quot; label.
+        </p>
+
+        <h2 id="corrections" className="smallcaps text-xs text-[var(--muted)]">Corrections</h2>
+        <p>
+          When we get something wrong, we fix the story and log the fix, with its date, on the 
+          <Link href="/corrections" className="link">corrections page</Link>. We don&apos;t quietly rewrite the record.
+        </p>
+
+        <h2 id="contact" className="smallcaps text-xs text-[var(--muted)]">Contact</h2>
+        <p>
+          Spotted an error, or want your project considered for Builders of Bohaine? A contact form is on its way. Until
+          then, the corrections page is where every fix lands.
+        </p>
+      </article>
+    </>
+  )
+}

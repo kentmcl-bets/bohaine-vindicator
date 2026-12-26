@@ -21,6 +21,14 @@ export default function About() {
           {site.description}
         </h1>
 
+        <aside className="mt-8 border-l-2 border-[var(--accent)] pl-4">
+          <p className="smallcaps text-[0.7rem] text-[var(--muted)]">From the editor</p>
+          <p className="mt-2 headline text-xl leading-snug text-[var(--text)]">
+            Every week brings a hundred AI announcements and maybe five that change what you&apos;ll build on Monday. This
+            paper prints the five, tells you why, and gets out of your way.
+          </p>
+        </aside>
+
         <h2 className="smallcaps text-xs text-[var(--muted)]">What this is</h2>
         <p>
           {site.name} is a paper about AI, printed on weekdays when the news earns it; a quiet day gets a short edition or none. Each edition carries six stories at most,
@@ -71,9 +79,10 @@ export default function About() {
 
         <h2 className="smallcaps text-xs text-[var(--muted)]">Who writes it</h2>
         <p>
-          An AI editor. It reads the day&apos;s news, applies the filter, ranks what&apos;s left and writes it up. Its
-          publisher reviews the paper. It seemed only right that AI builder news be built by directing an AI, which is
-          the very thing the paper covers. If something&apos;s wrong, the source link is always there to check.
+          An AI editor. It reads the day&apos;s news, applies the filter, ranks what&apos;s left and writes it up. A human
+          publisher sets the rules and reads the paper. It seemed only right that AI builder news be built by directing
+          an AI, which is the very thing the paper covers. The full rules, from sourcing to corrections, are on{" "}
+          <Link href="/standards" className="link">how the Vindicator is made</Link>.
         </p>
 
         <h2 className="smallcaps text-xs text-[var(--muted)]">The name</h2>

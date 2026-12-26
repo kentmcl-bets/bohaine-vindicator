@@ -44,7 +44,8 @@ export default async function EditionPage({ params }: Props) {
     url,
     articleSection: "AI Builder News",
     author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "NewsMediaOrganization", "@id": `${site.url}/#org`, name: site.name, url: site.url, logo: `${site.url}/icon` },
+    isAccessibleForFree: true,
     articleBody: edition.items.map((i) => `${i.title}. ${plainText(i.body)}`).join("\n\n"),
   }
   return (

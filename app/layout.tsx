@@ -33,10 +33,21 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: site.name,
-  url: site.url,
-  description: site.description,
+  "@graph": [
+    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, description: site.description, publisher: { "@id": `${site.url}/#org` } },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": `${site.url}/#org`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/icon`,
+      publishingPrinciples: `${site.url}/standards`,
+      ethicsPolicy: `${site.url}/standards#independence`,
+      correctionsPolicy: `${site.url}/standards#corrections`,
+      verificationFactCheckingPolicy: `${site.url}/standards#sources`,
+      actionableFeedbackPolicy: `${site.url}/corrections`,
+    },
+  ],
 }
 
 const analyticsOn = IS_PROD && GA_ID.startsWith("G-")
@@ -67,6 +78,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/builders" className="hover:text-[var(--text)]">Builders</Link>
               <Link href="/catalog" className="hover:text-[var(--text)]">Catalog</Link>
               <Link href="/about" className="hover:text-[var(--text)]">About</Link>
+              <Link href="/standards" className="hover:text-[var(--text)]">Standards</Link>
+              <Link href="/corrections" className="hover:text-[var(--text)]">Corrections</Link>
               <a href="/feed.xml" data-track="cta_click" data-where="rss" className="hover:text-[var(--text)]">RSS</a>
               <Link href="/privacy" className="hover:text-[var(--text)]">Privacy</Link>
             </nav>

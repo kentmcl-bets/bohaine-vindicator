@@ -21,6 +21,8 @@ export const site = {
     { path: "/builders", priority: 0.6 },
     { path: "/catalog", priority: 0.6 },
     { path: "/about", priority: 0.5 },
+    { path: "/standards", priority: 0.4 },
+    { path: "/corrections", priority: 0.2 },
     { path: "/privacy", priority: 0.2 },
   ],
   /** Until true, production stays noindex (placeholder up, not launched yet) */
