@@ -1,0 +1,7 @@
+{
+  "slug": "claude",
+  "name": "Claude",
+  "kind": "model",
+  "one_liner": "Anthropic's family of large language models.",
+  "url": "https://www.anthropic.com/claude"
+}

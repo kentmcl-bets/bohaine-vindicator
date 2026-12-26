@@ -1,0 +1,7 @@
+{
+  "slug": "claude-code",
+  "name": "Claude Code",
+  "kind": "tool",
+  "one_liner": "Anthropic's agentic coding tool that works in your terminal and editor.",
+  "url": "https://www.anthropic.com/claude-code"
+}

@@ -14,15 +14,22 @@ declare global {
   }
 }
 
-const SLUG = /^[a-z0-9][a-z0-9-]{0,40}$/
 const DAYS = ["1-7", "8-30", "31+"] as const
 
+/**
+ * The Vindicator's events:
+ *   bet_start     clicked into an edition or a catalog entry from a list (front page, archive, catalog)
+ *   bet_complete  reached the end-of-edition marker (once per page view)
+ *   bet_share     used the Share button (native share sheet or copy link)
+ *   cta_click     RSS link, or an outbound source / catalog link
+ * Never item text, headlines or URLs.
+ */
 const SCHEMA = {
-  bet_start: { where: SLUG },
-  bet_complete: { where: SLUG },
-  bet_share: { how: ["link", "copy", "native"] },
+  bet_start: { where: ["archive", "front", "catalog"] },
+  bet_complete: { where: ["front", "edition"] },
+  bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },
-  cta_click: { where: SLUG },
+  cta_click: { where: ["rss", "source"] },
 } as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
 
 type Rule = readonly string[] | RegExp

@@ -1,0 +1,7 @@
+{
+  "slug": "mcp",
+  "name": "Model Context Protocol",
+  "kind": "technique",
+  "one_liner": "An open standard for connecting AI agents to tools and data sources.",
+  "url": "https://modelcontextprotocol.io"
+}

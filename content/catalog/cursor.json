@@ -1,0 +1,7 @@
+{
+  "slug": "cursor",
+  "name": "Cursor",
+  "kind": "tool",
+  "one_liner": "An AI-first code editor built on VS Code.",
+  "url": "https://cursor.com"
+}

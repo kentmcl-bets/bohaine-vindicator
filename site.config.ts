@@ -16,6 +16,9 @@ export const site = {
   /** Pages that belong in the sitemap (path, priority) */
   pages: [
     { path: "/", priority: 1.0 },
+    { path: "/editions", priority: 0.8 },
+    { path: "/catalog", priority: 0.6 },
+    { path: "/about", priority: 0.5 },
     { path: "/privacy", priority: 0.2 },
   ],
   /** Until true, production stays noindex (placeholder up, not launched yet) */

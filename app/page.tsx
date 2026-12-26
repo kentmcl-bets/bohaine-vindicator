@@ -1,18 +1,34 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { site } from "@/site.config"
+import { formatDate, getLatestEdition, getNeighbours, volumeOf } from "@/lib/content"
+import { EditionView } from "./_components/EditionView"
+import { FollowBlock } from "./_components/FollowBlock"
+import { Masthead } from "./_components/Masthead"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
-/** Pre-launch placeholder (noindex until site.launched). Replaced by the front page in the v1 build. */
 export default function Home() {
+  const edition = getLatestEdition()
+  if (!edition) {
+    return (
+      <>
+        <Masthead />
+        <section className="soft-gradient mx-auto max-w-2xl px-5 sm:px-8 pt-16 pb-6 text-center">
+          <p className="smallcaps text-xs text-[var(--accent)]">Coming soon</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">First edition on the presses.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-[var(--muted)]">{site.description}</p>
+          <p className="mt-6"><Link href="/about" className="link">What this is</Link></p>
+        </section>
+        <div className="mx-auto max-w-[44rem] px-5 sm:px-8"><FollowBlock /></div>
+      </>
+    )
+  }
+  const { prev } = getNeighbours(edition.date)
   return (
-    <div className="soft-gradient">
-      <section className="mx-auto max-w-3xl px-6 pt-28 pb-28 text-center">
-        <p className="text-sm uppercase tracking-[0.2em] text-[var(--muted)]">{site.tagline}</p>
-        <h1 className="mt-4 text-4xl sm:text-6xl font-semibold tracking-tight">{site.name}</h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg text-[var(--muted)]">{site.description}</p>
-        <p className="mt-10 text-[var(--muted)]">First edition on the presses.</p>
-      </section>
-    </div>
+    <>
+      <Masthead volume={volumeOf(edition)} number={edition.number} date={formatDate(edition.date)} />
+      <EditionView edition={edition} where="front" prev={prev} />
+    </>
   )
 }

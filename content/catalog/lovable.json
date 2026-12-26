@@ -1,0 +1,7 @@
+{
+  "slug": "lovable",
+  "name": "Lovable",
+  "kind": "tool",
+  "one_liner": "Builds and hosts full web apps from a chat description.",
+  "url": "https://lovable.dev"
+}

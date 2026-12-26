@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-24",
+  "number": 2,
+  "headline": "Sample: A longer lead headline to see how the front page handles two or three lines of type",
+  "dek": "Sample dek: what changed today, and whether you should do anything about it.",
+  "sample": true,
+  "items": [
+    {
+      "slug": "sample-editor-agent",
+      "section": "tools",
+      "title": "Sample: An AI editor adds background agents that open pull requests",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing. Here is **a bolded phrase** and [an inline link](https://example.com) to check the light markdown.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "cursor"
+      ]
+    },
+    {
+      "slug": "sample-lab-news",
+      "section": "industry",
+      "title": "Sample: A lab changes its usage limits for paid plans",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "anthropic",
+        "claude"
+      ]
+    },
+    {
+      "slug": "sample-app-builder",
+      "section": "tools",
+      "title": "Sample: An app builder adds a database you never have to set up",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "lovable"
+      ]
+    },
+    {
+      "slug": "sample-protocol",
+      "section": "ideas",
+      "title": "Sample: Connecting your agent to your calendar, the plain way",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "mcp",
+        "claude-code"
+      ]
+    },
+    {
+      "slug": "sample-builder-two",
+      "section": "builders",
+      "title": "Sample: An operator replaces three SaaS tools with one agent",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "claude-code"
+      ]
+    },
+    {
+      "slug": "sample-model-two",
+      "section": "models",
+      "title": "Sample: A small fast model is now good enough for routine edits",
+      "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
+      "why": "Sample: one line on why a builder would change what they use or do.",
+      "source_url": "https://example.com",
+      "source_name": "Example Source",
+      "catalog": [
+        "claude",
+        "cursor"
+      ]
+    }
+  ]
+}
