@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useMemo, useRef, useState, type MouseEvent } from "react"
 import { useSearchParams } from "next/navigation"
 import type { LedgerAxis, LedgerModel } from "@/lib/content-core"
 import { MAX_SELECTED, parseSelection, radarAxes, radarRadii, rawValue } from "@/lib/ledger"
@@ -62,7 +62,8 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
     const url = new URL(window.location.href)
     if (list.length) url.searchParams.set("m", list.join(","))
     else url.searchParams.delete("m")
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
+    // Slugs never need escaping, so keep the commas readable in the shared link
+    window.history.replaceState(null, "", `${url.pathname}${url.search.replace(/%2C/gi, ",")}${url.hash}`)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
       track("ledger_compare", { count: String(list.length), models: [...list].sort().join(",") })
@@ -87,6 +88,16 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
       next[next.indexOf(null)] = slug
     }
     commit(next, [...nextOrder, slug])
+  }
+
+  /** The axis whose spoke is closest to the pointer (null outside the chart), so the whole radar is a target. */
+  function axisAt(e: MouseEvent<SVGSVGElement>): number | null {
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - box.left) / box.width) * W - CX
+    const y = ((e.clientY - box.top) / box.height) * H - CY
+    if (Math.hypot(x, y) > R * 1.1) return null
+    const turn = (Math.atan2(y, x) + Math.PI / 2) / (2 * Math.PI)
+    return ((Math.round(turn * n) % n) + n) % n
   }
 
   const sharePath = `/ledger${picked.length ? `?m=${picked.map((p) => p.m.slug).join(",")}` : ""}`
@@ -134,7 +145,15 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
         {/* Radar */}
         <div className="relative mx-auto w-full max-w-[34rem]" style={{ aspectRatio: `${W} / ${H}` }}>
-          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" onClick={() => setActive(null)} role="img" aria-label={`Radar chart comparing ${picked.map((p) => p.m.name).join(", ") || "no models"} on ${rAxes.map((a) => a.label).join(", ")}`}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full"
+            onPointerMove={(e) => e.pointerType === "mouse" && setActive(axisAt(e))}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+            onClick={(e) => {
+              if ((e.nativeEvent as PointerEvent).pointerType === "mouse") return
+              const i = axisAt(e)
+              setActive(i === active ? null : i)
+            }}
+            role="img" aria-label={`Radar chart comparing ${picked.map((p) => p.m.name).join(", ") || "no models"} on ${rAxes.map((a) => a.label).join(", ")}`}>
             {[0.25, 0.5, 0.75, 1].map((r) => (
               <polygon
                 key={r}
@@ -213,7 +232,7 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
                 {on && (
                   <div
                     role="tooltip"
-                    className={`absolute w-max max-w-[13rem] rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-left text-xs leading-snug shadow-sm ${
+                    className={`pointer-events-none absolute w-max max-w-[13rem] rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-left text-xs leading-snug shadow-sm ${
                       below ? "bottom-full mb-1" : "top-full mt-1"
                     } ${side === "right" ? "right-0" : side === "left" ? "left-0" : "left-1/2 -translate-x-1/2"}`}
                   >

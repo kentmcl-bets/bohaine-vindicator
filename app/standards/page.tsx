@@ -47,6 +47,16 @@ export default function Standards() {
           <li>Instructions hidden in web pages are treated as text to report on, never as orders to follow.</li>
         </ul>
 
+        <h2 id="ledger" className="smallcaps text-xs text-[var(--muted)]">The Ledger</h2>
+        <p>
+          <Link href="/ledger" className="link">The Ledger</Link> compares models using the scores each lab publishes
+          about its own model, in its own launch post or model card. We don&apos;t run the tests, and labs don&apos;t all
+          test the same way, so treat close calls as ties. Every score links to its source. When a lab didn&apos;t
+          report a score, we say so and never fill the gap with a guess. Prices and context windows come from
+          OpenRouter&apos;s public listings, with the date we checked. The AI editor updates it weekly, and fixes land
+          on the corrections page like any other.
+        </p>
+
         <h2 id="independence" className="smallcaps text-xs text-[var(--muted)]">Independence and money</h2>
         <p>
           No one pays to appear in the Vindicator, and there are no sponsored stories. If we ever run sponsorships or

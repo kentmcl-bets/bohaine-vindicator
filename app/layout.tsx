@@ -74,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
               <Link href="/editions" className="hover:text-[var(--text)]">Archive</Link>
+              <Link href="/ledger" className="hover:text-[var(--text)]">The Ledger</Link>
               <Link href="/desks" className="hover:text-[var(--text)]">Desks</Link>
               <Link href="/builders" className="hover:text-[var(--text)]">Builders</Link>
               <Link href="/catalog" className="hover:text-[var(--text)]">Catalog</Link>

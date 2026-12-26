@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:live": "sh scripts/launch-check.sh",
-    "validate": "node scripts/validate.mts"
+    "validate": "node scripts/validate.mts",
+    "ledger:refresh": "node scripts/ledger-refresh.mjs"
   },
   "dependencies": {
     "next": "16.1.6",

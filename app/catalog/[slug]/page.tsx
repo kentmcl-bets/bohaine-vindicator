@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { formatDate, getBuildersUsing, getCatalog, getCatalogEntry, getMentions, KIND_LABEL } from "@/lib/content"
+import { formatDate, getBuildersUsing, getCatalog, getCatalogEntry, getLedgerModel, getMentions, KIND_LABEL } from "@/lib/content"
 import { BuilderCard } from "../../_components/BuilderCard"
 import { SiteHeader } from "../../_components/Masthead"
 
@@ -44,6 +44,11 @@ export default async function CatalogEntryPage({ params }: Props) {
             {c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           </a>
         </p>
+        {getLedgerModel(c.slug) && (
+          <p className="mt-3 text-sm">
+            <Link href={`/ledger?m=${c.slug}`} className="link inline-flex min-h-10 items-center">Compare in the Ledger</Link>
+          </p>
+        )}
 
         {mentions.length > 0 && (
           <>

@@ -72,7 +72,7 @@ Volume ("Vol. I") is computed: Vol. I is the calendar year of the first edition,
 
 - `slug` equals the file name; `kind` is one of `model`, `tool`, `lab`, `technique`; `url` is `http(s)://`.
 - An entry gets a page (`/catalog/<slug>`) and an index listing only once at least one visible edition item
-  references it or at least one visible builder lists it in `built_with`. Its page lists every mention, newest
+  references it, at least one visible builder lists it in `built_with`, or it's a model in the Ledger. Its page lists every mention, newest
   first, then "Built with this" (the builders made with it), all derived at build time.
 
 ## Builders of Bohaine: `content/builders/<slug>.json`
@@ -107,3 +107,66 @@ Rules (enforced):
   the person who runs the Vindicator."
 - `featured`: real `YYYY-MM-DD` date it was first featured. `/builders` lists newest featured first.
 - `sample`: optional boolean, same rule as editions: shown only while `site.launched` is false.
+
+## The Ledger: `content/ledger/models.json`
+
+One file drives `/ledger` (radar chart, table and fine print). It is required: the build fails without it.
+
+```json
+{
+  "updated": "2027-01-04",
+  "axes": [
+    { "key": "coding", "label": "Coding", "benchmark": "bench-slug", "benchmark_name": "Bench Name", "unit": "%", "what": "One plain line: what it measures." },
+    { "key": "agents", "label": "Agents", "benchmark": "...", "benchmark_name": "...", "unit": "%", "what": "..." },
+    { "key": "reasoning", "label": "Reasoning", "benchmark": "...", "benchmark_name": "...", "unit": "%", "what": "..." }
+  ],
+  "models": [
+    {
+      "slug": "some-model-1",
+      "name": "Some Model 1",
+      "lab": "some-lab",
+      "released": "2026-12-01",
+      "tier": "flagship",
+      "open_weights": false,
+      "openrouter_id": "some-lab/some-model-1",
+      "context_tokens": 1000000,
+      "price_in_per_m": 5,
+      "price_out_per_m": 25,
+      "input_modalities": ["text", "image"],
+      "tools": true,
+      "facts_source_url": "https://openrouter.ai/some-lab/some-model-1",
+      "facts_as_of": "2027-01-04",
+      "scores": {
+        "coding": { "value": 80.1, "source_url": "https://...", "source_name": "Some Lab", "setting": "max effort, no tools" }
+      }
+    }
+  ]
+}
+```
+
+Rules (enforced by `validateLedger` in `lib/content-core.ts`):
+- `updated`, `released`, `facts_as_of`: real `YYYY-MM-DD` dates.
+- `axes`: exactly three, keys `coding`, `agents`, `reasoning`, in that order. `benchmark` is a slug; `label`,
+  `benchmark_name` and `what` are non-empty; `unit` is a string (may be empty). With unit `%`, scores must be 0-100.
+- `slug`: unique, and `content/catalog/<slug>.json` must exist with kind `model`. `lab` must be a catalog entry of
+  kind `lab`.
+- `tier`: `flagship` or `fast`. `open_weights`, `tools`: booleans.
+- `openrouter_id`: the exact OpenRouter id, or `null` if it isn't listed there.
+- `context_tokens`: integer above 0. Prices: USD per 1M tokens, 0 or more.
+- `input_modalities`: non-empty, no repeats, from `text`, `image`, `audio`, `video`, `file`.
+- `facts_source_url`, `scores.*.source_url`: `https://` only.
+- `scores`: keys among the three axes. **Leave an axis out when the lab didn't report it.** Never guess, never use 0.
+  `source_name` and `setting` are required; the setting is the note shown on the score's link.
+
+Editorial rules (not enforceable in code):
+- A score comes only from the model maker's own launch post, model card or system card. Never from Artificial
+  Analysis, LMArena or OpenRouter's `benchmarks` field: those aren't ours to republish.
+- Model order is table and picker order. The default comparison is the newest flagship from each of the first three
+  labs in the file.
+- The site derives the other two radar axes: Value (`(3 * in + out) / 4`, log scale, cheaper is farther out) and
+  Context (log scale). Every axis is scaled between the weakest and strongest model in the file.
+
+`npm run ledger:refresh` updates prices, context, inputs, tools and `facts_as_of` from OpenRouter for every model with
+an `openrouter_id`, then sets `updated`. It prints what changed and which ids are gone, and never touches scores. If
+the fetch fails it exits nonzero and writes nothing. Run `node scripts/ledger-refresh.mjs <file>` for another file, or
+add `--dry-run` to look without writing. Run `npm run validate` afterward.

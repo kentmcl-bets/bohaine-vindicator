@@ -24,9 +24,15 @@ export function radarAxes(axes: LedgerAxis[]): RadarAxis[] {
   ]
 }
 
+/** Log scale has no zero, so a free model is placed at half the cheapest paid price (still the best Value). */
+function freePrice(models: LedgerModel[]): number {
+  const paid = models.map(blendedPrice).filter((p) => p > 0)
+  return paid.length ? Math.min(...paid) / 2 : 1
+}
+
 /** The raw number an axis is drawn from (undefined = the lab didn't report it). Log axes are logged here. */
-function axisInput(m: LedgerModel, key: RadarKey): number | undefined {
-  if (key === "value") return -Math.log10(Math.max(blendedPrice(m), 0.001))
+function axisInput(m: LedgerModel, key: RadarKey, free: number): number | undefined {
+  if (key === "value") return -Math.log10(blendedPrice(m) || free)
   if (key === "context") return Math.log10(m.context_tokens)
   return m.scores[key]?.value
 }
@@ -36,14 +42,15 @@ function axisInput(m: LedgerModel, key: RadarKey): number | undefined {
  * null = not reported (drawn at the center with a dashed edge).
  */
 export function radarRadii(models: LedgerModel[], axes: RadarAxis[]): Record<string, (number | null)[]> {
+  const free = freePrice(models)
   const ranges = axes.map((a) => {
-    const vals = models.map((m) => axisInput(m, a.key)).filter((v): v is number => v !== undefined)
+    const vals = models.map((m) => axisInput(m, a.key, free)).filter((v): v is number => v !== undefined)
     return { min: Math.min(...vals), max: Math.max(...vals) }
   })
   const out: Record<string, (number | null)[]> = {}
   for (const m of models) {
     out[m.slug] = axes.map((a, i) => {
-      const v = axisInput(m, a.key)
+      const v = axisInput(m, a.key, free)
       if (v === undefined) return null
       const { min, max } = ranges[i]
       const t = max > min ? (v - min) / (max - min) : 1
@@ -53,12 +60,11 @@ export function radarRadii(models: LedgerModel[], axes: RadarAxis[]): Record<str
   return out
 }
 
-/** "$5", "$1.25", "$0.075" */
+/** "$5", "$1.25", "$0.075", "$0.435": two decimals, more only when the price really has them */
 export function money(n: number): string {
-  if (n === 0) return "$0"
   if (Number.isInteger(n)) return `$${n}`
-  if (n >= 0.1) return `$${n.toFixed(2)}`
-  return `$${n.toFixed(3).replace(/0+$/, "")}`
+  const [whole, dec] = n.toFixed(4).split(".")
+  return `$${whole}.${dec.replace(/0{1,2}$/, "")}`
 }
 
 /** 1000000 -> "1M", 1048576 -> "1.05M", 200000 -> "200K", 131072 -> "131K" */
@@ -69,7 +75,7 @@ export function tokens(n: number): string {
 
 /** The raw value shown for an axis, e.g. "80.9%", "$2.50 / 1M", "1M tokens"; null when not reported. */
 export function rawValue(m: LedgerModel, key: RadarKey, axes: LedgerAxis[]): string | null {
-  if (key === "value") return `${money(blendedPrice(m))} / 1M`
+  if (key === "value") return `${money(Number(blendedPrice(m).toPrecision(3)))} / 1M`
   if (key === "context") return `${tokens(m.context_tokens)} tokens`
   const s = m.scores[key]
   if (!s) return null

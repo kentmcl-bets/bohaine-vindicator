@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { getBuildersUsing, getCatalog, getMentions, KIND_LABEL, KINDS } from "@/lib/content"
+import { getBuildersUsing, getCatalog, getLedgerModel, getMentions, KIND_LABEL, KINDS } from "@/lib/content"
 import { SiteHeader } from "../_components/Masthead"
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function CatalogIndex() {
                   const count = [
                     n ? `${n} ${n === 1 ? "mention" : "mentions"}` : "",
                     nb ? `${nb} ${nb === 1 ? "builder" : "builders"}` : "",
-                  ].filter(Boolean).join(" · ")
+                  ].filter(Boolean).join(" · ") || (getLedgerModel(c.slug) ? "In the Ledger" : "")
                   return (
                     <li key={c.slug} className="border-b border-[var(--border)]">
                       <Link href={`/catalog/${c.slug}`} data-track="bet_start" data-where="catalog" className="group flex items-baseline justify-between gap-4 py-4">
