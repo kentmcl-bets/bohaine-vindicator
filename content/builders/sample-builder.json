@@ -1,0 +1,13 @@
+{
+  "slug": "sample-builder",
+  "name": "Sample Builder",
+  "url": "https://example.com",
+  "one_liner": "Sample: one line on what it is and what it does for the person using it.",
+  "story": "Sample: placeholder copy so the layout can be built and checked. A real builder replaces it. This paragraph would say what the thing is and who made it, in plain words.\n\nSample: a second paragraph on how it was built by directing AI: which tools did the heavy lifting, where the builder had to step in, and what took longer than expected. It can include **bold text** and [a link](https://example.com).\n\nSample: a short closing paragraph on what's next for it.",
+  "built_with": ["lovable", "claude-code"],
+  "audience": "Sample: who it's for, in one line.",
+  "status": "beta",
+  "from_publisher": true,
+  "featured": "2026-12-24",
+  "sample": true
+}

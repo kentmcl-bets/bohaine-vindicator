@@ -7,7 +7,7 @@
   "items": [
     {
       "slug": "sample-editor-agent",
-      "section": "tools",
+      "desk": "workbench",
       "title": "Sample: An AI editor adds background agents that open pull requests",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing. Here is **a bolded phrase** and [an inline link](https://example.com) to check the light markdown.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -19,7 +19,7 @@
     },
     {
       "slug": "sample-lab-news",
-      "section": "industry",
+      "desk": "models",
       "title": "Sample: A lab changes its usage limits for paid plans",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -32,7 +32,7 @@
     },
     {
       "slug": "sample-app-builder",
-      "section": "tools",
+      "desk": "apps",
       "title": "Sample: An app builder adds a database you never have to set up",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -44,7 +44,7 @@
     },
     {
       "slug": "sample-protocol",
-      "section": "ideas",
+      "desk": "agents",
       "title": "Sample: Connecting your agent to your calendar, the plain way",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -57,7 +57,7 @@
     },
     {
       "slug": "sample-builder-two",
-      "section": "builders",
+      "desk": "agents",
       "title": "Sample: An operator replaces three SaaS tools with one agent",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -69,7 +69,7 @@
     },
     {
       "slug": "sample-model-two",
-      "section": "models",
+      "desk": "models",
       "title": "Sample: A small fast model is now good enough for routine edits",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",

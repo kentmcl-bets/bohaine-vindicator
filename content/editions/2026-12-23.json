@@ -7,7 +7,7 @@
   "items": [
     {
       "slug": "sample-lead-one",
-      "section": "tools",
+      "desk": "workbench",
       "title": "Sample: A coding agent ships a feature builders asked for",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing. It can include **bold text** and [a link](https://example.com).",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -20,7 +20,7 @@
     },
     {
       "slug": "sample-model-update",
-      "section": "models",
+      "desk": "models",
       "title": "Sample: A model update changes the price of a long task",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -32,7 +32,7 @@
     },
     {
       "slug": "sample-builder-story",
-      "section": "builders",
+      "desk": "apps",
       "title": "Sample: How one founder shipped an app without opening the code",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",
@@ -44,7 +44,7 @@
     },
     {
       "slug": "sample-idea",
-      "section": "ideas",
+      "desk": "agents",
       "title": "Sample: A technique for keeping agents on task",
       "body": "This is placeholder copy so the layout can be built and checked. A real edition replaces it. It runs to a few sentences so line length and wrapping look like the real thing.",
       "why": "Sample: one line on why a builder would change what they use or do.",

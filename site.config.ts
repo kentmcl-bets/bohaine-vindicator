@@ -17,6 +17,8 @@ export const site = {
   pages: [
     { path: "/", priority: 1.0 },
     { path: "/editions", priority: 0.8 },
+    { path: "/desks", priority: 0.6 },
+    { path: "/builders", priority: 0.6 },
     { path: "/catalog", priority: 0.6 },
     { path: "/about", priority: 0.5 },
     { path: "/privacy", priority: 0.2 },

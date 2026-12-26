@@ -3,13 +3,15 @@ import { site } from "@/site.config"
 
 const NAV = [
   { href: "/editions", label: "Archive" },
+  { href: "/desks", label: "Desks" },
+  { href: "/builders", label: "Builders" },
   { href: "/catalog", label: "Catalog" },
   { href: "/about", label: "About" },
 ]
 
 function Nav() {
   return (
-    <nav aria-label="Main" className="flex items-center gap-5 text-sm text-[var(--muted)]">
+    <nav aria-label="Main" className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
       {NAV.map((n) => (
         <Link key={n.href} href={n.href} className="hover:text-[var(--text)]">{n.label}</Link>
       ))}

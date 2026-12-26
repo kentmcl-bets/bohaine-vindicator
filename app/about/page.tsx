@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { site } from "@/site.config"
+import { DESK_DESCRIPTION, DESK_LABEL, DESKS } from "@/lib/content"
 import { FollowBlock } from "../_components/FollowBlock"
 import { SiteHeader } from "../_components/Masthead"
 
@@ -41,6 +42,33 @@ export default function About() {
           Every story links to its source.
         </p>
 
+        <h2 className="smallcaps text-xs text-[var(--muted)]">The four desks</h2>
+        <p>Every story runs on one of four desks, so you can read only the part of the beat you work in.</p>
+        <dl className="mt-4 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          {DESKS.map((d) => (
+            <div key={d} className="py-4">
+              <dt>
+                <Link href={`/desks/${d}`} className="headline text-xl text-[var(--text)] hover:underline underline-offset-4 decoration-1">
+                  {DESK_LABEL[d]}
+                </Link>
+              </dt>
+              <dd className="mt-1 text-[0.95rem] sm:text-base leading-relaxed text-[var(--muted)]">{DESK_DESCRIPTION[d]}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2 className="smallcaps text-xs text-[var(--muted)]">The Long View</h2>
+        <p>
+          A weekly column that steps back from the day&apos;s news to ask what the week added up to for builders.{" "}
+          <span className="text-[var(--muted)]">Coming soon.</span>
+        </p>
+
+        <h2 className="smallcaps text-xs text-[var(--muted)]">Builders of Bohaine</h2>
+        <p>
+          A spotlight on things people are building by directing AI: what they made, who it&apos;s for and which
+          tools did the work. <Link href="/builders" className="link">Meet the builders</Link>. Submissions open soon.
+        </p>
+
         <h2 className="smallcaps text-xs text-[var(--muted)]">Who writes it</h2>
         <p>
           An AI editor. It reads the day&apos;s news, applies the filter, ranks what&apos;s left and writes it up. Its
@@ -57,8 +85,9 @@ export default function About() {
         <h2 className="smallcaps text-xs text-[var(--muted)]">How to follow</h2>
         <p>
           The <a href="/feed.xml" data-track="cta_click" data-where="rss" className="link">RSS feed</a> works today in
-          any feed reader. An email edition is coming. Or start with the <Link href="/editions" className="link">archive</Link>{" "}
-          and the <Link href="/catalog" className="link">catalog</Link>.
+          any feed reader. An email edition is coming. Or start with the <Link href="/editions" className="link">archive</Link>,{" "}
+          the <Link href="/desks" className="link">desks</Link> and the{" "}
+          <Link href="/catalog" className="link">catalog</Link>.
         </p>
         <FollowBlock />
       </article>

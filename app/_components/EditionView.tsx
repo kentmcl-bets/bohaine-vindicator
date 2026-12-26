@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { formatDate, SECTION_LABEL, type Edition } from "@/lib/content"
+import { formatDate, DESK_LABEL, type Edition } from "@/lib/content"
 import { EndOfEdition } from "./EndOfEdition"
 import { FollowBlock } from "./FollowBlock"
-import { LeadItem, SectionLabel, StoryItem } from "./ItemArticle"
+import { DeskLabel, LeadItem, StoryItem } from "./ItemArticle"
 import { ShareButton } from "./ShareButton"
 
 /**
@@ -40,7 +40,7 @@ export function EditionView({
               No. {edition.number} <span aria-hidden>·</span> {formatDate(edition.date)}
             </p>
           )}
-          {!showDateline && <SectionLabel section={lead.section} />}
+          {!showDateline && <DeskLabel desk={lead.desk} />}
           <HeadlineTag className="mt-3 text-[1.8rem] sm:text-5xl headline leading-[1.15] sm:leading-[1.08] text-balance">
             {edition.headline}
           </HeadlineTag>
@@ -54,7 +54,7 @@ export function EditionView({
             )}
           </div>
           <div className="mt-8 border-t border-[var(--text)] pt-6">
-            {showDateline && <div className="mb-2"><SectionLabel section={lead.section} /></div>}
+            {showDateline && <div className="mb-2"><DeskLabel desk={lead.desk} /></div>}
             <LeadItem item={lead} where={fromFront} />
           </div>
         </div>
@@ -67,7 +67,7 @@ export function EditionView({
                 <a href={`#${it.slug}`} className="flex gap-3 py-3 group">
                   <span className="w-4 shrink-0 text-sm tabular-nums text-[var(--muted)]">{i + 1}</span>
                   <span>
-                    <span className="block smallcaps text-[0.65rem] text-[var(--muted)]">{SECTION_LABEL[it.section]}</span>
+                    <span className="block smallcaps text-[0.65rem] text-[var(--muted)]">{DESK_LABEL[it.desk]}</span>
                     <span className="block text-[0.95rem] leading-snug group-hover:underline underline-offset-2">{it.title}</span>
                   </span>
                 </a>

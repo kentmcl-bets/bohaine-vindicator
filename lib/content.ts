@@ -3,24 +3,26 @@
  * The JSON format is a contract with the edition-writing job: see content/README.md.
  */
 import { site } from "@/site.config"
-import { parseAll, SECTION_LABEL, KIND_LABEL, SECTIONS, KINDS, MAX_ITEMS } from "./content-core"
-import type { Edition, CatalogEntry, Item, Mention, Section, Kind } from "./content-core"
+import { parseAll, DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS } from "./content-core"
+import type { Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus } from "./content-core"
 
-export { SECTION_LABEL, KIND_LABEL, SECTIONS, KINDS, MAX_ITEMS }
-export type { Edition, CatalogEntry, Item, Mention, Section, Kind }
+export { DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS }
+export type { Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus }
 
-type Store = { editions: Edition[]; catalog: CatalogEntry[] }
+type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[] }
 let cache: Store | null = null
 
 function load(): Store {
   if (cache) return cache
-  const { editions, catalog, errors } = parseAll()
+  const { editions, catalog, builders, errors } = parseAll()
   if (errors.length) throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`)
   // Samples exist so the layout can be checked before launch. Once launched they vanish everywhere.
   const visible = editions.filter((e) => !(e.sample && site.launched))
   visible.sort((a, b) => (a.date < b.date ? 1 : -1))
   catalog.sort((a, b) => a.name.localeCompare(b.name))
-  cache = { editions: visible, catalog }
+  const shown = builders.filter((b) => !(b.sample && site.launched))
+  shown.sort((a, b) => (a.featured === b.featured ? a.name.localeCompare(b.name) : a.featured < b.featured ? 1 : -1))
+  cache = { editions: visible, catalog, builders: shown }
   return cache
 }
 
@@ -54,9 +56,39 @@ export function getMentions(slug: string): Mention[] {
   return out
 }
 
-/** Catalog entries with at least one visible mention (entries with none get no page yet). */
+export function isDesk(s: string): s is Desk {
+  return (DESKS as readonly string[]).includes(s)
+}
+
+/** Every visible item on a desk, newest edition first (edition order within a day). */
+export function getDeskItems(desk: Desk): Mention[] {
+  const out: Mention[] = []
+  for (const edition of getEditions()) {
+    for (const item of edition.items) if (item.desk === desk) out.push({ edition, item })
+  }
+  return out
+}
+
+/** Visible Builders of Bohaine, newest featured first. */
+export function getBuilders(): Builder[] {
+  return load().builders
+}
+
+export function getBuilder(slug: string): Builder | undefined {
+  return getBuilders().find((b) => b.slug === slug)
+}
+
+/** Visible builders made with a catalog entry. */
+export function getBuildersUsing(slug: string): Builder[] {
+  return getBuilders().filter((b) => b.built_with.includes(slug))
+}
+
+/**
+ * Catalog entries with at least one visible mention or visible builder (entries with neither get no page
+ * yet, to avoid thin pages).
+ */
 export function getCatalog(): CatalogEntry[] {
-  return load().catalog.filter((c) => getMentions(c.slug).length > 0)
+  return load().catalog.filter((c) => getMentions(c.slug).length > 0 || getBuildersUsing(c.slug).length > 0)
 }
 
 export function getCatalogEntry(slug: string): CatalogEntry | undefined {

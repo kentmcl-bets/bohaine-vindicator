@@ -18,18 +18,19 @@ const DAYS = ["1-7", "8-30", "31+"] as const
 
 /**
  * The Vindicator's events:
- *   bet_start     clicked into an edition or a catalog entry from a list (front page, archive, catalog)
+ *   bet_start     clicked into an edition, item, catalog entry or builder from a list
+ *                 (front page, archive, catalog, a desk page, the Builders of Bohaine list)
  *   bet_complete  reached the end-of-edition marker (once per page view)
  *   bet_share     used the Share button (native share sheet or copy link)
- *   cta_click     RSS link, or an outbound source / catalog link
+ *   cta_click     RSS link, an outbound source / catalog link, or a builder's "Visit" link
  * Never item text, headlines or URLs.
  */
 const SCHEMA = {
-  bet_start: { where: ["archive", "front", "catalog"] },
+  bet_start: { where: ["archive", "front", "catalog", "desk", "builder"] },
   bet_complete: { where: ["front", "edition"] },
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },
-  cta_click: { where: ["rss", "source"] },
+  cta_click: { where: ["rss", "source", "builder"] },
 } as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
 
 type Rule = readonly string[] | RegExp

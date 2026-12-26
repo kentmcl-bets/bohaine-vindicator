@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { formatDate, getCatalog, getCatalogEntry, getMentions, KIND_LABEL } from "@/lib/content"
+import { formatDate, getBuildersUsing, getCatalog, getCatalogEntry, getMentions, KIND_LABEL } from "@/lib/content"
+import { BuilderCard } from "../../_components/BuilderCard"
 import { SiteHeader } from "../../_components/Masthead"
 
 export const dynamicParams = false
@@ -26,6 +27,7 @@ export default async function CatalogEntryPage({ params }: Props) {
   const c = getCatalogEntry(slug)
   if (!c) notFound()
   const mentions = getMentions(c.slug)
+  const builders = getBuildersUsing(c.slug)
   return (
     <>
       <SiteHeader />
@@ -43,22 +45,41 @@ export default async function CatalogEntryPage({ params }: Props) {
           </a>
         </p>
 
-        <h2 className="mt-12 smallcaps text-xs text-[var(--accent)] border-b border-[var(--text)] pb-2">
-          In the Vindicator · {mentions.length} {mentions.length === 1 ? "mention" : "mentions"}
-        </h2>
-        <ol>
-          {mentions.map(({ edition, item }) => (
-            <li key={`${edition.date}-${item.slug}`} className="border-b border-[var(--border)]">
-              <Link href={`/editions/${edition.date}#${item.slug}`} data-track="bet_start" data-where="catalog" className="group block py-5">
-                <p className="smallcaps text-[0.7rem] text-[var(--muted)]">
-                  <time dateTime={edition.date}>{formatDate(edition.date, "short")}</time> <span aria-hidden>·</span> No. {edition.number}
-                </p>
-                <h3 className="mt-1.5 text-lg headline leading-snug group-hover:underline underline-offset-4 decoration-1">{item.title}</h3>
-                <p className="mt-1.5 text-[0.95rem] text-[var(--muted)] leading-relaxed">{item.why}</p>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        {mentions.length > 0 && (
+          <>
+            <h2 className="mt-12 smallcaps text-xs text-[var(--accent)] border-b border-[var(--text)] pb-2">
+              In the Vindicator · {mentions.length} {mentions.length === 1 ? "mention" : "mentions"}
+            </h2>
+            <ol>
+              {mentions.map(({ edition, item }) => (
+                <li key={`${edition.date}-${item.slug}`} className="border-b border-[var(--border)]">
+                  <Link href={`/editions/${edition.date}#${item.slug}`} data-track="bet_start" data-where="catalog" className="group block py-5">
+                    <p className="smallcaps text-[0.7rem] text-[var(--muted)]">
+                      <time dateTime={edition.date}>{formatDate(edition.date, "short")}</time> <span aria-hidden>·</span> No. {edition.number}
+                    </p>
+                    <h3 className="mt-1.5 text-lg headline leading-snug group-hover:underline underline-offset-4 decoration-1">{item.title}</h3>
+                    <p className="mt-1.5 text-[0.95rem] text-[var(--muted)] leading-relaxed">{item.why}</p>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
+        {builders.length > 0 && (
+          <section aria-labelledby="built-with-this" className="mt-12">
+            <h2 id="built-with-this" className="smallcaps text-xs text-[var(--accent)] border-b border-[var(--text)] pb-2">
+              Built with this · {builders.length} {builders.length === 1 ? "builder" : "builders"}
+            </h2>
+            <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+              {builders.map((b) => (
+                <li key={b.slug}>
+                  <BuilderCard builder={b} where="catalog" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   )

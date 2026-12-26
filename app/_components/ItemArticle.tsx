@@ -1,11 +1,18 @@
 import Link from "next/link"
-import { getCatalogEntryAny, SECTION_LABEL, type Item } from "@/lib/content"
+import { getCatalogEntryAny, DESK_LABEL, type Item } from "@/lib/content"
 import { Rich } from "./Rich"
 
 type Where = "front" | undefined
 
-export function SectionLabel({ section }: { section: Item["section"] }) {
-  return <p className="smallcaps text-xs text-[var(--accent)]">{SECTION_LABEL[section]}</p>
+/** The item's desk, linking to that desk's page. */
+export function DeskLabel({ desk }: { desk: Item["desk"] }) {
+  return (
+    <p className="smallcaps text-xs">
+      <Link href={`/desks/${desk}`} className="text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline underline-offset-4">
+        {DESK_LABEL[desk]}
+      </Link>
+    </p>
+  )
 }
 
 function Tags({ item, where }: { item: Item; where: Where }) {
@@ -69,7 +76,7 @@ export function LeadItem({ item, where }: { item: Item; where: Where }) {
 export function StoryItem({ item, where }: { item: Item; where: Where }) {
   return (
     <article id={item.slug} className="scroll-mt-6 border-t border-[var(--border)] pt-6">
-      <SectionLabel section={item.section} />
+      <DeskLabel desk={item.desk} />
       <h3 className="mt-2 text-xl headline leading-snug">{item.title}</h3>
       <div className="mt-3 space-y-4 text-[1.0625rem] leading-[1.65] text-[var(--body)]">
         <Rich text={item.body} />
