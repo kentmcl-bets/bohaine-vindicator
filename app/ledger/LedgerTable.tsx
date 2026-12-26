@@ -3,8 +3,8 @@ import type { ReactNode } from "react"
 import { formatDate, getCatalogEntry, type Ledger, type LedgerModel } from "@/lib/content"
 import { money, tokens } from "@/lib/ledger"
 
-const TH = "px-3 pb-2.5 align-bottom font-semibold whitespace-nowrap"
-const TD = "px-3 whitespace-nowrap"
+const TH = "px-3 pb-2.5 align-bottom font-semibold whitespace-nowrap xl:px-2 xl:whitespace-normal"
+const TD = "px-3 whitespace-nowrap xl:px-2 xl:whitespace-normal"
 const LINK =
   "inline-flex min-h-11 items-center underline decoration-dotted decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-current"
 
@@ -39,10 +39,10 @@ export function LedgerTable({ ledger, labNames }: { ledger: Ledger; labNames: Re
               </th>
             ))}
             <th scope="col" className={`${TH} text-right`}>
-              Price in<span className="block font-normal">per 1M tokens</span>
+              Price in<span className="block font-normal">per 1M</span>
             </th>
             <th scope="col" className={`${TH} text-right`}>
-              Price out<span className="block font-normal">per 1M tokens</span>
+              Price out<span className="block font-normal">per 1M</span>
             </th>
             <th scope="col" className={`${TH} text-right`}>
               Context<span className="block font-normal">tokens</span>
@@ -55,7 +55,7 @@ export function LedgerTable({ ledger, labNames }: { ledger: Ledger; labNames: Re
         <tbody>
           {models.map((m) => (
             <tr key={m.slug}>
-              <th scope="row" className="sticky left-0 z-10 max-w-[9.5rem] border-r bg-[var(--bg)] pl-5 pr-3 text-left font-semibold leading-tight sm:max-w-none sm:border-r-0 sm:pl-0">
+              <th scope="row" className="sticky left-0 z-10 max-w-[9.5rem] border-r bg-[var(--bg)] pl-5 pr-3 text-left font-semibold leading-tight sm:max-w-none sm:pl-0 sm:whitespace-nowrap xl:border-r-0">
                 <Link href={`/catalog/${m.slug}`} className="inline-flex min-h-11 items-center text-[var(--text)] underline-offset-4 hover:underline">
                   {m.name}
                 </Link>
@@ -67,7 +67,7 @@ export function LedgerTable({ ledger, labNames }: { ledger: Ledger; labNames: Re
                   labNames[m.lab]
                 )}
               </td>
-              <td className={TD}>
+              <td className={`${TD} xl:whitespace-nowrap`}>
                 <time dateTime={m.released}>{formatDate(m.released, "short")}</time>
               </td>
               {axes.map((a) => {

@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   description,
   // One canonical for every ?m= selection
   alternates: { canonical: "/ledger" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_US", title, description, url: "/ledger" },
+  // A page-level openGraph replaces the layout's, site image included, so name the image again
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_US",
+    title,
+    description,
+    url: "/ledger",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+  },
 }
 
 const H2 = "smallcaps text-xs text-[var(--accent)] border-b border-[var(--text)] pb-2"
@@ -59,7 +68,7 @@ export default function LedgerPage() {
             Every model · {models.length}
           </h2>
           <p className="mb-5 text-sm text-[var(--muted)]">
-            Every number links to its source.<span className="lg:hidden"> Swipe the table for more.</span>
+            Every number links to its source.<span className="xl:hidden"> Swipe the table for more.</span>
           </p>
           <LedgerTable ledger={ledger} labNames={labNames} />
         </section>

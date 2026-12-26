@@ -229,11 +229,12 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
                 >
                   <span className="border-b border-dotted border-[var(--border-strong)]">{a.label}</span>
                 </button>
+                {/* Opens away from the center, so it covers as little of the shapes as possible */}
                 {on && (
                   <div
                     role="tooltip"
                     className={`pointer-events-none absolute w-max max-w-[13rem] rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-left text-xs leading-snug shadow-sm ${
-                      below ? "bottom-full mb-1" : "top-full mt-1"
+                      below ? "top-full mt-1" : "bottom-full mb-1"
                     } ${side === "right" ? "right-0" : side === "left" ? "left-0" : "left-1/2 -translate-x-1/2"}`}
                   >
                     <p className="text-[var(--muted)]">{a.caption}</p>
