@@ -41,7 +41,7 @@ export function EditionView({
             </p>
           )}
           {!showDateline && <SectionLabel section={lead.section} />}
-          <HeadlineTag className="mt-3 text-[2rem] sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] text-balance">
+          <HeadlineTag className="mt-3 text-[1.875rem] sm:text-5xl font-semibold tracking-[-0.022em] leading-[1.12] sm:leading-[1.08] text-balance">
             {edition.headline}
           </HeadlineTag>
           <p className="mt-4 text-lg sm:text-xl leading-snug text-[var(--muted)] text-pretty">{edition.dek}</p>
@@ -59,7 +59,7 @@ export function EditionView({
           </div>
         </div>
 
-        <aside aria-label="In this edition" className="lg:border-l lg:border-[var(--border)] lg:pl-8">
+        <aside aria-label="In this edition" className="lg:sticky lg:top-8 lg:self-start lg:border-l lg:border-[var(--border)] lg:pl-8">
           <h2 className="smallcaps text-xs text-[var(--muted)]">In this edition</h2>
           <ol className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {edition.items.map((it, i) => (
@@ -78,7 +78,8 @@ export function EditionView({
       </div>
 
       {rest.length > 0 && (
-        <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
+        // CSS columns (not a grid) so uneven story lengths balance instead of leaving an orphan row
+        <div className="mt-14 md:columns-2 md:gap-12 [&>article]:mb-12 [&>article]:break-inside-avoid">
           {rest.map((it) => (
             <StoryItem key={it.slug} item={it} where={fromFront} />
           ))}
@@ -100,7 +101,10 @@ export function EditionView({
               <span className="mt-0.5 block font-medium group-hover:underline underline-offset-2">No. {next.number}, {formatDate(next.date, "short")}</span>
             </Link>
           ) : (
-            <Link href="/editions" className="font-medium hover:underline underline-offset-2">All editions</Link>
+            <Link href="/editions" className="group text-right">
+              <span className="block smallcaps text-[0.7rem] text-[var(--muted)]">Archive →</span>
+              <span className="mt-0.5 block font-medium group-hover:underline underline-offset-2">All editions</span>
+            </Link>
           )}
         </nav>
         <FollowBlock />
