@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Geist } from "next/font/google"
 import Link from "next/link"
 import Script from "next/script"
-import { GA_ID, IS_PROD, site } from "@/site.config"
+import { GA_ID, INDEXABLE, IS_PROD, site } from "@/site.config"
 import { gaInlineScript } from "@/lib/ga"
 import { ReturnVisit } from "./_components/ReturnVisit"
 import "./globals.css"
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: site.description,
   metadataBase: new URL(site.url),
   // Previews and local builds must never get indexed (canonical points at production either way)
-  robots: IS_PROD ? { index: true, follow: true } : { index: false, follow: false },
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     siteName: site.name,
     type: "website",

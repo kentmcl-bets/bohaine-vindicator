@@ -4,24 +4,29 @@
  */
 export const site = {
   /** Short id used in analytics (lowercase, dashes). Matches the bet card and the Bets tracker. */
-  betId: "starter",
-  name: "Bet Starter",
+  betId: "ai-brief",
+  name: "The Bohaine Vindicator",
   /** Production domain, no trailing slash */
-  url: "https://example.com",
+  url: "https://bohainevindicator.com",
   /** Used as the default <title> and the social image headline */
-  tagline: "One sharp tool, live in a day.",
-  description: "Replace with one plain sentence: who it's for and the question it answers.",
+  tagline: "AI Builder News",
+  description: "What changed in AI today, for people who build without writing the code.",
   /** Letter or two for the generated favicon */
-  mark: "B",
+  mark: "V",
   /** Pages that belong in the sitemap (path, priority) */
   pages: [
     { path: "/", priority: 1.0 },
     { path: "/privacy", priority: 0.2 },
   ],
+  /** Until true, production stays noindex (placeholder up, not launched yet) */
+  launched: false,
 } as const
 
 /** Shared GA4 "Bets" property. Every bet uses the same tag; reports split by hostname. */
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? ""
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-JSE5YJLDXR"
 
 /** Vercel sets VERCEL_ENV at build time. Previews and local builds are noindex and send no analytics. */
 export const IS_PROD = process.env.VERCEL_ENV === "production"
+
+/** Indexable only in production after launch */
+export const INDEXABLE = IS_PROD && site.launched
