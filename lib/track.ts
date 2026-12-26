@@ -1,0 +1,65 @@
+/**
+ * Funnel events. Names and a few short enum props ONLY: never amounts, ages, or anything a person typed.
+ * Every prop is checked against this allow-list before it leaves, so a mistake at a call site drops the
+ * prop instead of leaking it. Add each bet's events here; keep the standard four so the weekly scorecard
+ * reads every bet the same way:
+ *   bet_start     the person began the core action (first input, first click into the tool)
+ *   bet_complete  they got the answer / finished the core action  <- the key event
+ *   bet_share     they shared or copied a result
+ *   bet_return    a return visit 1+ days later (sent once per visit)
+ */
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
+const SLUG = /^[a-z0-9][a-z0-9-]{0,40}$/
+const DAYS = ["1-7", "8-30", "31+"] as const
+
+const SCHEMA = {
+  bet_start: { where: SLUG },
+  bet_complete: { where: SLUG },
+  bet_share: { how: ["link", "copy", "native"] },
+  bet_return: { days_since: DAYS },
+  cta_click: { where: SLUG },
+} as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
+
+type Rule = readonly string[] | RegExp
+export type BetEvent = keyof typeof SCHEMA
+
+export function cleanProps(name: BetEvent, props: Record<string, unknown> = {}): Record<string, string> {
+  const allowed = SCHEMA[name] as Record<string, Rule>
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(props)) {
+    const rule = allowed[k]
+    if (!rule || typeof v !== "string") continue
+    if (rule instanceof RegExp ? rule.test(v) : rule.includes(v)) out[k] = v
+  }
+  return out
+}
+
+export function track(name: BetEvent, props?: Record<string, unknown>): void {
+  if (typeof window === "undefined" || !window.gtag) return
+  try {
+    window.gtag("event", name, cleanProps(name, props))
+  } catch {
+    // analytics must never break the site
+  }
+}
+
+const VISIT_KEY = "bet-last-visit"
+
+/** Sends bet_return with a days-since bucket when the last visit was a day or more ago. */
+export function trackReturnVisit(now = Date.now()): void {
+  try {
+    const last = Number(window.localStorage.getItem(VISIT_KEY))
+    window.localStorage.setItem(VISIT_KEY, String(now))
+    if (!Number.isFinite(last) || last <= 0) return
+    const d = (now - last) / 86_400_000
+    if (d < 1) return
+    track("bet_return", { days_since: d < 8 ? "1-7" : d < 31 ? "8-30" : "31+" })
+  } catch {
+    // no storage
+  }
+}

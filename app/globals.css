@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Kent's taste: professional and modern (Stripe / Wealthfront / Ramp). Whitespace, strong type,
+   one soft gradient. No decorative grids, techy ornaments or neon glows. */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #5b5b5b;
+  --border: #e6e6e6;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --glow-from: #a78bfa;
+  --glow-via: #818cf8;
+  --glow-to: #38bdf8;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-accent: var(--accent);
+}
+
+html { background: var(--bg); color: var(--text); }
+body { -webkit-tap-highlight-color: transparent; }
+
+.soft-gradient {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(129, 140, 248, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 75%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--glow-from), var(--glow-via) 50%, var(--glow-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
