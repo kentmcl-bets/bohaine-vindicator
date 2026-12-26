@@ -55,7 +55,7 @@ function Source({ item }: { item: Item }) {
 export function LeadItem({ item, where }: { item: Item; where: Where }) {
   return (
     <article id={item.slug} className="scroll-mt-6">
-      <h2 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug">{item.title}</h2>
+      <h2 className="text-xl sm:text-2xl headline leading-snug">{item.title}</h2>
       <div className="mt-3 space-y-4 text-[1.0625rem] sm:text-lg leading-[1.65] text-[var(--body)]">
         <Rich text={item.body} />
       </div>
@@ -70,7 +70,7 @@ export function StoryItem({ item, where }: { item: Item; where: Where }) {
   return (
     <article id={item.slug} className="scroll-mt-6 border-t border-[var(--border)] pt-6">
       <SectionLabel section={item.section} />
-      <h3 className="mt-2 text-xl font-semibold tracking-tight leading-snug">{item.title}</h3>
+      <h3 className="mt-2 text-xl headline leading-snug">{item.title}</h3>
       <div className="mt-3 space-y-4 text-[1.0625rem] leading-[1.65] text-[var(--body)]">
         <Rich text={item.body} />
       </div>

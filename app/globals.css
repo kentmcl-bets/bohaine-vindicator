@@ -30,6 +30,12 @@ body { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -0.01em;
 }
 
+.headline {
+  font-family: var(--font-head), ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
 .smallcaps {
   text-transform: uppercase;
   letter-spacing: 0.14em;

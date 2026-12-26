@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Libre_Caslon_Display } from "next/font/google"
+import { Geist, Libre_Caslon_Display, Newsreader } from "next/font/google"
 import Link from "next/link"
 import Script from "next/script"
 import { GA_ID, INDEXABLE, IS_PROD, site } from "@/site.config"
@@ -10,6 +10,7 @@ import "./globals.css"
 
 const sans = Geist({ variable: "--font-sans", subsets: ["latin"] })
 // Masthead only
+const head = Newsreader({ variable: "--font-head", subsets: ["latin"], weight: ["500", "600"] })
 const serif = Libre_Caslon_Display({ variable: "--font-serif", subsets: ["latin"], weight: "400" })
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </>
         )}
       </head>
-      <body className={`${sans.variable} ${serif.variable} font-sans antialiased min-h-screen flex flex-col`}>
+      <body className={`${sans.variable} ${serif.variable} ${head.variable} font-sans antialiased min-h-screen flex flex-col`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <main className="flex-1 pb-20">{children}</main>
         <footer className="border-t border-[var(--border)] py-10 text-sm text-[var(--muted)]">

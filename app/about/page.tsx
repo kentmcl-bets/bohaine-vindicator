@@ -16,7 +16,7 @@ export default function About() {
       <SiteHeader />
       <article className="prose-page mx-auto max-w-[40rem] px-5 sm:px-8 text-[1.0625rem] sm:text-lg leading-[1.7] text-[var(--body)]">
         <p className="mt-10 sm:mt-14 smallcaps text-xs text-[var(--accent)]">About the paper</p>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)] leading-tight">
+        <h1 className="mt-3 text-3xl sm:text-4xl headline text-[var(--text)] leading-tight">
           {site.description}
         </h1>
 

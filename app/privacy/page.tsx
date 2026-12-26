@@ -9,7 +9,7 @@ export default function Privacy() {
     <>
       <SiteHeader />
       <article className="mx-auto max-w-[40rem] px-5 sm:px-8 pt-12 space-y-4 text-[1.0625rem] leading-relaxed text-[var(--muted)]">
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text)]">Privacy</h1>
+        <h1 className="text-3xl headline text-[var(--text)]">Privacy</h1>
         <p>{site.name} has no accounts, no sign-up and no comments. There is nothing to type in.</p>
         <p>
           We use Google Analytics to count visits and a few labeled events, such as reaching the end of an edition,

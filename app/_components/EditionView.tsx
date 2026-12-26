@@ -41,7 +41,7 @@ export function EditionView({
             </p>
           )}
           {!showDateline && <SectionLabel section={lead.section} />}
-          <HeadlineTag className="mt-3 text-[1.875rem] sm:text-5xl font-semibold tracking-[-0.022em] leading-[1.12] sm:leading-[1.08] text-balance">
+          <HeadlineTag className="mt-3 text-[1.8rem] sm:text-5xl headline leading-[1.15] sm:leading-[1.08] text-balance">
             {edition.headline}
           </HeadlineTag>
           <p className="mt-4 text-lg sm:text-xl leading-snug text-[var(--muted)] text-pretty">{edition.dek}</p>

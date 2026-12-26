@@ -16,7 +16,7 @@ export default function Home() {
         <Masthead />
         <section className="soft-gradient mx-auto max-w-2xl px-5 sm:px-8 pt-16 pb-6 text-center">
           <p className="smallcaps text-xs text-[var(--accent)]">Coming soon</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">First edition on the presses.</h2>
+          <h2 className="mt-3 text-3xl sm:text-4xl headline">First edition on the presses.</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-[var(--muted)]">{site.description}</p>
           <p className="mt-6"><Link href="/about" className="link">What this is</Link></p>
         </section>
