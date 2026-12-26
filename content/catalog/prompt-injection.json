@@ -1,0 +1,7 @@
+{
+  "slug": "prompt-injection",
+  "name": "Prompt injection",
+  "kind": "technique",
+  "one_liner": "Hidden instructions in a web page, email or file that try to hijack an AI agent.",
+  "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+}

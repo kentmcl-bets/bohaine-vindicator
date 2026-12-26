@@ -1,0 +1,7 @@
+{
+  "slug": "hermes-agent",
+  "name": "Hermes Agent",
+  "kind": "tool",
+  "one_liner": "An open-source, self-hosted AI agent from Nous Research with skills, memory and scheduled jobs.",
+  "url": "https://hermes-agent.nousresearch.com"
+}

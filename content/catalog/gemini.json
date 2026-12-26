@@ -1,0 +1,7 @@
+{
+  "slug": "gemini",
+  "name": "Gemini",
+  "kind": "model",
+  "one_liner": "Google's family of AI models, inside Search, Workspace and the Gemini app.",
+  "url": "https://gemini.google.com"
+}

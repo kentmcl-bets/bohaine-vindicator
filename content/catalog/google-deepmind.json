@@ -1,0 +1,7 @@
+{
+  "slug": "google-deepmind",
+  "name": "Google DeepMind",
+  "kind": "lab",
+  "one_liner": "Google's AI lab and the maker of Gemini.",
+  "url": "https://deepmind.google"
+}

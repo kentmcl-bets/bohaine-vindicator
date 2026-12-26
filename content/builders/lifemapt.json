@@ -1,0 +1,14 @@
+{
+  "slug": "lifemapt",
+  "name": "LifeMapt",
+  "url": "https://lifemapt.com",
+  "one_liner": "One clear plan for life's biggest moves.",
+  "story": "Pick a transition (moving to another state, buying a home, starting a business, settling an estate), answer a few focused questions, and LifeMapt builds a plan from your real details: licenses, registration, deadlines and what happens if you miss them, tailored to your state.\n\nYou can track progress, leave notes on steps and pick up where you left off. Free to start, no account needed.",
+  "built_with": [
+    "vercel"
+  ],
+  "audience": "People in the middle of a move, a purchase or a paperwork-heavy life event.",
+  "status": "live",
+  "from_publisher": true,
+  "featured": "2026-12-26"
+}

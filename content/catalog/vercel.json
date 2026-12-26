@@ -1,0 +1,7 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "kind": "tool",
+  "one_liner": "Hosting for web apps: push code, get a live site.",
+  "url": "https://vercel.com"
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-26",
+  "number": 1,
+  "headline": "Claude doubles the rations for the holidays, and OpenAI keeps its best model behind a velvet rope",
+  "dek": "New Claude models at the old prices, twice the usage until January 3, and two Claude Code changes to put in your calendar.",
+  "items": [
+    {
+      "slug": "claude-opus-sonnet-5-6",
+      "desk": "models",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 arrive at the old prices, with double limits through January 3",
+      "body": "Anthropic shipped **Opus 5.6** and **Sonnet 5.6** on December 21, priced the same per token as the 5.5 models they replace. Anthropic says Opus is noticeably better at front-end work, charts, simulations and visual tasks, and more careful about checking its own output. Sonnet 5.6 is now the default on the free plan.\n\nThe part worth acting on: usage limits are raised up to 2x on eligible paid plans from December 21 to January 3. New safeguards in biology, cybersecurity, cryptography and LLM pretraining may quietly hand some requests to an older model. Ordinary app work isn't in those areas.",
+      "why": "If a big build has been waiting for a quiet week, this is the week: a better model, the same bill, and twice the room.",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_name": "Anthropic",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ]
+    },
+    {
+      "slug": "claude-code-advisor-off",
+      "desk": "workbench",
+      "title": "Claude Code's experimental advisor switches off on January 5",
+      "body": "From January 5, 2027, the experimental **advisor** (a second, stronger model weighing in on Claude Code's work) turns off in the CLI, Claude Desktop and VS Code when you use Anthropic's own API and apps. Anthropic's reasoning: the models no longer need the second opinion for most tasks. You can switch it back on with an environment variable, and advisor calls still count against your limits.\n\nSeparately, **auto mode changes on February 16**. Anthropic says to update your Claude products and check any gateway you route through before then.",
+      "why": "If your workflow leans on the advisor or auto mode, check it now rather than finding out mid-task in January.",
+      "source_url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "source_name": "Claude changelog",
+      "catalog": [
+        "claude-code",
+        "anthropic"
+      ]
+    },
+    {
+      "slug": "claude-projects-message-each-other",
+      "desk": "agents",
+      "title": "Claude projects can now talk to each other",
+      "body": "In beta on Pro, Max and Ultra plans, one Claude project can now message another: your \"Website launch\" project can ask your \"Newsletter\" project a question and get the answer back. The first time, you're asked to **Allow once** or **Always allow**, and messaging can be turned off per project.",
+      "why": "Separate projects for separate jobs, now able to compare notes. It's the cheapest step yet toward running a small team of agents without wiring anything up.",
+      "source_url": "https://claude.com/changelog/projects-can-message-each-other",
+      "source_name": "Claude changelog",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ]
+    },
+    {
+      "slug": "things-mcp",
+      "desk": "agents",
+      "title": "Things, the to-do app, opens its doors to ChatGPT and Claude",
+      "body": "Cultured Code added **MCP** support to Things in public beta (version 3.26). There are two servers. A **local** one on your Mac gives an AI app full access to your Things data. A **cloud** one lets mobile apps and background agents add and edit to-dos, but it can't read your lists.\n\nThings joins Todoist, Notion, Asana and ClickUp, which already let AI assistants in.",
+      "why": "Your agent can now file the follow-ups it promises you in the place you actually look. Pick the cloud server if you'd rather it write but not read.",
+      "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source_name": "TechCrunch",
+      "catalog": [
+        "things",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "deepmind-agent-security-oversight",
+      "desk": "agents",
+      "title": "Google DeepMind puts a bouncer in front of its agents",
+      "body": "Google DeepMind described a **security oversight agent** that inspects an agent's actions before they run, mixing plain rules with AI judgment. In Gray Swan's red-team testing on Gemini 3.8 Flash, it cut successful **prompt injections** by nearly 3x on top of existing safeguards, while letting nearly 99% of actions in Google's internal workflows through untouched.",
+      "why": "Anyone pointing an agent at email or the open web should want a checker like this. Expect the idea to show up in the tools you use.",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "source_name": "Google",
+      "catalog": [
+        "google-deepmind",
+        "gemini",
+        "prompt-injection"
+      ]
+    },
+    {
+      "slug": "openai-voyager-gpt-ada",
+      "desk": "models",
+      "title": "OpenAI's newest model is invitation only",
+      "body": "OpenAI launched **Voyager**, a program that gives selected companies and research groups early access to emerging capabilities, starting with a model called **GPT-Ada**. OpenAI says one engineer used it to build a JavaScript engine in two days. Organizations can apply; everyone else waits for what OpenAI calls the models it makes \"available to everyone.\"",
+      "why": "The frontier now has a guest list. For most builders the practical news is what reaches the public models next, and how much the gap between insiders and everyone else widens.",
+      "source_url": "https://openai.com/index/voyager/",
+      "source_name": "OpenAI",
+      "catalog": [
+        "openai",
+        "gpt-ada"
+      ]
+    }
+  ]
+}

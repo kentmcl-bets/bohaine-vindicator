@@ -1,0 +1,7 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "kind": "lab",
+  "one_liner": "AI lab behind ChatGPT, Codex and the GPT models.",
+  "url": "https://openai.com"
+}

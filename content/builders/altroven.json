@@ -1,0 +1,15 @@
+{
+  "slug": "altroven",
+  "name": "Altroven",
+  "url": "https://altroven.com",
+  "one_liner": "Not where to go. Where to get lost.",
+  "story": "A slow, growing atlas of places, written to be read rather than booked: Bras\u00edlia, Bagan, Osogbo, Hay-on-Wye. No itineraries and no bookings, just the texture of somewhere you didn't know you wanted to know, with threads that pull you from one region to the next.",
+  "built_with": [
+    "nextjs",
+    "vercel"
+  ],
+  "audience": "Curious travelers and armchair wanderers.",
+  "status": "live",
+  "from_publisher": true,
+  "featured": "2026-12-26"
+}

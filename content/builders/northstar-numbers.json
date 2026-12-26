@@ -1,0 +1,16 @@
+{
+  "slug": "northstar-numbers",
+  "name": "Northstar Numbers",
+  "url": "https://northstarnumbers.com",
+  "one_liner": "Find out when work becomes optional.",
+  "story": "Start with a few rough numbers and Northstar Spark shows the age you could stop working, then what kids, a break, a new job or a big purchase would really change. Around it sit a dozen decision simulators: rent vs. buy, FIRE paths, job offers, house hacking.\n\nNo sign-up, and your plan stays on your device. The math is checked against real market history, not just averages, so the answers hold up when someone pushes on them.",
+  "built_with": [
+    "nextjs",
+    "vercel",
+    "hermes-agent"
+  ],
+  "audience": "Anyone weighing a big money decision who wants to see the tradeoffs, not a sales pitch.",
+  "status": "live",
+  "from_publisher": true,
+  "featured": "2026-12-26"
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "gpt-ada",
+  "name": "GPT-Ada",
+  "kind": "model",
+  "one_liner": "OpenAI's invite-only frontier model, offered first through its Voyager program.",
+  "url": "https://openai.com/index/voyager/"
+}
