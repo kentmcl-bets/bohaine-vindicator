@@ -15,8 +15,8 @@ export function wireEditions(latest: Edition, all: Edition[]): Edition[] {
 export function StillOnTheWire({ editions }: { editions: Edition[] }) {
   if (editions.length === 0) return null
   return (
-    <section aria-labelledby="wire-heading" className="mt-4 mb-0 border-t border-[var(--text)] pt-6">
-      <h2 id="wire-heading" className="smallcaps text-xs text-[var(--muted)]">Still on the wire</h2>
+    <section aria-labelledby="wire-heading" className="box mt-4">
+      <h2 id="wire-heading" className="masthead text-[1.7rem] leading-none">Still on the wire</h2>
       <ol className="mt-3 divide-y divide-[var(--border)]">
         {editions.flatMap((e) =>
           e.items.slice(0, PER_EDITION).map((it) => (
@@ -27,7 +27,7 @@ export function StillOnTheWire({ editions }: { editions: Edition[] }) {
                 data-where="front"
                 className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <span className="smallcaps shrink-0 text-[0.65rem] text-[var(--muted)] sm:w-40">
+                <span className="smallcaps shrink-0 text-[0.65rem] text-[var(--muted)] sm:w-52">
                   {formatDate(e.date, "short")} <span aria-hidden>·</span> {DESK_LABEL[it.desk]}
                 </span>
                 <span className="headline text-lg leading-snug group-hover:underline underline-offset-2">{it.title}</span>

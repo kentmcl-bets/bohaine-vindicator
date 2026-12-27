@@ -15,7 +15,7 @@ export default function DesksIndex() {
       <SiteHeader />
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <h1 className="mt-10 sm:mt-14 text-3xl sm:text-4xl headline">The desks</h1>
-        <p className="mt-3 text-lg text-[var(--muted)] max-w-[60ch]">
+        <p className="read mt-3 text-lg text-[var(--muted)] max-w-[60ch]">
           Every story runs on one of four desks. Open a desk to read everything it has filed, newest first.
         </p>
         <ul className="mt-10 border-t border-[var(--text)]">

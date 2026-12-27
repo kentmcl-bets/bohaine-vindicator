@@ -15,6 +15,7 @@ One file per edition. The file name must equal `date`.
   "headline": "Front-page lead headline",
   "dek": "One-line summary of the day",
   "sample": false,
+  "dates": [{ "date": "2027-01-15", "label": "Old API keys stop working", "item": "claude-code-background-tasks" }],
   "items": [
     {
       "slug": "claude-code-background-tasks",
@@ -33,7 +34,11 @@ One file per edition. The file name must equal `date`.
 Rules (enforced):
 - `date`: real calendar date, `YYYY-MM-DD`, unique, equal to the file name.
 - `number`: positive integer, unique across editions (the "No." in "Vol. I, No. 3").
-- `headline`, `dek`: non-empty strings. The headline is the front-page lead; it sits above the first item.
+- `headline`, `dek`: non-empty strings. They cover the lead story only: they
+  replace the first item's `title` on the edition itself, so a second story in the headline would go unexplained.
+- `dates`: optional, at most 4. Deadlines and switch-overs from this edition's stories, for the "Dates to keep" box.
+  Each is `{date, label, item}`: a real date on or after the edition's, a label of 60 characters or fewer, and the slug
+  of the story it comes from. The front page carries each one until it passes; omit the field when there are none.
 - `sample`: optional boolean. `true` = placeholder; shown only while `site.launched` is false, and excluded
   everywhere (pages, archive, catalog mentions, sitemap, RSS) once launched. Real editions omit it or use false.
 - `items`: 1 to 6, ranked by importance (first = lead story).

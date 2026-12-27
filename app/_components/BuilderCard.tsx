@@ -5,7 +5,7 @@ const STATUS_LABEL = { live: "Live", beta: "Beta" } as const
 
 export function StatusPill({ status }: { status: Builder["status"] }) {
   return (
-    <span className="inline-block rounded-full border border-[var(--border-strong)] px-2 py-px text-[0.7rem] font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
+    <span className="inline-block rounded-[2px] border border-[var(--border-strong)] px-1.5 py-px text-[0.7rem] font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
       {STATUS_LABEL[status]}
     </span>
   )
@@ -20,11 +20,12 @@ export function BuilderCard({ builder, where }: { builder: Builder; where: "buil
         <StatusPill status={builder.status} />
       </p>
       <h3 className="mt-2 text-xl sm:text-2xl headline leading-snug group-hover:underline underline-offset-4 decoration-1">{builder.name}</h3>
-      <p className="mt-1.5 text-[var(--body)] leading-relaxed">{builder.one_liner}</p>
+      <p className="read mt-1.5 text-[1.1rem] text-[var(--body)] leading-snug">{builder.one_liner}</p>
       <p className="mt-1.5 text-[0.95rem] text-[var(--muted)] leading-relaxed">
         <span className="smallcaps text-[0.65rem] mr-1.5">For</span>
         {builder.audience}
       </p>
+      {builder.from_publisher && <p className="mt-1.5 text-xs text-[var(--muted)]">From our publisher</p>}
     </Link>
   )
 }

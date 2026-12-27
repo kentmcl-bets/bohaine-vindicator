@@ -31,7 +31,7 @@ export default async function DeskPage({ params }: Props) {
           <Link href="/desks" className="hover:text-[var(--text)]">Desks</Link>
         </p>
         <h1 className="mt-3 text-3xl sm:text-5xl headline">{DESK_LABEL[desk]}</h1>
-        <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-[60ch]">{DESK_DESCRIPTION[desk]}</p>
+        <p className="read mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-[60ch]">{DESK_DESCRIPTION[desk]}</p>
 
         <h2 className="mt-12 smallcaps text-xs text-[var(--accent)] border-b border-[var(--text)] pb-2">
           From the desk · {items.length} {items.length === 1 ? "story" : "stories"}

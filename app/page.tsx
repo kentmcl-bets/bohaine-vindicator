@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { site } from "@/site.config"
 import { formatDate, getEditions, getLatestEdition, getNeighbours, volumeOf } from "@/lib/content"
-import { EditionView } from "./_components/EditionView"
+import { FrontPage } from "./_components/FrontPage"
 import { FollowBlock } from "./_components/FollowBlock"
 import { Masthead } from "./_components/Masthead"
 import { wireEditions } from "./_components/StillOnTheWire"
@@ -15,7 +15,7 @@ export default function Home() {
     return (
       <>
         <Masthead />
-        <section className="soft-gradient mx-auto max-w-2xl px-5 sm:px-8 pt-16 pb-6 text-center">
+        <section className="mx-auto max-w-2xl px-5 sm:px-8 pt-16 pb-6 text-center">
           <p className="smallcaps text-xs text-[var(--accent)]">Coming soon</p>
           <h2 className="mt-3 text-3xl sm:text-4xl headline">First edition on the presses.</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-[var(--muted)]">{site.description}</p>
@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <>
       <Masthead volume={volumeOf(edition)} number={edition.number} date={formatDate(edition.date)} />
-      <EditionView edition={edition} where="front" prev={prev} wire={wireEditions(edition, getEditions())} />
+      <FrontPage edition={edition} prev={prev} wire={wireEditions(edition, getEditions())} />
     </>
   )
 }

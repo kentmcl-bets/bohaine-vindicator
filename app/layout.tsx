@@ -9,8 +9,9 @@ import { ReturnVisit } from "./_components/ReturnVisit"
 import "./globals.css"
 
 const sans = Geist({ variable: "--font-sans", subsets: ["latin"] })
-// Masthead only
-const head = Newsreader({ variable: "--font-head", subsets: ["latin"], weight: ["500", "600"] })
+// Headlines and reading text
+const head = Newsreader({ variable: "--font-head", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] })
+// Masthead and box titles
 const serif = Libre_Caslon_Display({ variable: "--font-serif", subsets: ["latin"], weight: "400" })
 
 export const metadata: Metadata = {

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
   "number": 1,
-  "headline": "Claude doubles the rations for the holidays, and OpenAI keeps its best model behind a velvet rope",
-  "dek": "New Claude models at the old prices, twice the usage until January 3, and two Claude Code changes to put in your calendar.",
+  "headline": "Claude doubles the rations for the holidays",
+  "dek": "New Opus and Sonnet models at the old prices, with up to twice the usage through January 3.",
   "items": [
     {
       "slug": "claude-opus-sonnet-5-6",
@@ -82,6 +82,23 @@
         "openai",
         "gpt-ada"
       ]
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-01-03",
+      "label": "Claude's doubled limits end",
+      "item": "claude-opus-sonnet-5-6"
+    },
+    {
+      "date": "2027-01-05",
+      "label": "Claude Code's advisor switches off",
+      "item": "claude-code-advisor-off"
+    },
+    {
+      "date": "2027-02-16",
+      "label": "Claude Code's auto mode changes",
+      "item": "claude-code-advisor-off"
     }
   ]
 }

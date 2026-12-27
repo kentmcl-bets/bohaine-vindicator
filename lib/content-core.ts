@@ -40,6 +40,7 @@ export const KIND_LABEL: Record<Kind, string> = {
 }
 
 export const MAX_ITEMS = 6
+export const MAX_DATES = 4
 
 export type Item = {
   slug: string
@@ -52,6 +53,9 @@ export type Item = {
   catalog: string[]
 }
 
+/** A deadline or switch-over a builder should note, taken from one of the edition's stories. */
+export type KeepDate = { date: string; label: string; item: string }
+
 export type Edition = {
   date: string
   number: number
@@ -59,6 +63,7 @@ export type Edition = {
   dek: string
   sample: boolean
   items: Item[]
+  dates: KeepDate[]
 }
 
 export type CatalogEntry = {
@@ -216,6 +221,28 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
         })
       })
     }
+    const dates: KeepDate[] = []
+    if (data.dates !== undefined) {
+      if (!Array.isArray(data.dates)) errors.push(`${where}: "dates" must be an array if set`)
+      else {
+        if (data.dates.length > MAX_DATES) errors.push(`${where}: at most ${MAX_DATES} dates (has ${data.dates.length})`)
+        data.dates.forEach((d: unknown, i: number) => {
+          const w = `${where} dates[${i}]`
+          if (!isObj(d)) {
+            errors.push(`${w}: must be an object {date, label, item}`)
+            return
+          }
+          const day = str(d, "date", w, errors)
+          if (day && !validDate(day)) errors.push(`${w}: date "${day}" must be a real YYYY-MM-DD date`)
+          else if (day && date && day < date) errors.push(`${w}: date "${day}" is before the edition's own date`)
+          const label = str(d, "label", w, errors)
+          if (label.length > 60) errors.push(`${w}: "label" must be 60 characters or fewer (has ${label.length})`)
+          const item = str(d, "item", w, errors, SLUG)
+          if (item && !items.some((it) => it.slug === item)) errors.push(`${w}: item "${item}" is not a story in this edition`)
+          dates.push({ date: day, label, item })
+        })
+      }
+    }
     out.push({
       date,
       number: typeof number === "number" ? number : 0,
@@ -223,6 +250,7 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
       dek: str(data, "dek", where, errors),
       sample: data.sample === true,
       items,
+      dates: dates.sort((a, b) => (a.date < b.date ? -1 : 1)),
     })
   }
   return out

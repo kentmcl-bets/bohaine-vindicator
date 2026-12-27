@@ -16,7 +16,7 @@ export default function CatalogIndex() {
       <SiteHeader />
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <h1 className="mt-10 sm:mt-14 text-3xl sm:text-4xl headline">The catalog</h1>
-        <p className="mt-3 text-lg text-[var(--muted)] max-w-[60ch]">
+        <p className="read mt-3 text-lg text-[var(--muted)] max-w-[60ch]">
           Every model, tool, lab and technique the paper has covered. Open one to see each mention across editions and the builders made with it.
         </p>
         {all.length === 0 && <p className="mt-10 text-[var(--muted)]">Nothing catalogued yet.</p>}

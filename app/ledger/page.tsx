@@ -48,7 +48,7 @@ export default function LedgerPage() {
       <SiteHeader />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h1 className="mt-10 sm:mt-14 text-3xl sm:text-5xl headline">The Ledger</h1>
-        <p className="mt-3 max-w-[60ch] text-lg leading-snug text-[var(--muted)] sm:text-xl">
+        <p className="read mt-3 max-w-[60ch] text-lg leading-snug text-[var(--muted)] sm:text-xl">
           The models builders are choosing between, on five things that matter. Updated weekly.
         </p>
         <p className="mt-3 text-sm text-[var(--muted)]">

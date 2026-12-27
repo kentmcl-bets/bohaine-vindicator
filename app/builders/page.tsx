@@ -18,7 +18,7 @@ export default function BuildersIndex() {
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <p className="mt-10 sm:mt-14 smallcaps text-xs text-[var(--accent)]">Spotlight</p>
         <h1 className="mt-3 text-3xl sm:text-5xl headline">Builders of Bohaine</h1>
-        <p className="mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug max-w-[50ch]">
+        <p className="read mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug max-w-[50ch]">
           Things people are building by directing AI: what they made, who it&apos;s for, and what they built it with.
         </p>
         {builders.length === 0 ? (

@@ -21,7 +21,7 @@ export default function About() {
           {site.description}
         </h1>
 
-        <aside className="mt-8 border-l-2 border-[var(--accent)] pl-4">
+        <aside className="mt-8 border-y border-[var(--text)] pt-1 pb-5">
           <p className="smallcaps text-[0.7rem] text-[var(--muted)]">From the editor</p>
           <p className="mt-2 headline text-xl leading-snug text-[var(--text)]">
             Every week brings a hundred AI announcements and maybe five that change what you&apos;ll build on Monday. This
@@ -94,7 +94,7 @@ export default function About() {
         <h2 className="smallcaps text-xs text-[var(--muted)]">How to follow</h2>
         <p>
           The <a href="/feed.xml" data-track="cta_click" data-where="rss" className="link">RSS feed</a> works today in
-          any feed reader. An email edition is coming. Or start with the <Link href="/editions" className="link">archive</Link>,{" "}
+          any feed reader. Or start with the <Link href="/editions" className="link">archive</Link>,{" "}
           the <Link href="/desks" className="link">desks</Link> and the{" "}
           <Link href="/catalog" className="link">catalog</Link>.
         </p>

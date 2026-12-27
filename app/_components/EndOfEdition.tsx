@@ -20,7 +20,7 @@ export function EndOfEdition({ where, number }: { where: "front" | "edition"; nu
     return () => io.disconnect()
   }, [where])
   return (
-    <div ref={ref} className="mt-16 flex items-center gap-4 text-[var(--muted)]">
+    <div ref={ref} className="mt-10 flex items-center gap-4 text-[var(--muted)]">
       <span className="h-px flex-1 bg-[var(--border)]" />
       <span className="smallcaps text-xs">End of edition No. {number}</span>
       <span className="h-px flex-1 bg-[var(--border)]" />

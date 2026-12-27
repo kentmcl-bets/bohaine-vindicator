@@ -37,7 +37,7 @@ export default async function CatalogEntryPage({ params }: Props) {
           <span className="text-[var(--accent)]">{KIND_LABEL[c.kind]}</span>
         </p>
         <h1 className="mt-3 text-3xl sm:text-5xl headline">{c.name}</h1>
-        <p className="mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug max-w-[55ch]">{c.one_liner}</p>
+        <p className="read mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug max-w-[55ch]">{c.one_liner}</p>
         <p className="mt-5 text-sm">
           <span className="text-[var(--muted)]">{SINGULAR[c.kind]} · </span>
           <a href={c.url} target="_blank" rel="noopener" data-track="cta_click" data-where="source" className="link">

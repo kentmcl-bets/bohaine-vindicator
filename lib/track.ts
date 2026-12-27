@@ -22,6 +22,7 @@ const DAYS = ["1-7", "8-30", "31+"] as const
  * The Vindicator's events:
  *   bet_start     clicked into an edition, item, catalog entry or builder from a list
  *                 (front page, archive, catalog, a desk page, the Builders of Bohaine list)
+ *   story_open    opened a closed story on the front page: which desk and its place in the edition (2-6)
  *   bet_complete  reached the end-of-edition marker (once per page view)
  *   bet_share     used the Share button (native share sheet or copy link)
  *   cta_click     RSS link, an outbound source / catalog link, or a builder's "Visit" link
@@ -31,6 +32,7 @@ const DAYS = ["1-7", "8-30", "31+"] as const
  */
 const SCHEMA = {
   bet_start: { where: ["archive", "front", "catalog", "desk", "builder"] },
+  story_open: { desk: ["apps", "agents", "workbench", "models"], position: ["2", "3", "4", "5", "6"] },
   bet_complete: { where: ["front", "edition"] },
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },

@@ -52,7 +52,7 @@ export default async function EditionPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <SiteHeader />
-      <EditionView edition={edition} where="edition" prev={prev} next={next} showDateline />
+      <EditionView edition={edition} prev={prev} next={next} />
     </>
   )
 }

@@ -7,8 +7,8 @@ import { MAX_SELECTED, parseSelection, radarAxes, radarRadii, rawValue } from "@
 import { track } from "@/lib/track"
 import { ShareButton } from "../_components/ShareButton"
 
-/** One color per selection slot: the site accent, then a burnt orange and a deep teal (all AA on white). */
-const COLORS = ["#4338ca", "#c2410c", "#0f766e"]
+/** One color per selection slot: press red, ink blue, deep teal (all AA on white). */
+const COLORS = ["#a3231f", "#1d4f91", "#0f766e"]
 
 type Props = { models: LedgerModel[]; axes: LedgerAxis[]; labNames: Record<string, string>; defaults: string[] }
 
@@ -118,7 +118,7 @@ export function LedgerChart({ models, axes, labNames, initial }: Props & { initi
                 aria-pressed={on}
                 onClick={() => toggle(m.slug)}
                 style={on ? { borderColor: COLORS[i], color: COLORS[i], boxShadow: `inset 0 0 0 1px ${COLORS[i]}` } : undefined}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-3.5 text-sm font-medium transition ${
                   on ? "bg-[var(--surface)]" : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--body)] hover:border-[var(--text)]"
                 }`}
               >

@@ -16,7 +16,7 @@ export default function Archive() {
       <SiteHeader />
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <h1 className="mt-10 sm:mt-14 text-3xl sm:text-4xl headline">The archive</h1>
-        <p className="mt-3 text-lg text-[var(--muted)]">Every edition, newest first.</p>
+        <p className="read mt-3 text-lg text-[var(--muted)]">Every edition, newest first.</p>
         {editions.length === 0 ? (
           <p className="mt-10 text-[var(--muted)]">No editions yet. The first one is on the presses.</p>
         ) : (
@@ -30,7 +30,7 @@ export default function Archive() {
                   <h2 className="mt-2 text-xl sm:text-2xl headline leading-snug text-balance group-hover:underline underline-offset-4 decoration-1">
                     {e.headline}
                   </h2>
-                  <p className="mt-2 text-[var(--muted)] leading-relaxed">{e.dek}</p>
+                  <p className="read mt-2 text-[1.05rem] text-[var(--muted)] leading-relaxed">{e.dek}</p>
                 </Link>
               </li>
             ))}

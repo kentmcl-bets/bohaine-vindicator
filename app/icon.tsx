@@ -1,22 +1,17 @@
 import { ImageResponse } from "next/og"
 import { site } from "@/site.config"
+import { caslon } from "@/lib/og"
 
 export const size = { width: 64, height: 64 }
 export const contentType = "image/png"
 
-export default function Icon() {
+export default async function Icon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-          borderRadius: 14, background: "linear-gradient(135deg, #a78bfa, #818cf8 50%, #38bdf8)",
-          color: "white", fontSize: 40, fontWeight: 700, fontFamily: "sans-serif",
-        }}
-      >
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#a3231f", color: "white", fontSize: 58, fontFamily: "Caslon" }}>
         {site.mark}
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Caslon", data: await caslon(), style: "normal", weight: 400 }] },
   )
 }

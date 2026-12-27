@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
-/* Kent's taste: professional and modern (Stripe / Wealthfront / Ramp). Whitespace, strong type,
-   one soft gradient. The newspaper feel comes from type alone: serif masthead, thin rules, small caps.
-   No paper textures, sepia, ornaments, grids or neon. */
+/* A newspaper front page, cleanly: black ink, one press red, serif reading text, thin rules.
+   No textures, sepia, ornaments, gradients, pills or shadows. Geist is for labels, controls and data only. */
 :root {
-  --bg: #fcfcfb;
+  --bg: #fdfdfc;
   --surface: #ffffff;
-  --text: #111111;
-  --body: #262626;
-  --muted: #5e5e5e;
-  --border: #e7e7e4;
-  --border-strong: #cfcfcb;
-  --accent: #4338ca;
-  --accent-hover: #3730a3;
+  --text: #141414;
+  --body: #2b2a29;
+  --muted: #605d5a;
+  --border: #dddbd7;
+  --border-strong: #c4c1bc;
+  --accent: #a3231f;
+  --accent-hover: #7d1a17;
 }
 
 @theme inline {
@@ -38,7 +37,7 @@ body { -webkit-tap-highlight-color: transparent; }
 
 .smallcaps {
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   font-weight: 600;
 }
 
@@ -50,10 +49,52 @@ body { -webkit-tap-highlight-color: transparent; }
 }
 .link:hover { text-decoration-color: currentColor; }
 
-.soft-gradient {
-  background: radial-gradient(70% 60% at 50% 0%, rgba(99, 102, 241, 0.07) 0%, transparent 70%);
-}
-
 .prose-page p { margin-top: 1.1rem; }
 .prose-page h2 { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 .prose-page h2 + p { margin-top: 0.6rem; }
+
+/* Long-form reading text */
+.read, .prose-page { font-family: var(--font-head), ui-serif, Georgia, serif; }
+.read strong { font-weight: 500; color: inherit; }
+.prose-page .smallcaps { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+
+.nav { display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { padding: 0.75rem 0; }
+@media (max-width: 420px) { .nav { gap: 1.15rem; } }
+
+/* Masthead folio: thick rule, thin rule, thin rule */
+.folio { border-top: 3px solid var(--text); border-bottom: 1px solid var(--text); padding-top: 2px; }
+.folio > div { border-top: 1px solid var(--text); padding: 0.55rem 0; }
+
+/* Front page: stories | lead | boxes. On phones the columns dissolve and each block takes its --o order. */
+.front { display: flex; flex-direction: column; }
+.front > div, .front .pair { display: contents; }
+.front .blk { order: var(--o, 9); }
+@media (min-width: 1024px) {
+  .front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .front > div { display: block; grid-row: 1; padding: 0 1.625rem; }
+  .front > .col-l { grid-column: 1; padding-left: 0; }
+  .front > .col-c { grid-column: 2; border-inline: 1px solid var(--border); }
+  .front > .col-r { grid-column: 3; padding-right: 0; }
+  .front.no-left { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .front.no-left > .col-c { grid-column: 1; padding-left: 0; border-left: 0; }
+  .front.no-left > .col-r { grid-column: 2; }
+  .front .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.625rem; align-items: start; }
+}
+
+.lead-body p + p { margin-top: 0.8rem; }
+@media (min-width: 640px) {
+  .lead-body { columns: 2; column-gap: 1.75rem; }
+  .lead-body p { orphans: 2; widows: 2; }
+}
+
+.story { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+.story summary { list-style: none; cursor: pointer; }
+.story summary::-webkit-details-marker { display: none; }
+.story summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.story[open] .when-closed, .story:not([open]) .when-open { display: none; }
+
+.box { border-top: 3px solid var(--text); padding-top: 0.7rem; margin-bottom: 1.75rem; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

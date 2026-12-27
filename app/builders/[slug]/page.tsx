@@ -41,7 +41,7 @@ export default async function BuilderPage({ params }: Props) {
           <Link href="/builders" className="hover:text-[var(--text)]">Builders of Bohaine</Link>
         </p>
         <h1 className="mt-3 text-3xl sm:text-5xl headline leading-tight">{b.name}</h1>
-        <p className="mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug text-pretty">{b.one_liner}</p>
+        <p className="read mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug text-pretty">{b.one_liner}</p>
 
         <dl className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5 border-y border-[var(--border)] py-4 text-[0.95rem]">
           <dt className="smallcaps text-[0.7rem] text-[var(--muted)]">For</dt>
@@ -59,7 +59,7 @@ export default async function BuilderPage({ params }: Props) {
             rel="noopener"
             data-track="cta_click"
             data-where="builder"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-[0.95rem] font-medium text-white transition hover:bg-[var(--accent-hover)]"
+            className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--accent)] px-5 py-2.5 text-[0.95rem] font-medium text-white transition hover:bg-[var(--accent-hover)]"
           >
             Visit {b.name}
             <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -75,7 +75,7 @@ export default async function BuilderPage({ params }: Props) {
           </p>
         )}
 
-        <div className="mt-8 space-y-4 text-[1.0625rem] sm:text-lg leading-[1.7] text-[var(--body)]">
+        <div className="read mt-8 space-y-4 text-[1.0625rem] sm:text-lg leading-[1.7] text-[var(--body)]">
           <Rich text={b.story} />
         </div>
 
@@ -87,7 +87,7 @@ export default async function BuilderPage({ params }: Props) {
                 <li key={c.slug}>
                   <Link
                     href={`/catalog/${c.slug}`}
-                    className="inline-block rounded-full border border-[var(--border)] px-3 py-1 text-sm text-[var(--muted)] hover:border-[var(--text)] hover:text-[var(--text)]"
+                    className="inline-block rounded-[2px] border border-[var(--border)] px-3 py-1 text-sm text-[var(--muted)] hover:border-[var(--text)] hover:text-[var(--text)]"
                   >
                     {c.name}
                   </Link>

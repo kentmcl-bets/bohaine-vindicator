@@ -4,10 +4,10 @@
  */
 import { site } from "@/site.config"
 import { parseAll, DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS } from "./content-core"
-import type { Correction, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Ledger, LedgerModel } from "./content-core"
+import type { Correction, KeepDate, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Ledger, LedgerModel } from "./content-core"
 
 export { DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS }
-export type { Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Correction, Ledger, LedgerModel }
+export type { KeepDate, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Correction, Ledger, LedgerModel }
 
 type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger }
 let cache: Store | null = null
@@ -42,6 +42,21 @@ export function getLatestEdition(): Edition | undefined {
 
 export function getEdition(date: string): Edition | undefined {
   return getEditions().find((e) => e.date === date)
+}
+
+export type UpcomingDate = KeepDate & { edition: string }
+
+/** Dates still ahead as of an edition, gathered from it and every earlier edition, soonest first. */
+export function getUpcomingDates(asOf: string): UpcomingDate[] {
+  const out: UpcomingDate[] = []
+  for (const e of getEditions()) {
+    if (e.date > asOf) continue
+    for (const d of e.dates) {
+      // The same deadline can be reported twice; the newest edition's wording wins
+      if (d.date >= asOf && !out.some((o) => o.date === d.date && o.label === d.label)) out.push({ ...d, edition: e.date })
+    }
+  }
+  return out.sort((a, b) => (a.date < b.date ? -1 : 1))
 }
 
 /** Older and newer neighbours of an edition. */
