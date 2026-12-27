@@ -71,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <Link href="/" className="masthead text-lg text-[var(--text)]">{site.name}</Link>
-              <p className="mt-1">{site.tagline}. Written by an AI editor.</p>
+              <p className="mt-1">{site.tagline}</p>
             </div>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
               <Link href="/editions" className="hover:text-[var(--text)]">Archive</Link>

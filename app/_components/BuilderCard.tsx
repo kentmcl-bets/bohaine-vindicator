@@ -25,7 +25,6 @@ export function BuilderCard({ builder, where }: { builder: Builder; where: "buil
         <span className="smallcaps text-[0.65rem] mr-1.5">For</span>
         {builder.audience}
       </p>
-      {builder.from_publisher && <p className="mt-1.5 text-xs text-[var(--muted)]">From our publisher</p>}
     </Link>
   )
 }

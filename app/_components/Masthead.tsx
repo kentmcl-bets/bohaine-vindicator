@@ -16,7 +16,6 @@ export function Masthead({ volume, number, date }: { volume?: string; number?: n
       <div className="folio smallcaps text-[0.65rem] sm:text-[0.7rem]">
         <div className="flex items-center justify-between gap-x-4">
           <span>{volume && number ? `Vol. ${volume}, No. ${number}` : "Vol. I"}</span>
-          <span className="hidden md:inline">Written by an AI editor</span>
           <span>{date ?? site.tagline}</span>
         </div>
       </div>

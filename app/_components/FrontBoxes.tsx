@@ -52,7 +52,6 @@ export function BuildersBox() {
             <Link href={`/builders/${b.slug}`} data-track="bet_start" data-where="front" className="group block py-2.5">
               <span className="block text-[1.2rem] leading-tight headline group-hover:underline underline-offset-3">{b.name}</span>
               <span className="read block leading-snug text-[var(--muted)]">{b.one_liner}</span>
-              {b.from_publisher && <span className="mt-0.5 block text-xs text-[var(--muted)]">From our publisher</span>}
             </Link>
           </li>
         ))}
