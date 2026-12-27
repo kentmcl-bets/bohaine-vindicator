@@ -15,7 +15,14 @@
       "catalog": [
         "claude",
         "anthropic"
-      ]
+      ],
+      "image": {
+        "file": "2026-12-26-claude-opus-sonnet-5-6.jpg",
+        "alt": "Workers moving hand trucks stacked with sacks of sugar across a factory floor",
+        "caption": "Filling sugar sacks, Hawaii.",
+        "credit": "National Photo Company, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Filling_sugar_sacks,_Hawaii.jpg"
+      }
     },
     {
       "slug": "claude-code-advisor-off",
@@ -41,7 +48,14 @@
       "catalog": [
         "claude",
         "anthropic"
-      ]
+      ],
+      "image": {
+        "file": "2026-12-26-claude-projects-message-each-other.jpg",
+        "alt": "A row of telephone operators plugging cords into a switchboard",
+        "caption": "The Victory switchboard at the Potsdam Conference, 1945.",
+        "credit": "National Archives, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:WAC_telephone_operators_operate_the_Victory_switchboard_during_the_Potsdam_Conference_in_their_headquarters_in..._-_NARA_-_199007.jpg"
+      }
     },
     {
       "slug": "things-mcp",

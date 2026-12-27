@@ -12,5 +12,5 @@ export function generateStaticParams() {
 
 export default async function EditionOgImage({ params }: { params: Promise<{ date: string }> }) {
   const e = getEdition((await params).date)
-  return ogCard({ headline: e?.headline ?? site.description, left: e ? `No. ${e.number}` : site.tagline, right: e ? formatDate(e.date) : "" })
+  return ogCard({ headline: e?.headline ?? site.description, left: e ? `No. ${e.number}` : site.tagline, right: e ? formatDate(e.date) : "", photo: e?.items[0].image?.file })
 }

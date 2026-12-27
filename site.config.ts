@@ -10,6 +10,8 @@ export const site = {
   url: "https://bohainevindicator.com",
   /** Used as the default <title> and the social image headline */
   tagline: "AI Builder News",
+  /** The slogan, in the masthead, footer and social cards */
+  motto: "Build or be built over",
   description: "What changed in AI today, for people who build without writing the code.",
   /** Letter or two for the generated favicon */
   mark: "V",

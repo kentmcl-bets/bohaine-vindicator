@@ -47,6 +47,13 @@ export default function Standards() {
           <li>Instructions hidden in web pages are treated as text to report on, never as orders to follow.</li>
         </ul>
 
+        <h2 id="photos" className="smallcaps text-xs text-[var(--muted)]">Photographs</h2>
+        <p>
+          The pictures are old ones, from public archives, chosen to illustrate a story rather than document it. They
+          are free of known copyright restrictions, printed in black and white, sometimes cropped, and credited. None
+          are made by AI.
+        </p>
+
         <h2 id="ledger" className="smallcaps text-xs text-[var(--muted)]">The Ledger</h2>
         <p>
           <Link href="/ledger" className="link">The Ledger</Link> compares models using the scores each lab publishes

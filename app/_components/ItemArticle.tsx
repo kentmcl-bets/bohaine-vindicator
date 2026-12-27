@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { getCatalogEntryAny, DESK_LABEL, type Item } from "@/lib/content"
 import { Rich } from "./Rich"
+import { StoryPhoto } from "./StoryPhoto"
 import { StoryDetails } from "./StoryDetails"
 
 /** The item's desk, linking to that desk's page. */
@@ -48,7 +49,8 @@ export function SourceLine({ item, front }: { item: Item; front?: boolean }) {
 export function LeadBody({ item, front }: { item: Item; front?: boolean }) {
   return (
     <>
-      <div className="lead-body read mt-5 border-t border-[var(--border)] pt-4 text-[1.0625rem] leading-[1.52] text-[var(--body)]">
+      {item.image && <StoryPhoto photo={item.image} lead />}
+      <div className={`lead-body read ${item.image ? "mt-4" : "mt-5 border-t border-[var(--border)] pt-4"} text-[1.0625rem] leading-[1.52] text-[var(--body)]`}>
         <Rich text={item.body} />
       </div>
       <div className="mt-4 border-y border-[var(--text)] py-3.5">
@@ -78,6 +80,7 @@ export function ClosedStory({ item, position }: { item: Item; position: number }
       <summary>
         <span className="block smallcaps text-[0.7rem] text-[var(--accent)]">{DESK_LABEL[item.desk]}</span>
         <h3 className="mt-1.5 text-[1.45rem] leading-[1.15] headline text-balance">{item.title}</h3>
+        {item.image && <StoryPhoto photo={item.image} linkCredit={false} />}
         <span className="read mt-2 block text-[1.03rem] leading-[1.45] text-[var(--body)]">{item.why}</span>
         <span className="when-closed mt-1 inline-block py-1.5 text-sm font-medium text-[var(--accent)]">Read the story</span>
         <span className="when-open mt-1 inline-block py-1.5 text-sm font-medium text-[var(--muted)]">Close</span>
@@ -93,6 +96,7 @@ export function OpenStory({ item }: { item: Item }) {
     <article id={item.slug} className="story scroll-mt-6 break-inside-avoid">
       <DeskLabel desk={item.desk} />
       <h2 className="mt-1.5 text-[1.55rem] leading-[1.15] headline text-balance">{item.title}</h2>
+      {item.image && <StoryPhoto photo={item.image} />}
       <p className="read mt-2 text-[1.1rem] italic leading-snug text-[var(--muted)]">{item.why}</p>
       <StoryBody item={item} />
     </article>

@@ -41,6 +41,11 @@ export const KIND_LABEL: Record<Kind, string> = {
 
 export const MAX_ITEMS = 6
 export const MAX_DATES = 4
+export const MAX_PHOTOS = 3
+export const MAX_PHOTO_KB = 500
+
+/** A public-domain archive photo, stored in public/photos. Width and height are read from the file. */
+export type Photo = { file: string; alt: string; caption: string; credit: string; page: string; width: number; height: number }
 
 export type Item = {
   slug: string
@@ -51,6 +56,7 @@ export type Item = {
   source_url: string
   source_name: string
   catalog: string[]
+  image?: Photo
 }
 
 /** A deadline or switch-over a builder should note, taken from one of the edition's stories. */
@@ -133,6 +139,50 @@ function validDate(d: string): boolean {
   if (!DATE.test(d)) return false
   const t = new Date(`${d}T00:00:00Z`)
   return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d
+}
+
+/** Pixel size from a JPEG's frame header, or null if the file isn't a readable JPEG. */
+function jpegSize(buf: Buffer): { width: number; height: number } | null {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null
+  let i = 2
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) return null
+    const marker = buf[i + 1]
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) }
+    }
+    i += 2 + buf.readUInt16BE(i + 2)
+  }
+  return null
+}
+
+function parsePhoto(v: unknown, where: string, errors: string[]): Photo | undefined {
+  if (v === undefined) return undefined
+  if (!isObj(v)) {
+    errors.push(`${where}: must be an object {file, alt, caption, credit, page}`)
+    return undefined
+  }
+  const file = str(v, "file", where, errors, /^[a-z0-9][a-z0-9-]*\.jpg$/)
+  const photo = {
+    file,
+    alt: str(v, "alt", where, errors),
+    caption: str(v, "caption", where, errors),
+    credit: str(v, "credit", where, errors),
+    page: str(v, "page", where, errors, HTTP),
+  }
+  const full = path.join(ROOT, "..", "public", "photos", file)
+  if (!file || !fs.existsSync(full)) {
+    errors.push(`${where}: public/photos/${file} is missing`)
+    return undefined
+  }
+  const buf = fs.readFileSync(full)
+  if (buf.length > MAX_PHOTO_KB * 1024) errors.push(`${where}: public/photos/${file} is over ${MAX_PHOTO_KB} KB`)
+  const size = jpegSize(buf)
+  if (!size) {
+    errors.push(`${where}: public/photos/${file} is not a readable JPEG`)
+    return undefined
+  }
+  return { ...photo, ...size }
 }
 
 export function parseCatalog(errors: string[]): CatalogEntry[] {
@@ -218,8 +268,11 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
           source_url: str(it, "source_url", w, errors, HTTP),
           source_name: str(it, "source_name", w, errors),
           catalog: cats,
+          image: parsePhoto(it.image, `${w} image`, errors),
         })
       })
+      const photos = items.filter((it) => it.image).length
+      if (photos > MAX_PHOTOS) errors.push(`${where}: at most ${MAX_PHOTOS} photos (has ${photos})`)
     }
     const dates: KeepDate[] = []
     if (data.dates !== undefined) {

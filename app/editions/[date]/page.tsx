@@ -45,6 +45,7 @@ export default async function EditionPage({ params }: Props) {
     articleSection: "AI Builder News",
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "NewsMediaOrganization", "@id": `${site.url}/#org`, name: site.name, url: site.url, logo: `${site.url}/icon` },
+    ...(edition.items[0].image ? { image: `${site.url}/photos/${edition.items[0].image.file}` } : {}),
     isAccessibleForFree: true,
     articleBody: edition.items.map((i) => `${i.title}. ${plainText(i.body)}`).join("\n\n"),
   }

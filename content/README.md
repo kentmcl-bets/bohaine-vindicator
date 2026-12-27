@@ -49,6 +49,10 @@ Rules (enforced):
   - `source_url`: `http(s)://` URL.
   - `catalog`: array of catalog slugs (may be empty). Every slug must exist in `content/catalog/`.
 
+  - `image`: optional photo, at most 3 per edition: `{file, alt, caption, credit, page}`. `file` is a JPEG in
+    `public/photos/` (500 KB at most, named `<edition date>-<item slug>.jpg`); `page` is where it came from.
+    `scripts/photo.py` finds, prepares and attaches them. Public domain, CC0 or no known restrictions only.
+
 ### Desks
 
 Every item runs on exactly one desk. Each desk has a page (`/desks/<desk>`) listing every visible item filed

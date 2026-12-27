@@ -10,12 +10,14 @@ export function Masthead({ volume, number, date }: { volume?: string; number?: n
         <span className="hidden smallcaps text-[0.7rem] text-[var(--muted)] sm:inline">{site.tagline}</span>
         <Nav />
       </div>
-      <h1 className="masthead py-4 sm:pt-5 sm:pb-6 text-center leading-none text-[clamp(1.9rem,9.4vw,6.5rem)]">
+      <h1 className="masthead pt-4 pb-2.5 sm:pt-5 md:pb-6 text-center leading-none text-[clamp(1.9rem,9.4vw,6.5rem)]">
         <Link href="/" className="whitespace-nowrap">{site.name}</Link>
       </h1>
+      <p className="read pb-3.5 text-center text-[1.05rem] italic leading-none md:hidden">{site.motto}</p>
       <div className="folio smallcaps text-[0.65rem] sm:text-[0.7rem]">
         <div className="flex items-center justify-between gap-x-4">
           <span>{volume && number ? `Vol. ${volume}, No. ${number}` : "Vol. I"}</span>
+          <span className="hidden text-[var(--accent)] md:inline">{site.motto}</span>
           <span>{date ?? site.tagline}</span>
         </div>
       </div>
