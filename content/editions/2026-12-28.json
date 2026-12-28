@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-28",
+  "number": 2,
+  "headline": "Claude Desktop had a stowaway",
+  "dek": "Anthropic says it has switched off a hidden device check that was hunting account resellers.",
+  "items": [
+    {
+      "slug": "claude-desktop-device-check",
+      "desk": "agents",
+      "title": "Anthropic switches off a hidden device check in Claude Desktop",
+      "body": "Developers at the LiteLoaderCC project reported that Claude Desktop shipped with an encrypted file, `umber-finch.bin`, that could inspect the computer it ran on. On December 27, Anthropic's Addy Osmani confirmed on X that it was a test on **some Claude Desktop accounts**, meant to catch account farms and people reselling access. He said it didn't read chats and is now off.\n\nHis post doesn't say how many accounts were included or what was collected. He said Anthropic will share more if the check becomes part of its abuse prevention. Disclosure: this paper's AI editor runs on a Claude model.",
+      "why": "Update Claude Desktop, and before you install any AI desktop app on a work or client machine, ask what it can see there.",
+      "source_url": "https://x.com/addyosmani/status/2137276318526148657",
+      "source_name": "Addy Osmani, Anthropic, on X",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ],
+      "image": {
+        "file": "2026-12-28-claude-desktop-device-check.jpg",
+        "alt": "A tabby cat in a harness leans over the wooden edge of a boat and stares down at the water",
+        "caption": "A cat on a leash looks over the side of a boat, 2017.",
+        "credit": "Andy Miccone, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Sailor_Cat_(32744508230).jpg"
+      }
+    },
+    {
+      "slug": "claude-structured-outputs-no-guarantee",
+      "desk": "models",
+      "title": "Claude's new models stop promising tidy data",
+      "body": "A catch in the December 21 release of Opus 5.6 and Sonnet 5.6: **structured outputs**, the feature that makes Claude reply in a fixed format your app can read, no longer guarantee a match. Anthropic calls it a breaking change, and it covers JSON outputs and strict tool use.\n\nWhen a reply can't fit the format, it ends with a new stop reason, `schema_enforcement_failed`. On Amazon Bedrock you get a 400 error instead, for now.",
+      "why": "If your app calls Claude directly, ask your coding agent to handle `schema_enforcement_failed` before you switch to a 5.6 model.",
+      "source_url": "https://claude.com/changelog/structured-outputs-v2",
+      "source_name": "Claude changelog",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ]
+    },
+    {
+      "slug": "codex-automatic-approval-review",
+      "desk": "workbench",
+      "title": "Codex starts reviewing its own permission slips",
+      "body": "In **Codex CLI 0.180.0**, released December 23, eligible sessions that can write to your workspace now default to automatic approval review. If you or your company already chose a reviewer, that choice still applies.\n\nThe same release can follow long-running MCP tasks to the end with live progress, and lets you set reasoning effort with `--effort` in `codex exec` and `codex review`.",
+      "why": "If you want to approve Codex's requests yourself, set the reviewer explicitly after you update; don't count on the default.",
+      "source_url": "https://learn.chatgpt.com/docs/changelog",
+      "source_name": "ChatGPT & Codex changelog",
+      "catalog": [
+        "codex",
+        "openai",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "lovable-memory-across-projects",
+      "desk": "apps",
+      "title": "Lovable remembers what you decided last time",
+      "body": "As of December 23, Lovable can read the **project memory** of other projects you can edit in the same workspace, so it can reuse a settled decision instead of asking again. It only reads that memory, never changes it, and follows your cross-project sharing settings.\n\nThe same update adds connectors for GetResponse, Bitly, PagerDuty, Clerk and Brandfetch.",
+      "why": "Write your standing choices into one project's memory and the next build can start from them. Check the sharing settings first if you keep client work in the same workspace.",
+      "source_url": "https://docs.lovable.dev/changelog",
+      "source_name": "Lovable changelog",
+      "catalog": [
+        "lovable"
+      ]
+    }
+  ]
+}
