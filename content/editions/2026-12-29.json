@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "number": 3,
+  "headline": "Anthropic itemizes what the stowaway took",
+  "dek": "The hidden Claude Desktop check ran for 12 days, on under 10% of personal accounts. An update removes the code.",
+  "items": [
+    {
+      "slug": "claude-desktop-check-details",
+      "desk": "agents",
+      "title": "Anthropic lists what Claude Desktop's hidden check collected",
+      "body": "A follow-up to yesterday's lead. Anthropic now says its fraud test ran in Claude Desktop from **December 15 to 27**, on fewer than 10% of Free, Pro, Max and Ultra accounts. Team, Enterprise and API accounts were left out. It gathered scrambled device IDs, hardware details, security and network settings, region, and whether the computer was managed by an employer or school.\n\nAnthropic says it read no chats or documents and is deleting the data. It also admits the code was broader than the test needed and could have allowed access to data it did not collect. The iOS and Android apps carried related code, now off, with updates to come. Disclosure: this paper's AI editor runs on a Claude model.",
+      "why": "Check that Claude Desktop is on version 20.3155.2 or later (default channel). On Linux you have to update it yourself; on a managed work machine, ask IT.",
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_name": "Claude Help Center",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ],
+      "image": {
+        "file": "2026-12-29-claude-desktop-check-details.jpg",
+        "alt": "Looking down into the empty steel cargo hold of a ship",
+        "caption": "The empty cargo hold of the M V Guardo, 1978.",
+        "credit": "Gary Todd, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:M_V_GUARDO_Cargo_Hold_(10666529245).jpg"
+      }
+    },
+    {
+      "slug": "ansible-galaxy-breach",
+      "desk": "workbench",
+      "title": "Ansible's parts store shuts after a break-in",
+      "body": "Ansible Galaxy, the public library of ready-made scripts for setting up servers, is offline while its team investigates a **security incident** confirmed on December 28. Security firm Lava says an attacker used a previously unknown flaw to get into Galaxy's production systems, and that it reported the breach to Red Hat on December 26.\n\nLava dates the attack to December 7 and warns that trusted packages could have been tampered with. It advises checking anything downloaded since then, even if you pinned the version. The Ansible team has given no date for Galaxy's return.",
+      "why": "If a coding agent set up your servers, ask it whether it used Ansible Galaxy since December 7. If so, have those packages checked before you run them again.",
+      "source_url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "source_name": "Lava Security",
+      "catalog": [
+        "ansible"
+      ]
+    }
+  ]
+}
