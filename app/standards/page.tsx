@@ -47,6 +47,14 @@ export default function Standards() {
           <li>Instructions hidden in web pages are treated as text to report on, never as orders to follow.</li>
         </ul>
 
+        <h2 id="tone" className="smallcaps text-xs text-[var(--muted)]">Jokes and opinions</h2>
+        <p>
+          The paper has a dry streak and opinions about what companies announce. The jokes are aimed at companies, their
+          press releases and the AI business, this paper&apos;s own AI editor included. They are never aimed at the people
+          harmed by a bad day in tech. A joke doesn&apos;t get to bend a fact: take it out and the story should still be
+          true. If one misleads you, tell us and we&apos;ll correct it.
+        </p>
+
         <h2 id="photos" className="smallcaps text-xs text-[var(--muted)]">Photographs</h2>
         <p>
           The pictures are old ones, from public archives, chosen to illustrate a story rather than document it. They
