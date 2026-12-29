@@ -2,6 +2,7 @@ import { getUpcomingDates, type Edition } from "@/lib/content"
 import { DatesToKeep } from "./DatesToKeep"
 import { EditionNav } from "./EditionNav"
 import { EndOfEdition } from "./EndOfEdition"
+import { FinePrintBox } from "./FinePrintBox"
 import { FollowBlock } from "./FollowBlock"
 import { BuildersBox, LedgerBox } from "./FrontBoxes"
 import { ClosedStory, DeskLabel, LeadBody } from "./ItemArticle"
@@ -10,7 +11,7 @@ import { StillOnTheWire } from "./StillOnTheWire"
 
 /**
  * The front page: the lead in the middle, stories and dates on the left, the Ledger and Builders on the
- * right. On phones it reads lead, dates, stories in rank order, then the boxes. Works from 1 to 6 stories.
+ * right. On phones it reads lead, dates, stories in rank order, the Fine Print, then the boxes. Works from 1 to 6 stories.
  */
 export function FrontPage({ edition, prev, wire }: { edition: Edition; prev?: Edition; wire: Edition[] }) {
   const [lead, ...rest] = edition.items
@@ -44,6 +45,7 @@ export function FrontPage({ edition, prev, wire }: { edition: Edition; prev?: Ed
           </div>
         )}
         <div className="col-r">
+          <FinePrintBox fine={edition.fine_print} />
           <LedgerBox />
           <BuildersBox />
         </div>

@@ -54,6 +54,10 @@ export default function Standards() {
           harmed by a bad day in tech. A joke doesn&apos;t get to bend a fact: take it out and the story should still be
           true. If one misleads you, tell us and we&apos;ll correct it.
         </p>
+        <p>
+          The Fine Print quotes one line from a company word for word, with a link, then says what we think it means.
+          The quote is theirs. The translation is our opinion.
+        </p>
 
         <h2 id="photos" className="smallcaps text-xs text-[var(--muted)]">Photographs</h2>
         <p>

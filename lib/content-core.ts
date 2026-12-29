@@ -41,6 +41,8 @@ export const KIND_LABEL: Record<Kind, string> = {
 
 export const MAX_ITEMS = 6
 export const MAX_DATES = 4
+export const MAX_SAID = 200
+export const MAX_MEANT = 140
 export const MAX_PHOTOS = 3
 export const MAX_PHOTO_KB = 500
 
@@ -62,6 +64,9 @@ export type Item = {
 /** A deadline or switch-over a builder should note, taken from one of the edition's stories. */
 export type KeepDate = { date: string; label: string; item: string }
 
+/** One verbatim line of corporate-speak and what it means in plain English. */
+export type FinePrint = { said: string; meant: string; source_url: string; source_name: string }
+
 export type Edition = {
   date: string
   number: number
@@ -70,6 +75,7 @@ export type Edition = {
   sample: boolean
   items: Item[]
   dates: KeepDate[]
+  fine_print?: FinePrint
 }
 
 export type CatalogEntry = {
@@ -296,6 +302,23 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
         })
       }
     }
+    let finePrint: FinePrint | undefined
+    if (data.fine_print !== undefined) {
+      const w = `${where} fine_print`
+      if (!isObj(data.fine_print)) errors.push(`${w}: must be an object {said, meant, source_url, source_name}`)
+      else {
+        const fp = data.fine_print
+        finePrint = {
+          said: str(fp, "said", w, errors),
+          meant: str(fp, "meant", w, errors),
+          source_url: str(fp, "source_url", w, errors, HTTP),
+          source_name: str(fp, "source_name", w, errors),
+        }
+        if (finePrint.said.length > MAX_SAID) errors.push(`${w}: "said" must be ${MAX_SAID} characters or fewer (has ${finePrint.said.length})`)
+        if (finePrint.meant.length > MAX_MEANT) errors.push(`${w}: "meant" must be ${MAX_MEANT} characters or fewer (has ${finePrint.meant.length})`)
+        if (/^["\u201c]|["\u201d]$/.test(finePrint.said.trim())) errors.push(`${w}: "said" must not include its own quotation marks (the page adds them)`)
+      }
+    }
     out.push({
       date,
       number: typeof number === "number" ? number : 0,
@@ -304,6 +327,7 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
       sample: data.sample === true,
       items,
       dates: dates.sort((a, b) => (a.date < b.date ? -1 : 1)),
+      fine_print: finePrint,
     })
   }
   return out

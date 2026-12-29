@@ -2,6 +2,7 @@ import { formatDate, type Edition } from "@/lib/content"
 import { DatesToKeep } from "./DatesToKeep"
 import { EditionNav } from "./EditionNav"
 import { EndOfEdition } from "./EndOfEdition"
+import { FinePrintBox } from "./FinePrintBox"
 import { FollowBlock } from "./FollowBlock"
 import { DeskLabel, LeadBody, OpenStory } from "./ItemArticle"
 import { ShareButton } from "./ShareButton"
@@ -36,6 +37,7 @@ export function EditionView({ edition, prev, next }: { edition: Edition; prev?: 
           {rest.map((it) => <OpenStory key={it.slug} item={it} />)}
         </div>
       )}
+      {edition.fine_print && <div className="mt-6"><FinePrintBox fine={edition.fine_print} wide /></div>}
       <EndOfEdition where="edition" number={edition.number} />
       <EditionNav prev={prev} next={next} />
       <FollowBlock />
