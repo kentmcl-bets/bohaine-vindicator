@@ -1,0 +1,7 @@
+{
+  "slug": "amazon-bedrock",
+  "name": "Amazon Bedrock",
+  "kind": "tool",
+  "one_liner": "Amazon's service for running AI models and agents inside an AWS account.",
+  "url": "https://aws.amazon.com/bedrock/"
+}

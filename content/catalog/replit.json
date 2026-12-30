@@ -1,0 +1,7 @@
+{
+  "slug": "replit",
+  "name": "Replit",
+  "kind": "tool",
+  "one_liner": "A browser-based platform where you describe an app and an AI agent builds and hosts it.",
+  "url": "https://replit.com"
+}

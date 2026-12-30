@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-30",
+  "number": 4,
+  "headline": "An app builder closes Monday and takes your apps with it",
+  "dek": "Anything switches off hosting on January 4. You can export your projects until March 4, when whatever is left is deleted.",
+  "fine_print": {
+    "said": "Scheduled and other unattended runs are not held: the command runs and is logged.",
+    "meant": "If nobody is there to say no, the agent carries on and keeps a diary.",
+    "source_url": "https://kiro.dev/changelog/crew/0-17/",
+    "source_name": "Kiro changelog"
+  },
+  "dates": [
+    {
+      "date": "2027-01-04",
+      "label": "Anything's hosting ends and its apps go offline",
+      "item": "anything-hosting-ends"
+    },
+    {
+      "date": "2027-03-04",
+      "label": "Anything deletes projects nobody exported",
+      "item": "anything-hosting-ends"
+    }
+  ],
+  "items": [
+    {
+      "slug": "anything-hosting-ends",
+      "desk": "apps",
+      "title": "Anything turns off hosting on Monday, and its apps go offline",
+      "body": "Anything, the AI app builder formerly called Create, is closing. The editor went dark on December 11, and on **January 4** hosting follows: published apps go offline, and their `.created.app` addresses can stop working. Projects, databases, assets and secrets that haven't been moved or exported are permanently deleted on **March 4**.\n\nThe closure isn't new, but the deadline is now five days off, and it falls just after a holiday weekend. The export tool works on free and paid accounts, and Anything offers guided moves to Replit or, for mobile apps, Vibecode.",
+      "why": "If you built on Anything, log in at anything.com/migrate today and export everything. Get the app running on its new host before you point your domain there. Built elsewhere? Check that you can export, too.",
+      "source_url": "https://www.createanything.com/docs/closure",
+      "source_name": "Anything",
+      "catalog": [
+        "anything",
+        "replit"
+      ],
+      "image": {
+        "file": "2026-12-30-anything-hosting-ends.jpg",
+        "alt": "A small car seen from behind on a highway, its open hatch crammed with boxes and belongings stacked above the roofline",
+        "caption": "An overloaded car on an American highway, from a U.S. Navy road-safety photo series, 2005 or earlier.",
+        "credit": "U.S. Navy, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Duct-tape_Moving_Van_from_behind.jpg"
+      }
+    },
+    {
+      "slug": "kiro-crew-safety-rules-off",
+      "desk": "agents",
+      "title": "Kiro Crew's upgrade switches off its own safety rules",
+      "body": "Kiro Crew 0.17.0, released December 24, turns off the built-in rules that blocked risky agent commands, even if you had them on. That includes the rules covering file uploads and pushes to protected branches. Rules you wrote yourself, and any your organization pinned, still apply.\n\nThe notice sits under \"Before You Upgrade\", which is the right place for it and also the part people skip. Crew also stops using your Kiro CLI login, so if that was your only sign-in, chats and scheduled jobs won't run until you sign in again.",
+      "why": "After upgrading, open Settings > Security > Denied Commands and turn the rules you want back on before you leave an agent unattended.",
+      "source_url": "https://kiro.dev/changelog/crew/0-17/",
+      "source_name": "Kiro changelog",
+      "catalog": [
+        "kiro-crew"
+      ]
+    },
+    {
+      "slug": "glibc-root-bug",
+      "desk": "workbench",
+      "title": "A 26-year-old Linux bug hands over the whole machine",
+      "body": "Security firm Wakefield has published details of a flaw in glibc, a core part of most Linux systems. Someone who can already run commands on a machine can use it to take full control without a password. Wakefield got it working on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch, and says its AI agents wrote an exploit for a couple of cents.\n\nThe fix came out on **December 8**, but Wakefield says most systems are still vulnerable. Ubuntu server and cloud images are not affected unless someone added a language pack, and neither are Alpine and most container images. The official `postgres` Docker image is an exception.",
+      "why": "If you rent a Linux server, ask your coding agent to check for CVE-2026-136270 and install the glibc update. It matters most where other people, or other agents, can run commands.",
+      "source_url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "source_name": "Wakefield",
+      "catalog": [
+        "glibc"
+      ]
+    },
+    {
+      "slug": "copilot-review-billing",
+      "desk": "workbench",
+      "title": "Copilot's code reviews now go on the company tab",
+      "body": "From today, GitHub bills Copilot code reviews by licensed members to the organization that owns the repository, unless an admin has chosen otherwise. Until now they came out of each member's own Copilot allowance. The change covers Copilot Business and Enterprise.\n\nGitHub announced it on November 25 and notes that it \"can increase your organization's spending\", which is the sort of sentence that deserves a larger font. Accounts without paid AI Credits usage switched on stay on member billing.",
+      "why": "If you run a Copilot Business or Enterprise account, open the Copilot policy settings and pick Member or Organization yourself. A saved choice overrides the new default.",
+      "source_url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+      "source_name": "GitHub Changelog",
+      "catalog": [
+        "github-copilot"
+      ]
+    },
+    {
+      "slug": "coderabbit-free-solo-credit",
+      "desk": "workbench",
+      "title": "CodeRabbit gives solo builders $50 a month, and means solo",
+      "body": "Since December 28, CodeRabbit gives one developer on a personal GitHub account **50 credits, worth $50,** every month for AI code reviews and its other tools. No card is needed to start. On the Essentials tier, a basic review costs 1 credit per 25 files, up to 5 credits.\n\nThe credit covers one person's private work. If a second developer adds even one commit to a pull request, CodeRabbit skips the review. A GitHub organization with a single member doesn't qualify either.",
+      "why": "If you build alone and nobody checks your AI's code, install it on a personal GitHub account and have it review your next change before you merge.",
+      "source_url": "https://docs.coderabbit.ai/management/individual",
+      "source_name": "CodeRabbit Docs",
+      "catalog": [
+        "coderabbit"
+      ]
+    }
+  ]
+}

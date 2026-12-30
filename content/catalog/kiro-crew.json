@@ -1,0 +1,7 @@
+{
+  "slug": "kiro-crew",
+  "name": "Kiro Crew",
+  "kind": "tool",
+  "one_liner": "A Kiro app for running AI agents through chats, bots and scheduled jobs.",
+  "url": "https://kiro.dev/changelog/crew/"
+}

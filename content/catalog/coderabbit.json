@@ -1,0 +1,7 @@
+{
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "kind": "tool",
+  "one_liner": "An AI service that reviews code changes before you merge them.",
+  "url": "https://www.coderabbit.ai"
+}

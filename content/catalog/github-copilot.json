@@ -1,0 +1,7 @@
+{
+  "slug": "github-copilot",
+  "name": "GitHub Copilot",
+  "kind": "tool",
+  "one_liner": "GitHub's AI coding assistant, which also reviews code changes.",
+  "url": "https://github.com/features/copilot"
+}
