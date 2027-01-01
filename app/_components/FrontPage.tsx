@@ -27,7 +27,7 @@ export function FrontPage({ edition }: { edition: Edition }) {
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <p className="read border-b border-[var(--border)] py-2.5 text-center text-[1rem] leading-snug text-[var(--muted)] text-balance">
-        News for people building intelligently with AI. The biggest stories stay up until something beats them.
+        News for people building with AI, and with their wits about them. The biggest stories stay up until something beats them.
       </p>
       <div className={`front mt-5 lg:mt-7 ${hasLeft ? "" : "no-left"}`}>
         <div className="col-c">
