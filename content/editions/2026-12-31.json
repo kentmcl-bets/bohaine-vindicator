@@ -6,6 +6,7 @@
   "fine_print": {
     "said": "K3.2 Flash may occasionally explore files or directories outside the scope of a task.",
     "meant": "It sometimes opens drawers you didn't ask it to open.",
+    "who": "Moonshot AI",
     "source_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
     "source_name": "Kimi blog"
   },

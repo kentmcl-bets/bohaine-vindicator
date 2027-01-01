@@ -39,9 +39,9 @@ Rules (enforced):
 - `dates`: optional, at most 4. Deadlines and switch-overs from this edition's stories, for the "Dates to keep" box.
   Each is `{date, label, item}`: a real date on or after the edition's, a label of 60 characters or fewer, and the slug
   of the story it comes from. The front page carries each one until it passes; omit the field when there are none.
-- `fine_print`: optional, one per edition: `{said, meant, source_url, source_name}` for the "Fine Print" box. `said` is a
+- `fine_print`: optional, one per edition: `{said, meant, who, source_url, source_name}` for the "Fine Print" box. `said` is a
   verbatim quote (200 characters or fewer, without its own quotation marks); `meant` is the paper's translation (140 or
-  fewer). Leave the field out and the box disappears.
+  fewer); `who` is the company credited under the quote (falls back to `source_name`). Leave the field out and the box disappears.
 - `sample`: optional boolean. `true` = placeholder; shown only while `site.launched` is false, and excluded
   everywhere (pages, archive, catalog mentions, sitemap, RSS) once launched. Real editions omit it or use false.
 - `items`: 1 to 6, ranked by importance (first = lead story).

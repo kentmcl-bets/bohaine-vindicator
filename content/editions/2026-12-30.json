@@ -6,6 +6,7 @@
   "fine_print": {
     "said": "Scheduled and other unattended runs are not held: the command runs and is logged.",
     "meant": "If nobody is there to say no, the agent carries on and keeps a diary.",
+    "who": "Kiro",
     "source_url": "https://kiro.dev/changelog/crew/0-17/",
     "source_name": "Kiro changelog"
   },

@@ -65,7 +65,7 @@ export type Item = {
 export type KeepDate = { date: string; label: string; item: string }
 
 /** One verbatim line of corporate-speak and what it means in plain English. */
-export type FinePrint = { said: string; meant: string; source_url: string; source_name: string }
+export type FinePrint = { said: string; meant: string; who?: string; source_url: string; source_name: string }
 
 export type Edition = {
   date: string
@@ -311,6 +311,7 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
         finePrint = {
           said: str(fp, "said", w, errors),
           meant: str(fp, "meant", w, errors),
+          ...(fp.who === undefined ? {} : { who: str(fp, "who", w, errors) }),
           source_url: str(fp, "source_url", w, errors, HTTP),
           source_name: str(fp, "source_name", w, errors),
         }

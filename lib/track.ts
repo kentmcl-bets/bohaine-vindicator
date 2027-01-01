@@ -36,7 +36,7 @@ const SCHEMA = {
   bet_complete: { where: ["front", "edition"] },
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },
-  cta_click: { where: ["rss", "source", "builder", "contact"] },
+  cta_click: { where: ["rss", "source", "builder", "contact", "fine_print"] },
   ledger_compare: { count: ["0", "1", "2", "3"], models: /^[a-z0-9][a-z0-9-]{0,29}(,[a-z0-9][a-z0-9-]{0,29}){0,2}$/ },
 } as const satisfies Record<string, Record<string, readonly string[] | RegExp>>
 
