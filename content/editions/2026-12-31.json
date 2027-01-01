@@ -32,8 +32,8 @@
       "slug": "google-gemini-code-copied",
       "desk": "models",
       "title": "Google says an intruder copied code from two Gemini models",
-      "body": "Google says an attacker got into a standalone cloud testing environment on **December 24 and 25** and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The way in was a vulnerability involving an employee credential. Google has blocked the access and is working with law enforcement.\n\nIt reports no sign of tampering with the models, or of unauthorized access to customer, user or training data, and says its products are running normally. The post says \"code\" and never says whether that includes the model weights, the part that would let someone else run Gemini. That is a large thing to leave to the reader.",
-      "why": "Google's post asks nothing of Gemini users, so there's no need to move your app. Watch for a follow-up on the weights, and use the reminder to replace any old API keys of your own.",
+      "body": "On **December 24 and 25**, somebody was inside a standalone Google test environment, copying code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. They got in through a vulnerability involving an employee's credentials. Google has blocked the access and is working with law enforcement.\n\nGoogle reports no sign of tampering with the models, or of unauthorized access to customer, user or training data, and says its products are running normally. It doesn't say whether \"code\" includes the model weights, the part that would let someone else run Gemini. That is a large thing to leave to the reader.",
+      "why": "Your app is fine. What nobody outside Google knows is whether the models themselves walked out too, and that decides whether this is an embarrassment or a giveaway.",
       "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
       "source_name": "Google",
       "catalog": [
@@ -47,55 +47,93 @@
         "caption": "A copying press from about 1860, in the collection of the Vestingmuseum in Bad Nieuweschans, the Netherlands.",
         "credit": "Vestingmuseum Bad Nieuweschans / Collectie Groningen, via Wikimedia Commons",
         "page": "https://commons.wikimedia.org/wiki/File:Kopieerpers_(ca._1860)_-_Vestingmuseum_Bad_Nieuweschans.jpg"
-      }
+      },
+      "weight": 5,
+      "what": "An intruder copied code from two Gemini 4 models over Christmas. Google reports no sign that customer data was reached."
     },
     {
       "slug": "california-model-download-rule",
       "desk": "models",
       "title": "California tells model download sites to check for invisible ink",
       "body": "From **January 1**, sites that offer AI models or their source code for download to Californians may not knowingly carry ones that skip the state's required hidden mark on AI-made images, video and audio. The rule comes from AB 853, signed in October 2025.\n\nA second law, SB 1000, took effect this September and dropped the threshold of 1,000,000 monthly users for the people who make these systems. A hobbyist's image model now sits under the same heading as a giant's.",
-      "why": "If your app runs on a downloaded image, video or audio model, save the version you use and check whether it marks its output. If you publish such a model yourself, get legal advice on SB 1000.",
+      "why": "Some image and video models may quietly disappear from download sites. If your app depends on one, keep your own copy of the version you use.",
       "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853",
       "source_name": "California Legislative Information",
-      "catalog": []
+      "catalog": [],
+      "weight": 2,
+      "what": "From January 1, sites offering AI models to Californians can't knowingly carry ones that skip the state's hidden mark on AI-made images, video and audio."
     },
     {
       "slug": "openai-intel-mac-support",
       "desk": "workbench",
       "title": "OpenAI drops Intel Macs and asks you not to call it breaking",
       "body": "On **January 15**, OpenAI ends official support for the ChatGPT desktop app, the Codex CLI and the Codex editor extension on Intel-based Macs. Its help page says in italics that this is not a breaking change. It also says it can't guarantee compatibility or fixes afterward.\n\nExisting installs won't be switched off, and ChatGPT on the web still works for regular chats. Some newer Macs are caught too, if they are running the Intel version of the app.",
-      "why": "Open Apple menu > About This Mac. If it says Chip, make sure you have the Apple silicon version of ChatGPT. If it says Processor, plan a move, and don't delete your current copy before you know you can reinstall it.",
+      "why": "Nothing is switched off on the day. It just stops being looked after, which makes an Intel Mac a poor place to start your next big build.",
       "source_url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",
       "source_name": "OpenAI Help Center",
       "catalog": [
         "codex",
         "openai"
-      ]
+      ],
+      "image": {
+        "file": "2026-12-31-openai-intel-mac-support.jpg",
+        "alt": "A Commodore 64 home computer on a white background",
+        "caption": "A Commodore 64.",
+        "credit": "Evan-Amos, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FL.jpg"
+      },
+      "weight": 3,
+      "what": "Support for the ChatGPT desktop app and Codex ends January 15. Installed copies won't be switched off. OpenAI just won't promise to fix them."
     },
     {
       "slug": "copilot-adaptive-default",
       "desk": "workbench",
       "title": "Copilot will soon decide how expensive your code review is",
       "body": "On **January 14**, GitHub's built-in default for Copilot code reviews changes from Balanced to Adaptive, which picks the effort level for each pull request. GitHub's own averages are about $0.25 in AI credits for a Lite review, $1.50 for Balanced and **$10 for Max**. Adaptive can choose Max wherever your settings allow it.\n\nThe change was announced on December 15, in a post that led with a 30% holiday discount on Adaptive reviews. The discount ends tonight at 23:59 Pacific. The default only applies if you haven't saved a level yourself.",
-      "why": "In Copilot's code review settings, save Balanced as your effort level to keep things as they are, or set a maximum level so Adaptive can't reach for Max.",
+      "why": "Do nothing, and a review that averaged $1.50 could become one that averages $10. Save Balanced in the settings and nothing changes.",
       "source_url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
       "source_name": "GitHub Changelog",
       "catalog": [
         "github-copilot"
-      ]
+      ],
+      "weight": 3,
+      "what": "From January 14 it picks the effort level for each review itself. Its top setting averages 40 times the price of its cheapest.",
+      "figure": {
+        "kind": "bars",
+        "title": "Average cost of one Copilot code review, per GitHub",
+        "rows": [
+          {
+            "label": "Lite",
+            "value": 0.25,
+            "display": "$0.25"
+          },
+          {
+            "label": "Balanced",
+            "value": 1.5,
+            "display": "$1.50"
+          },
+          {
+            "label": "Max",
+            "value": 10,
+            "display": "$10"
+          }
+        ]
+      }
     },
     {
       "slug": "kimi-k3-2-flash",
       "desk": "models",
       "title": "Kimi's new budget model comes with a list of its faults",
       "body": "Moonshot AI has released Kimi K3.2 Flash, a smaller model that takes text, images and video and can hold 1 million tokens at once. It works now in the Kimi apps and Kimi Code. API access is promised in the coming weeks at **$0.30 per million input tokens and $1.20 per million output**, with downloadable weights to follow the same loose schedule.\n\nMoonshot says plainly that it trails its own K3.1 Pro on harder tasks, trails other frontier models too, and overthinks at its Max setting. More launch posts should be this rude about the product.",
-      "why": "Try it in Kimi Code for bulk work such as sorting or extracting data, on Low or High effort. Keep it in a sandboxed folder, and don't plan an app around the API until it opens.",
+      "why": "Cheap, roomy and honest about it: a good candidate for bulk sorting and extraction, and not one to hand your hardest work.",
       "source_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
       "source_name": "Kimi blog",
       "catalog": [
         "kimi-k3-2-flash",
         "moonshot-ai"
-      ]
+      ],
+      "weight": 2,
+      "what": "Moonshot says its cheap new model trails other frontier models and overthinks at full effort. More launch posts should be this rude about the product."
     }
   ]
 }

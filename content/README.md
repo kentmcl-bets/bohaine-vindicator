@@ -52,7 +52,15 @@ Rules (enforced):
   - `source_url`: `http(s)://` URL.
   - `catalog`: array of catalog slugs (may be empty). Every slug must exist in `content/catalog/`.
 
-  - `image`: optional photo, at most 3 per edition: `{file, alt, caption, credit, page}`. `file` is a JPEG in
+  - `what`: what happened, in plain words (260 characters or fewer). Shown on the front page under the headline.
+  - `why`: **the upshot**, printed under that label. What the news comes to for a builder, not a repeat of `what`.
+  - `weight`: 1 to 5, how big the story is. It sets how long the story holds the front page (`lib/rank.ts`). Default 4
+    for the lead, 2 for the rest.
+  - `figure`: optional small chart, from numbers or dates in the source. Either
+    `{"kind": "bars", "title": "...", "rows": [{"label": "Lite", "value": 0.25, "display": "$0.25"}]}` or
+    `{"kind": "timeline", "points": [{"date": "2027-01-04", "label": "Apps go offline"}]}`, 2 to 4 entries, labels 24 characters or fewer.
+  - `update`: optional later news on a story that's still up: `{date, text, source_url}`.
+  - `image`: optional photo, one per story: `{file, alt, caption, credit, page}`. `file` is a JPEG in
     `public/photos/` (500 KB at most, named `<edition date>-<item slug>.jpg`); `page` is where it came from.
     `scripts/photo.py` finds, prepares and attaches them. Public domain, CC0 or no known restrictions only.
 
@@ -182,3 +190,8 @@ Editorial rules (not enforceable in code):
 an `openrouter_id`, then sets `updated`. It prints what changed and which ids are gone, and never touches scores. If
 the fetch fails it exits nonzero and writes nothing. Run `node scripts/ledger-refresh.mjs <file>` for another file, or
 add `--dry-run` to look without writing. Run `npm run validate` afterward.
+
+## Reader votes: `content/votes.json`
+
+Written by `python3 scripts/votes.py` from the site's own analytics: `{"<edition date>/<story slug>": {"boost": 0.25, "hot": false}}`.
+No counts are stored. A missing file means no votes.

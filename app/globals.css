@@ -93,8 +93,21 @@ body { -webkit-tap-highlight-color: transparent; }
 .story summary { list-style: none; cursor: pointer; }
 .story summary::-webkit-details-marker { display: none; }
 .story summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.story[open] .when-closed, .story:not([open]) .when-open { display: none; }
+details[open] .when-closed, details:not([open]) .when-open { display: none; }
 
 .box { border-top: 3px solid var(--text); padding-top: 0.7rem; margin-bottom: 1.75rem; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Up and down arrows: one box, hairline divider. Up inks red, down inks black. */
+.vote { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); transition: border-color 0.15s; }
+.vote:hover { border-color: var(--text); }
+.vote button { display: grid; place-items: center; width: 2.75rem; height: 2.625rem; cursor: pointer; color: var(--muted); transition: color 0.15s; }
+.vote button + button { border-left: 1px solid var(--border); }
+.vote svg { fill: transparent; stroke: currentColor; transition: fill 0.15s, translate 0.15s ease-out; }
+.vote button:hover, .vote button[aria-pressed="true"] { color: var(--text); }
+.vote button[data-dir="up"]:hover, .vote button[data-dir="up"][aria-pressed="true"] { color: var(--accent); }
+.vote button[aria-pressed="true"] svg { fill: currentColor; }
+.vote button[data-dir="up"]:active svg { translate: 0 -3px; }
+.vote button[data-dir="down"]:active svg { translate: 0 3px; }
+@media (prefers-reduced-motion: reduce) { .vote svg { transition: none; } .vote button:active svg { translate: none !important; } }

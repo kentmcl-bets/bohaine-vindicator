@@ -22,7 +22,8 @@
         "caption": "A cat on a leash looks over the side of a boat, 2017.",
         "credit": "Andy Miccone, via Wikimedia Commons",
         "page": "https://commons.wikimedia.org/wiki/File:Sailor_Cat_(32744508230).jpg"
-      }
+      },
+      "weight": 2
     },
     {
       "slug": "claude-structured-outputs-no-guarantee",

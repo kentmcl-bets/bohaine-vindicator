@@ -10,7 +10,7 @@ export function EditionNav({ prev, next, front }: { prev?: Edition; next?: Editi
     <nav aria-label="Editions" className="mt-8 flex flex-wrap items-start justify-between gap-6">
       {prev ? (
         <Link href={`/editions/${prev.date}`} {...(front ? { "data-track": "bet_start", "data-where": "front" } : {})} className="group">
-          <span className={LABEL}>← Previous edition</span>
+          <span className={LABEL}>{front ? "Today's edition in full" : "← Previous edition"}</span>
           <span className={TITLE}>No. {prev.number}, {formatDate(prev.date, "short")}</span>
         </Link>
       ) : <span />}

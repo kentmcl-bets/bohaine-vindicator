@@ -1,11 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { site } from "@/site.config"
-import { formatDate, getEditions, getLatestEdition, getNeighbours, volumeOf } from "@/lib/content"
+import { formatDate, getLatestEdition, volumeOf } from "@/lib/content"
 import { FrontPage } from "./_components/FrontPage"
 import { FollowBlock } from "./_components/FollowBlock"
 import { Masthead } from "./_components/Masthead"
-import { wireEditions } from "./_components/StillOnTheWire"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
@@ -25,11 +24,10 @@ export default function Home() {
       </>
     )
   }
-  const { prev } = getNeighbours(edition.date)
   return (
     <>
       <Masthead volume={volumeOf(edition)} number={edition.number} date={formatDate(edition.date)} />
-      <FrontPage edition={edition} prev={prev} wire={wireEditions(edition, getEditions())} />
+      <FrontPage edition={edition} />
     </>
   )
 }

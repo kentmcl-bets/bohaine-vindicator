@@ -1,58 +1,68 @@
-import { getUpcomingDates, type Edition } from "@/lib/content"
+import Link from "next/link"
+import { getEditions, getUpcomingDates, getVotes, type Edition } from "@/lib/content"
+import { rankStories } from "@/lib/rank"
 import { DatesToKeep } from "./DatesToKeep"
 import { EditionNav } from "./EditionNav"
 import { EndOfEdition } from "./EndOfEdition"
 import { FinePrintBox } from "./FinePrintBox"
 import { FollowBlock } from "./FollowBlock"
 import { BuildersBox, LedgerBox } from "./FrontBoxes"
-import { ClosedStory, DeskLabel, LeadBody } from "./ItemArticle"
-import { ShareButton } from "./ShareButton"
-import { StillOnTheWire } from "./StillOnTheWire"
+import { FrontLead, FrontStory } from "./ItemArticle"
 
 /**
- * The front page: the lead in the middle, stories and dates on the left, the Ledger and Builders on the
- * right. On phones it reads lead, dates, stories in rank order, the Fine Print, then the boxes. Works from 1 to 6 stories.
+ * One ranked page across the last week (lib/rank.ts). The top story leads in the middle; the next ones run down
+ * the left, in a pair under it, then on the right with the dates and boxes. Phones read in rank order.
  */
-export function FrontPage({ edition, prev, wire }: { edition: Edition; prev?: Edition; wire: Edition[] }) {
-  const [lead, ...rest] = edition.items
-  const stories = rest.map((item, i) => ({ item, position: i + 2 }))
-  // Two on the left, a pair under the lead, any fifth back on the left
-  const left = stories.filter((_, i) => i < 2 || i === 4)
-  const under = stories.slice(2, 4)
+export function FrontPage({ edition }: { edition: Edition }) {
+  const { front, alsoToday } = rankStories(getEditions(), getVotes())
+  const [lead, ...rest] = front
+  const placed = rest.map((s, i) => ({ s, position: i + 2 }))
+  // A full week: three stories left, a pair under the lead, the last one atop the boxes, so the columns end together
+  const full = placed.length === 6
+  const left = placed.slice(0, full ? 3 : 2)
+  const under = placed.slice(left.length, full ? 5 : undefined)
+  const right = full ? placed.slice(5) : []
   const dates = getUpcomingDates(edition.date).map((d) => ({ date: d.date, label: d.label, href: `/editions/${d.edition}#${d.item}` }))
-  const hasLeft = left.length > 0 || dates.length > 0
+  const hasLeft = left.length > 0
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <p className="read border-b border-[var(--border)] py-2.5 text-center text-[1rem] leading-snug text-[var(--muted)] text-balance">
+        News for people who build things by telling AI what to make. The biggest stories stay up until something beats them.
+      </p>
       <div className={`front mt-5 lg:mt-7 ${hasLeft ? "" : "no-left"}`}>
         <div className="col-c">
-          <article id={lead.slug} className="blk mb-7" style={{ "--o": 1 } as React.CSSProperties}>
-            <DeskLabel desk={lead.desk} />
-            <h2 className="mt-2 text-[2.1rem] sm:text-[3.1rem] headline leading-[1.05] tracking-[-0.022em] text-balance">{edition.headline}</h2>
-            <p className="read mt-3 text-[1.15rem] sm:text-[1.3rem] italic leading-snug text-[var(--muted)] text-pretty">{edition.dek}</p>
-            <LeadBody item={lead} front />
-            <div className="mt-4"><ShareButton path={`/editions/${edition.date}`} title={edition.headline} /></div>
-          </article>
-          {under.length > 0 && (
-            <div className="pair">
-              {under.map((s) => <ClosedStory key={s.item.slug} {...s} />)}
-            </div>
-          )}
+          <FrontLead s={lead} />
+          {under.length > 0 && <div className="pair">{under.map((p) => <FrontStory key={p.s.id} {...p} />)}</div>}
         </div>
         {hasLeft && (
           <div className="col-l">
-            <DatesToKeep rows={dates} asOf={edition.date} live />
-            {left.map((s) => <ClosedStory key={s.item.slug} {...s} />)}
+            {left.map((p) => <FrontStory key={p.s.id} {...p} />)}
           </div>
         )}
         <div className="col-r">
+          <DatesToKeep rows={dates} asOf={edition.date} live />
+          {right.map((p) => <FrontStory key={p.s.id} {...p} />)}
           <FinePrintBox fine={edition.fine_print} />
           <LedgerBox />
           <BuildersBox />
         </div>
       </div>
-      <StillOnTheWire editions={wire} />
+      {alsoToday.length > 0 && (
+        <section aria-labelledby="also" className="box mt-4">
+          <h2 id="also" className="masthead text-[1.7rem] leading-none">Also today</h2>
+          <ul className="mt-2 divide-y divide-[var(--border)]">
+            {alsoToday.map((s) => (
+              <li key={s.id}>
+                <Link href={`/editions/${s.id.replace("/", "#")}`} data-track="bet_start" data-where="front" className="group block py-3.5">
+                  <span className="headline text-lg leading-snug group-hover:underline underline-offset-2">{s.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <EndOfEdition where="front" number={edition.number} />
-      <EditionNav prev={prev} front />
+      <EditionNav prev={edition} front />
       <FollowBlock />
     </div>
   )

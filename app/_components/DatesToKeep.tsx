@@ -18,7 +18,7 @@ export function DatesToKeep({ rows, asOf, live, max = 4 }: { rows: DateRow[]; as
   const left = (live ? rows.filter((r) => r.date >= now) : rows).slice(0, max)
   if (left.length === 0) return null
   return (
-    <section aria-labelledby="dates" className="box blk" style={{ "--o": 2 } as React.CSSProperties}>
+    <section aria-labelledby="dates" className="box blk" style={{ "--o": 4 } as React.CSSProperties}>
       <h2 id="dates" className="masthead text-[1.7rem] leading-none">Dates to keep</h2>
       <ul className="mt-2">
         {left.map((r) => (

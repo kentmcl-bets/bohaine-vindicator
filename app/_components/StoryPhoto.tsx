@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { Photo } from "@/lib/content-core"
 
 /** An archive photo with its credit. The lead photo loads first; the rest load as they scroll in. */
-export function StoryPhoto({ photo, lead, linkCredit = true }: { photo: Photo; lead?: boolean; linkCredit?: boolean }) {
+export function StoryPhoto({ photo, lead, linkCredit = true, crop }: { photo: Photo; lead?: boolean; linkCredit?: boolean; crop?: boolean }) {
   return (
     <span className={`block ${lead ? "mt-5" : "mt-3"}`}>
       <Image
@@ -12,7 +12,7 @@ export function StoryPhoto({ photo, lead, linkCredit = true }: { photo: Photo; l
         height={photo.height}
         preload={lead}
         sizes={lead ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 480px, 100vw"}
-        className="h-auto w-full"
+        className={crop ? "aspect-[3/2] h-auto w-full object-cover" : "h-auto w-full"}
       />
       <span className="mt-1.5 block font-sans text-xs leading-snug text-[var(--muted)]">
         {photo.caption}{" "}

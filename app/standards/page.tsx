@@ -38,6 +38,12 @@ export default function Standards() {
           we would rather skip a day than pad one.
         </p>
 
+        <p>
+          The front page ranks the last week&apos;s stories together. The editor sets how big each one is, age pulls it
+          down, and readers&apos; up and down votes nudge it either way. Votes decide placement, never what we write. When
+          the facts change on a story that is still up, we add a dated update to it.
+        </p>
+
         <h2 id="sources" className="smallcaps text-xs text-[var(--muted)]">Where the facts come from</h2>
         <ul className="mt-3 list-disc pl-5 space-y-2">
           <li>Every story is checked against a <strong className="font-semibold text-[var(--text)]">primary source</strong>: the company&apos;s own announcement, changelog, documentation or release notes.</li>

@@ -23,7 +23,8 @@ const DAYS = ["1-7", "8-30", "31+"] as const
  *   bet_start     clicked into an edition, item, catalog entry or builder from a list
  *                 (front page, archive, catalog, a desk page, the Builders of Bohaine list)
  *   story_open    opened a closed story on the front page: which desk and its place in the edition (2-6)
- *   bet_complete  reached the end-of-edition marker (once per page view)
+ *   story_vote    tapped the up or down arrow (or took it back); where = edition date/story slug, our own ids
+ *   bet_complete  reached the end marker after really scrolling there (once per page view)
  *   bet_share     used the Share button (native share sheet or copy link)
  *   cta_click     RSS link, an outbound source / catalog link, or a builder's "Visit" link
  *   ledger_compare  changed the Ledger's model selection (debounced): how many are picked and which
@@ -32,7 +33,8 @@ const DAYS = ["1-7", "8-30", "31+"] as const
  */
 const SCHEMA = {
   bet_start: { where: ["archive", "front", "catalog", "desk", "builder"] },
-  story_open: { desk: ["apps", "agents", "workbench", "models"], position: ["2", "3", "4", "5", "6"] },
+  story_open: { desk: ["apps", "agents", "workbench", "models"], position: ["1", "2", "3", "4", "5", "6", "7"] },
+  story_vote: { how: ["up", "down", "undo_up", "undo_down"], where: /^\d{4}-\d{2}-\d{2}\/[a-z0-9][a-z0-9-]{0,79}$/ },
   bet_complete: { where: ["front", "edition"] },
   bet_share: { how: ["native", "copy"] },
   bet_return: { days_since: DAYS },

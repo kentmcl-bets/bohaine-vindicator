@@ -43,18 +43,34 @@ export const MAX_ITEMS = 6
 export const MAX_DATES = 4
 export const MAX_SAID = 200
 export const MAX_MEANT = 140
-export const MAX_PHOTOS = 3
+export const MAX_PHOTOS = 6
+export const MAX_WHAT = 260
 export const MAX_PHOTO_KB = 500
 
 /** A public-domain archive photo, stored in public/photos. Width and height are read from the file. */
 export type Photo = { file: string; alt: string; caption: string; credit: string; page: string; width: number; height: number }
+
+/** A small chart drawn from numbers or dates in the story's source. */
+export type Figure =
+  | { kind: "bars"; title: string; rows: { label: string; value: number; display: string }[] }
+  | { kind: "timeline"; title?: string; points: { date: string; label: string }[] }
+
+/** News that came in after the story ran. Shown on the story everywhere it appears. */
+export type StoryUpdate = { date: string; text: string; source_url: string }
 
 export type Item = {
   slug: string
   desk: Desk
   title: string
   body: string
+  /** What happened, in plain words, for the front page. Falls back to nothing. */
+  what?: string
+  /** The upshot: what it comes to for a builder. */
   why: string
+  /** Editor's rank, 1-5. Decides how long the story holds the front page. */
+  weight: number
+  figure?: Figure
+  update?: StoryUpdate
   source_url: string
   source_name: string
   catalog: string[]
@@ -162,6 +178,68 @@ function jpegSize(buf: Buffer): { width: number; height: number } | null {
   return null
 }
 
+function parseFigure(v: unknown, where: string, errors: string[]): Figure | undefined {
+  if (v === undefined) return undefined
+  if (!isObj(v)) {
+    errors.push(`${where}: must be an object`)
+    return undefined
+  }
+  const list = (v.kind === "bars" ? v.rows : v.points) as unknown
+  if ((v.kind !== "bars" && v.kind !== "timeline") || !Array.isArray(list) || list.length < 2 || list.length > 4 || !list.every(isObj)) {
+    errors.push(`${where}: needs kind "bars" with 2-4 rows, or kind "timeline" with 2-4 points`)
+    return undefined
+  }
+  const label = (r: Obj, i: number) => {
+    const s = str(r, "label", `${where}[${i}]`, errors)
+    if (s.length > 24) errors.push(`${where}[${i}]: "label" must be 24 characters or fewer`)
+    return s
+  }
+  if (v.kind === "bars") {
+    const rows = list.map((r: Obj, i) => {
+      if (typeof r.value !== "number" || !(r.value >= 0)) errors.push(`${where}[${i}]: "value" must be a number, 0 or more`)
+      return { label: label(r, i), value: Number(r.value), display: str(r, "display", `${where}[${i}]`, errors) }
+    })
+    if (!rows.some((r) => r.value > 0)) errors.push(`${where}: at least one value must be above 0`)
+    return { kind: "bars", title: str(v, "title", where, errors), rows }
+  }
+  const points = list.map((r: Obj, i) => {
+    const date = str(r, "date", `${where}[${i}]`, errors)
+    if (date && !validDate(date)) errors.push(`${where}[${i}]: date "${date}" must be a real YYYY-MM-DD date`)
+    return { date, label: label(r, i) }
+  })
+  if (points.some((p, i) => i > 0 && p.date <= points[i - 1].date)) errors.push(`${where}: points must run in date order`)
+  return { kind: "timeline", points, ...(v.title === undefined ? {} : { title: str(v, "title", where, errors) }) }
+}
+
+function parseUpdate(v: unknown, where: string, errors: string[]): StoryUpdate | undefined {
+  if (v === undefined) return undefined
+  if (!isObj(v)) {
+    errors.push(`${where}: must be an object {date, text, source_url}`)
+    return undefined
+  }
+  const date = str(v, "date", where, errors)
+  if (date && !validDate(date)) errors.push(`${where}: date "${date}" must be a real YYYY-MM-DD date`)
+  return { date, text: str(v, "text", where, errors), source_url: str(v, "source_url", where, errors, HTTP) }
+}
+
+/** Reader votes, boiled down to a nudge per story: content/votes.json, written by scripts/votes.py. */
+export type Boost = { boost: number; hot: boolean }
+export function parseVotes(errors: string[]): Record<string, Boost> {
+  const file = path.join(ROOT, "votes.json")
+  if (!fs.existsSync(file)) return {}
+  const data = JSON.parse(fs.readFileSync(file, "utf8")) as unknown
+  const out: Record<string, Boost> = {}
+  if (!isObj(data)) {
+    errors.push("content/votes.json: must be a JSON object")
+    return out
+  }
+  for (const [k, v] of Object.entries(data)) {
+    if (!isObj(v) || typeof v.boost !== "number" || Math.abs(v.boost) > 1.5 || typeof v.hot !== "boolean") errors.push(`content/votes.json: "${k}" must be {boost (-1.5 to 1.5), hot}`)
+    else out[k] = { boost: v.boost, hot: v.hot }
+  }
+  return out
+}
+
 function parsePhoto(v: unknown, where: string, errors: string[]): Photo | undefined {
   if (v === undefined) return undefined
   if (!isObj(v)) {
@@ -265,12 +343,18 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
           cats = catalog as string[]
           for (const c of cats) if (!catalogSlugs.has(c)) errors.push(`${w}: unknown catalog slug "${c}" (add content/catalog/${c}.json)`)
         }
+        if (it.what !== undefined && typeof it.what === "string" && it.what.length > MAX_WHAT) errors.push(`${w}: "what" must be ${MAX_WHAT} characters or fewer (has ${it.what.length})`)
+        if (it.weight !== undefined && !(Number.isInteger(it.weight) && (it.weight as number) >= 1 && (it.weight as number) <= 5)) errors.push(`${w}: "weight" must be a whole number from 1 to 5`)
         items.push({
           slug,
           desk,
           title: str(it, "title", w, errors),
           body: str(it, "body", w, errors),
+          ...(it.what === undefined ? {} : { what: str(it, "what", w, errors) }),
           why: str(it, "why", w, errors),
+          weight: typeof it.weight === "number" ? it.weight : i === 0 ? 4 : 2,
+          figure: parseFigure(it.figure, `${w} figure`, errors),
+          update: parseUpdate(it.update, `${w} update`, errors),
           source_url: str(it, "source_url", w, errors, HTTP),
           source_name: str(it, "source_name", w, errors),
           catalog: cats,
@@ -593,7 +677,7 @@ export function parseLedger(catalog: CatalogEntry[], errors: string[]): Ledger |
   return validateLedger(data, catalog, errors)
 }
 
-export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger | null; errors: string[] } {
+export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger | null; votes: Record<string, Boost>; errors: string[] } {
   const errors: string[] = []
   const catalog = parseCatalog(errors)
   const slugs = new Set(catalog.map((c) => c.slug))
@@ -601,5 +685,6 @@ export function parseAll(): { editions: Edition[]; catalog: CatalogEntry[]; buil
   const builders = parseBuilders(slugs, errors)
   const corrections = parseCorrections(new Set(editions.map((e) => e.date)), errors)
   const ledger = parseLedger(catalog, errors)
-  return { editions, catalog, builders, corrections, ledger, errors }
+  const votes = parseVotes(errors)
+  return { editions, catalog, builders, corrections, ledger, votes, errors }
 }

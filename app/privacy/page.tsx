@@ -19,7 +19,7 @@ export default function Privacy() {
         </p>
         <p>
           We use Google Analytics to count visits and a few labeled events, such as opening a story, reaching the end of an edition,
-          tapping Share, following a source link or picking models to compare in the Ledger. It receives page addresses cut to the site and path (no query
+          voting a story up or down, tapping Share, following a source link or picking models to compare in the Ledger. It receives page addresses cut to the site and path (no query
           strings), and never the text of what you read or the links you follow.
         </p>
         <p>The RSS feed is a plain file; your feed reader fetches it without any tracking from us.</p>

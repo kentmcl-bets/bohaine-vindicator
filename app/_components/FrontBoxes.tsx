@@ -1,40 +1,20 @@
 import Link from "next/link"
 import { getBuilders, getLedger } from "@/lib/content"
-import { money } from "@/lib/ledger"
+import { MiniRadar } from "./MiniRadar"
 
 const MORE = "inline-block py-2.5 text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4"
 const order = (o: number) => ({ "--o": o }) as React.CSSProperties
 
-/** The four models with the highest lab-reported coding score, and what they cost. */
+/** The Ledger's chart in small, linking to the full comparison. */
 export function LedgerBox() {
   const { models, axes } = getLedger()
-  const coding = axes.find((a) => a.key === "coding")
-  const top = models.filter((m) => m.scores.coding).sort((a, b) => b.scores.coding!.value - a.scores.coding!.value).slice(0, 4)
-  if (!coding || top.length === 0) return null
   return (
     <section aria-labelledby="ledger-box" className="box blk" style={order(20)}>
       <h2 id="ledger-box" className="masthead text-[1.7rem] leading-none">The Ledger</h2>
       <p className="mt-1.5 text-[0.8125rem] leading-snug text-[var(--muted)]">
-        Coding scores as each lab reports them ({coding.benchmark_name}), and the price per 1M tokens out
+        Three models, side by side. Farther out is better. A dashed edge means the lab didn&apos;t report that score.
       </p>
-      <table className="mt-2 w-full text-[0.84rem] font-medium tabular-nums [&_:is(td,th)]:border-b [&_:is(td,th)]:border-[var(--border)] [&_:is(td,th)]:py-2">
-        <thead className="text-xs text-[var(--muted)]">
-          <tr>
-            <th scope="col" className="text-left font-medium">Model</th>
-            <th scope="col" className="text-right font-medium">Coding</th>
-            <th scope="col" className="pl-2 text-right font-medium">Price</th>
-          </tr>
-        </thead>
-        <tbody>
-          {top.map((m) => (
-            <tr key={m.slug}>
-              <th scope="row" className="text-left font-medium leading-tight">{m.name}</th>
-              <td className="text-right">{m.scores.coding!.value}{coding.unit}</td>
-              <td className="pl-2 text-right">{money(m.price_out_per_m)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <MiniRadar models={models} axes={axes} />
       <Link href="/ledger" className={MORE}>Compare all {models.length} models</Link>
     </section>
   )

@@ -5,7 +5,6 @@ import { EndOfEdition } from "./EndOfEdition"
 import { FinePrintBox } from "./FinePrintBox"
 import { FollowBlock } from "./FollowBlock"
 import { DeskLabel, LeadBody, OpenStory } from "./ItemArticle"
-import { ShareButton } from "./ShareButton"
 
 /** An edition's own page: every story printed in full, for shared links and search. */
 export function EditionView({ edition, prev, next }: { edition: Edition; prev?: Edition; next?: Edition }) {
@@ -26,15 +25,14 @@ export function EditionView({ edition, prev, next }: { edition: Edition; prev?: 
           <DeskLabel desk={lead.desk} />
           <h1 className="mt-2 text-[2.1rem] sm:text-[3.1rem] headline leading-[1.05] tracking-[-0.022em] text-balance">{edition.headline}</h1>
           <p className="read mt-3 text-[1.15rem] sm:text-[1.3rem] italic leading-snug text-[var(--muted)] text-pretty">{edition.dek}</p>
-          <LeadBody item={lead} />
-          <div className="mt-4"><ShareButton path={`/editions/${edition.date}`} title={edition.headline} /></div>
+          <LeadBody item={lead} date={edition.date} title={edition.headline} />
         </article>
         {dates.length > 0 && <aside><DatesToKeep rows={dates} asOf={edition.date} /></aside>}
       </div>
       {rest.length > 0 && (
         // CSS columns (not a grid) so uneven story lengths balance instead of leaving an orphan row
         <div className="mt-4 border-t-[3px] border-[var(--text)] pt-5 md:columns-2 md:gap-12">
-          {rest.map((it) => <OpenStory key={it.slug} item={it} />)}
+          {rest.map((it) => <OpenStory key={it.slug} item={it} date={edition.date} />)}
         </div>
       )}
       {edition.fine_print && <div className="mt-6"><FinePrintBox fine={edition.fine_print} wide /></div>}

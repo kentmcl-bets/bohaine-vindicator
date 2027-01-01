@@ -4,17 +4,17 @@
  */
 import { site } from "@/site.config"
 import { parseAll, DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS } from "./content-core"
-import type { Correction, KeepDate, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Ledger, LedgerModel } from "./content-core"
+import type { Boost, Correction, KeepDate, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Ledger, LedgerModel } from "./content-core"
 
 export { DESK_LABEL, DESK_DESCRIPTION, DESKS, KIND_LABEL, KINDS, MAX_ITEMS }
 export type { KeepDate, Edition, CatalogEntry, Item, Mention, Desk, Kind, Builder, BuilderStatus, Correction, Ledger, LedgerModel }
 
-type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger }
+type Store = { editions: Edition[]; catalog: CatalogEntry[]; builders: Builder[]; corrections: Correction[]; ledger: Ledger; votes: Record<string, Boost> }
 let cache: Store | null = null
 
 function load(): Store {
   if (cache) return cache
-  const { editions, catalog, builders, corrections, ledger, errors } = parseAll()
+  const { editions, catalog, builders, corrections, ledger, votes, errors } = parseAll()
   if (errors.length || !ledger) throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`)
   // Samples exist so the layout can be checked before launch. Once launched they vanish everywhere.
   const visible = editions.filter((e) => !(e.sample && site.launched))
@@ -22,13 +22,18 @@ function load(): Store {
   catalog.sort((a, b) => a.name.localeCompare(b.name))
   const shown = builders.filter((b) => !(b.sample && site.launched))
   shown.sort((a, b) => (a.featured === b.featured ? a.name.localeCompare(b.name) : a.featured < b.featured ? 1 : -1))
-  cache = { editions: visible, catalog, builders: shown, corrections, ledger }
+  cache = { editions: visible, catalog, builders: shown, corrections, ledger, votes }
   return cache
 }
 
 /** Published corrections, newest first. */
 export function getCorrections(): Correction[] {
   return load().corrections
+}
+
+/** Reader votes as a nudge per story, keyed by edition date/story slug. */
+export function getVotes(): Record<string, Boost> {
+  return load().votes
 }
 
 /** Visible editions, newest first. */
