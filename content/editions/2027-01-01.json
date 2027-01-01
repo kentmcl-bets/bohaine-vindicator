@@ -1,0 +1,143 @@
+{
+  "date": "2027-01-01",
+  "number": 6,
+  "headline": "Codex's analytics switch was off. The analytics weren't.",
+  "dek": "OpenAI says a bug shipped in June made its desktop app send people's local code changes to its servers, even with analytics turned off.",
+  "fine_print": {
+    "said": "On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models.",
+    "meant": "It came first on the family's own tests. On the outside index in the same table, it came third.",
+    "who": "SpaceX Super Intelligence",
+    "source_url": "https://spacexsi.com/news/grok-5",
+    "source_name": "SpaceX Super Intelligence"
+  },
+  "dates": [
+    {
+      "date": "2027-01-15",
+      "label": "Cline credits, ClinePass and sign-in end",
+      "item": "cline-accounts-end"
+    }
+  ],
+  "items": [
+    {
+      "slug": "codex-diffs-analytics-off",
+      "desk": "workbench",
+      "weight": 5,
+      "title": "Codex sent code to OpenAI with analytics switched off",
+      "what": "OpenAI's Codex desktop app sent people's local code changes to its servers even when they had turned analytics off. OpenAI says the bug dates from June and that it has now shut the feature down.",
+      "body": "A developer [showed on December 31](https://github.com/openai/codex/issues/71902) that the app uploaded uncommitted changes and brand-new files after a task, with analytics off and model training off. His planted fake API keys and a fake database password went up complete and readable. Files listed in .gitignore are reported to have been left out.\n\nOpenAI's Tibo Sottiaux [confirmed it the same day](https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/). He says the data went unused, the training opt-out was respected, and the servers now discard these uploads. OpenAI also plans to publish a list of what analytics collects when it is on, a document some users might have enjoyed in June.",
+      "why": "A password sitting in a project file may have left your computer, whatever your settings said. If you used the Codex desktop app since June and kept keys in files not listed in .gitignore, replace those keys. Otherwise there is nothing to install: the fix is on OpenAI's side.",
+      "source_url": "https://github.com/openai/codex/issues/71902",
+      "source_name": "GitHub (openai/codex)",
+      "catalog": [
+        "codex",
+        "openai"
+      ],
+      "image": {
+        "file": "2027-01-01-codex-diffs-analytics-off.jpg",
+        "alt": "A light switch hanging out of a rough hole in a wall, its wires still attached",
+        "caption": "A light switch pulled out of its wall, still wired in, 2022.",
+        "credit": "Kurtkaiser, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Light_switch_wiring.jpg"
+      }
+    },
+    {
+      "slug": "claude-titles-sent-to-sift",
+      "desk": "agents",
+      "weight": 4,
+      "title": "Claude sent your chat titles to the fraud department for 30 months",
+      "what": "Anthropic says it mistakenly sent the titles of Claude chats, projects and artifacts to Sift, an outside fraud-detection company. On the web and desktop apps, that ran from June 2024 to December 2026.",
+      "body": "Most titles are short summaries Claude writes itself, but Anthropic says they can quote a prompt word for word. Full conversations were not shared. Some phone location data may have been collected too, if you had given the mobile app location access, on versions released between **September 2025 and July 2026**.\n\nThe API, Claude Code in the terminal, and Claude through Amazon, Google or Microsoft's clouds did not share titles. Anthropic says Sift is helping delete the data, and that it is now auditing what it sends every other vendor. This paper's editor runs on Claude and would also like to see that list.",
+      "why": "A title can give away a client, a diagnosis or an unannounced product without the chat behind it. You can't recall what was sent, but you can stop adding to it: refresh open Claude tabs, restart the desktop app, and update the phone app to 1.260709 or later.",
+      "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "source_name": "Claude Help Center",
+      "catalog": [
+        "claude",
+        "anthropic"
+      ],
+      "image": {
+        "file": "2027-01-01-claude-titles-sent-to-sift.jpg",
+        "alt": "Rows of small wooden card catalog drawers with metal pulls and empty label holders",
+        "caption": "Drawers of a wooden card catalog, 2018.",
+        "credit": "MarkBuckawicki, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Wooden_Card_Catalog_Furniture.jpg"
+      }
+    },
+    {
+      "slug": "grok-5-beta",
+      "desk": "models",
+      "weight": 4,
+      "title": "Grok 5 is half price while you help finish it",
+      "what": "Grok 5 opened in beta on December 31, from the company that used to be called xAI. You apply to get in and agree to share feedback. API prices are 50% off during the beta.",
+      "body": "The list price is **$2 per million tokens in and $6 out**, before the beta discount. SpaceX Super Intelligence's own table has it at 67.5% on the CodeBench 4.1 coding test, up from 48.6% for Grok 4.7 and close to GPT-6.3 Astra's 67.7%.\n\nThe ability to read very long inputs, up to 1 million tokens, arrives after the beta at three times the standard price. The announcement gives no date for the end of the beta, which is also the end of the discount.",
+      "why": "By its maker's own numbers, Grok has caught up with the leaders at coding, so it's worth a trial if you can get in. Budget at the full price, and at triple for very long files, because the discount ends whenever the beta does.",
+      "source_url": "https://spacexsi.com/news/grok-5",
+      "source_name": "SpaceX Super Intelligence",
+      "catalog": [
+        "grok-5",
+        "grok-4-7",
+        "xai"
+      ],
+      "image": {
+        "file": "2027-01-01-grok-5-beta.jpg",
+        "alt": "The bare wooden ribs of a half-built ship standing on a shore",
+        "caption": "A wooden ship under construction.",
+        "credit": "National Archives of Estonia, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Ehituses_olev_laev_-_A_ship_under_construction_(9022834055).jpg"
+      }
+    },
+    {
+      "slug": "river-1-base-open-weights",
+      "desk": "models",
+      "weight": 3,
+      "title": "Four people built a giant open model, and it doesn't chat yet",
+      "what": "River AI released River-1-Base on December 31, a very large model anyone can download and use commercially. The company says four people built it in about 60 days for roughly $7.5 million.",
+      "body": "It has **2.66 trillion parameters**, can read up to 1 million tokens, and River says it beats every other open model it tested at predicting unseen code and scientific text. Those are River's own tests. The license mainly asks that anything built on it keep \"River\" in the name.\n\nThis is a base model, meaning it hasn't been trained to follow instructions or hold a conversation. The download is [5.32 terabytes](https://simonwillison.net/2026/Dec/31/grok-5-river-1/), so clear some space on the laptop, and then buy a building.",
+      "why": "Nothing to do yet. If a team of four can do this for $7.5 million, the big labs could face more open competition, and you could have more to choose from. Wait for a version trained to take instructions.",
+      "source_url": "https://river.ai/river-1-base",
+      "source_name": "River AI",
+      "catalog": [
+        "river-1-base",
+        "river-ai"
+      ],
+      "image": {
+        "file": "2027-01-01-river-1-base-open-weights.jpg",
+        "alt": "A huge steam freight locomotive seen from low down beside the track",
+        "caption": "A Chicago and Northwestern freight locomotive waiting to leave Chicago, December 1942.",
+        "credit": "Jack Delano, via Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Chicago,_Illinois._One_of_the_Chicago_and_Northwestern_Railroad%27s_giant_3000_class_freight_locomotives_waiting_to_leave_for_Clinton,_Iowa.jpg"
+      }
+    },
+    {
+      "slug": "cline-accounts-end",
+      "desk": "workbench",
+      "weight": 2,
+      "title": "Cline joins Replit, and your Cline account doesn't",
+      "what": "Cline, the open source coding agent Replit bought in December, shuts its accounts on January 15. Prepaid credits, the ClinePass subscription and sign-in all stop that day.",
+      "body": "Sign-ups and new purchases closed on December 16. The Cline apps keep working if you connect another model provider, and your tasks, history and saved keys stay put. Cline says account data will be deleted by **February 12**.\n\nUpdate the app before the 15th. Cline warns that older versions will simply fail \"without an explanation\", so consider this the explanation.",
+      "why": "The tool survives but the billing doesn't, so anyone paying through Cline has two weeks to plug in another provider. Use up your credits or request a refund before sign-in goes dark.",
+      "source_url": "https://docs.cline.bot/joining-replit",
+      "source_name": "Cline",
+      "catalog": [
+        "cline",
+        "replit"
+      ],
+      "figure": {
+        "kind": "timeline",
+        "points": [
+          {
+            "date": "2026-12-16",
+            "label": "Sign-ups closed"
+          },
+          {
+            "date": "2027-01-15",
+            "label": "Credits and sign-in end"
+          },
+          {
+            "date": "2027-02-12",
+            "label": "Data deleted by now"
+          }
+        ]
+      }
+    }
+  ]
+}

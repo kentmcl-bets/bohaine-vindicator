@@ -1,0 +1,7 @@
+{
+  "slug": "cline",
+  "name": "Cline",
+  "kind": "tool",
+  "one_liner": "An open source coding agent for VS Code, JetBrains, the terminal and the desktop, now owned by Replit.",
+  "url": "https://cline.bot"
+}

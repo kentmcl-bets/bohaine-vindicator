@@ -1,0 +1,7 @@
+{
+  "slug": "river-ai",
+  "name": "River AI",
+  "kind": "lab",
+  "one_liner": "A small US lab building open-weight models and tools to customize them.",
+  "url": "https://river.ai"
+}

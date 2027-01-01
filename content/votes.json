@@ -1,1 +1,10 @@
-{}
+{
+  "2026-12-30/glibc-root-bug": {
+    "boost": 0.25,
+    "hot": false
+  },
+  "2026-12-31/google-gemini-code-copied": {
+    "boost": 0.25,
+    "hot": false
+  }
+}
