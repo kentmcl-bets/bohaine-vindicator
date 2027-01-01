@@ -8,6 +8,7 @@
     "vercel"
   ],
   "audience": "People in the middle of a move, a purchase or a paperwork-heavy life event.",
+  "image": { "file": "lifemapt.jpg", "alt": "LifeMapt home page: the headline One clear plan for life's biggest moves, beside a photo of a sunlit room" },
   "status": "live",
   "from_publisher": true,
   "featured": "2026-12-26"

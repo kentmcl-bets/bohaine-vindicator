@@ -125,6 +125,8 @@ Rules (enforced):
 - `status`: `live` or `beta`.
 - `from_publisher`: required boolean. `true` adds the disclosure line "From the publisher's workshop: built by
   the person who runs the Vindicator."
+- `image`: optional `{file, alt}`, a 1200x800 JPEG of the top of the project's own home page in `public/builders/`
+  (500 KB max). Shown on the front page, in the list and on its page.
 - `featured`: real `YYYY-MM-DD` date it was first featured. `/builders` lists newest featured first.
 - `sample`: optional boolean, same rule as editions: shown only while `site.launched` is false.
 

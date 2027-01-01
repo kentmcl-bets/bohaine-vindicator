@@ -117,7 +117,10 @@ export type Builder = {
   from_publisher: boolean
   featured: string
   sample: boolean
+  /** Screenshot of the top of the project's own home page, in public/builders. */
+  image?: BuilderImage
 }
+export type BuilderImage = { file: string; alt: string; width: number; height: number }
 
 let ROOT = path.join(process.cwd(), "content")
 export function setContentRoot(dir: string) {
@@ -418,6 +421,29 @@ export function parseEditions(catalogSlugs: Set<string>, errors: string[]): Edit
   return out
 }
 
+function parseBuilderImage(v: unknown, where: string, errors: string[]): BuilderImage | undefined {
+  if (v === undefined) return undefined
+  if (!isObj(v)) {
+    errors.push(`${where}: must be an object {file, alt}`)
+    return undefined
+  }
+  const file = str(v, "file", where, errors, /^[a-z0-9][a-z0-9-]*\.jpg$/)
+  const alt = str(v, "alt", where, errors)
+  const full = path.join(ROOT, "..", "public", "builders", file)
+  if (!file || !fs.existsSync(full)) {
+    errors.push(`${where}: public/builders/${file} is missing`)
+    return undefined
+  }
+  const buf = fs.readFileSync(full)
+  if (buf.length > MAX_PHOTO_KB * 1024) errors.push(`${where}: public/builders/${file} is over ${MAX_PHOTO_KB} KB`)
+  const size = jpegSize(buf)
+  if (!size) {
+    errors.push(`${where}: public/builders/${file} is not a readable JPEG`)
+    return undefined
+  }
+  return { file, alt, ...size }
+}
+
 export function parseBuilders(catalogSlugs: Set<string>, errors: string[]): Builder[] {
   const out: Builder[] = []
   for (const { file, data } of readJsonDir("builders")) {
@@ -452,6 +478,7 @@ export function parseBuilders(catalogSlugs: Set<string>, errors: string[]): Buil
       built_with: built,
       audience: str(data, "audience", where, errors),
       status,
+      image: parseBuilderImage(data.image, `${where} image`, errors),
       from_publisher: data.from_publisher === true,
       featured,
       sample: data.sample === true,

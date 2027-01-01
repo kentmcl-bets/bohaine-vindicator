@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { formatDate, getBuilder, getBuilders, getCatalogEntryAny } from "@/lib/content"
 import { StatusPill } from "../../_components/BuilderCard"
+import { BuilderShot } from "../../_components/BuilderShot"
 import { SiteHeader } from "../../_components/Masthead"
 import { Rich } from "../../_components/Rich"
 
@@ -42,6 +43,7 @@ export default async function BuilderPage({ params }: Props) {
         </p>
         <h1 className="mt-3 text-3xl sm:text-5xl headline leading-tight">{b.name}</h1>
         <p className="read mt-4 text-lg sm:text-xl text-[var(--muted)] leading-snug text-pretty">{b.one_liner}</p>
+        {b.image && <BuilderShot image={b.image} sizes="(min-width: 640px) 576px, 100vw" className="mt-6" />}
 
         <dl className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5 border-y border-[var(--border)] py-4 text-[0.95rem]">
           <dt className="smallcaps text-[0.7rem] text-[var(--muted)]">For</dt>

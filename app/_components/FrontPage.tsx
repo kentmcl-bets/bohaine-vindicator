@@ -27,7 +27,7 @@ export function FrontPage({ edition }: { edition: Edition }) {
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <p className="read border-b border-[var(--border)] py-2.5 text-center text-[1rem] leading-snug text-[var(--muted)] text-balance">
-        News for people who build things by telling AI what to make. The biggest stories stay up until something beats them.
+        News for people building intelligently with AI. The biggest stories stay up until something beats them.
       </p>
       <div className={`front mt-5 lg:mt-7 ${hasLeft ? "" : "no-left"}`}>
         <div className="col-c">
@@ -44,9 +44,9 @@ export function FrontPage({ edition }: { edition: Edition }) {
           {right.map((p) => <FrontStory key={p.s.id} {...p} />)}
           <FinePrintBox fine={edition.fine_print} />
           <LedgerBox />
-          <BuildersBox />
         </div>
       </div>
+      <BuildersBox />
       {alsoToday.length > 0 && (
         <section aria-labelledby="also" className="box mt-4">
           <h2 id="also" className="masthead text-[1.7rem] leading-none">Also today</h2>

@@ -9,6 +9,7 @@
     "vercel"
   ],
   "audience": "Curious travelers and armchair wanderers.",
+  "image": { "file": "altroven.jpg", "alt": "Altroven home page: the headline Not where to go, where to get lost, over a photo of the cathedral in Brasília" },
   "status": "live",
   "from_publisher": true,
   "featured": "2026-12-26"
